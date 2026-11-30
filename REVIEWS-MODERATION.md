@@ -6,6 +6,10 @@
 
 Проект: https://script.google.com/home/projects/1OPWaL9jnQ8C7er_EI7Pp9glcCOUXiWU2d1MdJi_lE5FWq8VFQKiT9FTk/edit
 
+Рабочий API: https://script.google.com/macros/s/AKfycbzC0_QBlYZOF2KlHQQtt5czQ7dJ4fYbaO6jLMKpdqZ7seVMJ8iazReFwW_Vv4Uls2gH5w/exec
+
+Полный облачный цикл проверен 30 ноября 2026 года. В Comments сохранена скрытая техническая ветка KLIK Test; это проверка, не отзыв покупателя.
+
 ## Листы
 
 - Comments – реальные сообщения посетителей и официальные ответы в этих диалогах.

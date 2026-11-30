@@ -206,5 +206,5 @@ function initializeReviews_(){
   ScriptApp.getProjectTriggers().forEach(t=>{if(['krEdit_','krChange_'].indexOf(t.getHandlerFunction())>=0)ScriptApp.deleteTrigger(t);});
   ScriptApp.newTrigger('krEdit_').forSpreadsheet(book).onEdit().create();ScriptApp.newTrigger('krChange_').forSpreadsheet(book).onChange().create();
   book.getSheets().forEach(sh=>{if(KR_SHEETS.indexOf(sh.getName())<0&&['Settings','Audit'].indexOf(sh.getName())<0&&sh.getLastRow()===0)book.deleteSheet(sh);});
-  krInvalidate_();onOpen();return {spreadsheet:book.getUrl()};
+  krInvalidate_();return {spreadsheet:book.getUrl()};
 }

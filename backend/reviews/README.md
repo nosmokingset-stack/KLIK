@@ -13,3 +13,5 @@ For the one-time editor installation, a temporary public wrapper may call `insta
 See the Russian moderation guide in the repository root. Local security/integration checks: `node backend/reviews-tests/reviews.cjs`; UI checks: `node verify-reviews-ui.cjs` after generating the local fixtures. Mock tests do not establish Google deployment or email delivery: see VERIFY-REVIEWS.md for the actual cloud test status.
 
 Reference read-only review: NOSMOKINGSET revision 0095416fccb4fc09a178ec2c09ba3298f202d8ab, blogger/blogger.xml, FAQ/Reviews client. Retained the anonymous name/text workflow, confirmed success, plain-text rendering and JSONP fallback idea; added true thread pagination, separate roles/data sources and isolated private administration. No reference project files were changed.
+
+Cloud deployment verified 2026-11-30; live endpoint is in reviews.config.json. The setup wrapper was removed. Installer avoids getUi because editor executions have no spreadsheet UI; onOpen creates the moderation menu when the bound sheet opens. Gmail delivery and the real three-level moderation/hide cycle were verified.
