@@ -101,3 +101,12 @@
 !/assets/problem/*.webp
 !/assets/problem/README.md
 !/preview/design-*.png
+!/assets/usage/
+/assets/usage/*
+!/assets/usage/*.webp
+!/assets/usage/*.mp4
+!/assets/usage/README.md
+!/VERIFY-USAGE-DESIGN.md
+!/preview/usage-*.png
+!/preview/usage-checks.json
+!/preview/usage-public-links.json
