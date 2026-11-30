@@ -7,7 +7,8 @@ assert.equal(between(after,'<!-- ORDER START -->','<section class="reviews'),bet
 assert.equal(after.slice(after.indexOf('<footer')),before.slice(before.indexOf('<footer')),'Contacts or dialogs changed');
 assert.equal(between(after,'<figure class="care-photo"','</figure>'),between(before,'<figure class="care-photo"','</figure>'));
 assert(!after.includes('class="how-end"'));assert.equal((between(after,'<div class="care-copy">','<!-- ORDER START -->').match(/<li>/g)||[]).length,5);
-for(const file of ['site.css','directory-search.js','directory.js','styles-directory.css','legal.html'])assert.equal(norm(fs.readFileSync(file,'utf8')),norm(cp.execFileSync('git',['show','14f434b:'+file],{encoding:'utf8'})),file+' changed');
+for(const file of ['site.css','directory-search.js','styles-directory.css','legal.html'])assert.equal(norm(fs.readFileSync(file,'utf8')),norm(cp.execFileSync('git',['show','14f434b:'+file],{encoding:'utf8'})),file+' changed');
+assert.equal(norm(fs.readFileSync('directory.js','utf8')),norm(cp.execFileSync('git',['show','0d196e5:directory.js'],{encoding:'utf8'})).replace("'https://klik.kh.ua'].includes(location.origin)","'https://klik.kh.ua','https://www.klik.kh.ua'].includes(location.origin)"),'Only the official www domain may change in order client');
 const examples=JSON.parse(fs.readFileSync('backend/reviews/examples.json','utf8'));
 function fixture(rows,prefix,source){const result=[];rows.forEach((r,i)=>{const id=prefix+'_'+String(i+1).padStart(3,'0'),parentId=r[3]===null?'':prefix+'_'+String(r[3]+1).padStart(3,'0');result.push({id,parentId,rootId:parentId?result[r[3]].rootId:id,created:new Date(Date.UTC(2026,10,30,9,i)).toISOString(),name:r[0],text:r[1],official:r[4],lang:r[2],source});});return result;}
 const prepared=fixture(examples.prepared,'prepared','PREPARED_QA'),demo=fixture(examples.demo,'demo','DEMO');
@@ -23,7 +24,7 @@ const endpoint='https://script.google.com/macros/s/KLIK_REVIEWS_TEST/exec';
    if(request.method()==='POST'){
     const fields=new URLSearchParams(request.postData()),payload=JSON.parse(fields.get('comment'));submissions.push(payload);
     const result=mode==='ok'?{ok:true,saved:true,id:'saved_comment_001',status:'PENDING'}:{ok:true,saved:false};
-    await new Promise(r=>setTimeout(r,400));await route.fulfill({contentType:'text/html',body:`<script>window.top.postMessage(${JSON.stringify({channel:'klik-reviews-v1',nonce:fields.get('nonce'),result})},'*')</script>`});return;
+    await new Promise(r=>setTimeout(r,mode==='ok'?(Number(process.env.KLIK_REVIEW_POST_DELAY_MS)||400):400));await route.fulfill({contentType:'text/html',body:`<script>window.top.postMessage(${JSON.stringify({channel:'klik-reviews-v1',nonce:fields.get('nonce'),result})},'*')</script>`});return;
    }
    const action=url.searchParams.get('action');let data;
    if(action==='challenge')data={ok:true,token:'mock-challenge-signed-server',waitMs:2000};
@@ -57,7 +58,7 @@ const endpoint='https://script.google.com/macros/s/KLIK_REVIEWS_TEST/exec';
   }
   await context.close();
  }
- const context=await browser.newContext({...devices['iPhone 13'],reducedMotion:'reduce'}),page=await context.newPage();await setup(page);await page.goto('http://127.0.0.1:4177/');await page.locator('#reviews').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelectorAll('.review-card').length===8);
+ const context=await browser.newContext({...devices['iPhone 13'],reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(75000);await setup(page);await page.goto('http://127.0.0.1:4177/');await page.locator('#reviews').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelectorAll('.review-card').length===8);
  await page.locator('.review-reply').first().click();await page.locator('#review-name').fill('Юрій');await page.locator('#review-text').fill('Питання без реєстрації, українською <img src=x onerror=alert(1)>');await page.locator('.site-header [data-language="ru"]').click();
  assert.equal(await page.locator('#review-name').inputValue(),'Юрій');assert((await page.locator('#review-text').inputValue()).includes('<img'));assert(await page.locator('.review-reply-target').isVisible());
  mode='unconfirmed';await page.locator('.reviews-form [type="submit"]').click();await page.waitForFunction(()=>!document.querySelector('.reviews-form [type=submit]').disabled);assert(!(await page.locator('.reviews-form-status').textContent()).includes('Спасибо'));assert((await page.locator('#review-text').inputValue()).includes('Питання'));

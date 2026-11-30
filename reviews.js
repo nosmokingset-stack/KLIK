@@ -28,7 +28,7 @@
  function apiPost(payload){
   return new Promise((resolve,reject)=>{
    const nonce=random(),iframe=element('iframe'),post=element('form');iframe.name='klik_reviews_'+nonce;iframe.title='KLIK Reviews';iframe.hidden=true;post.hidden=true;post.method='POST';post.action=endpoint;post.target=iframe.name;
-   const timer=setTimeout(()=>finish(Error('timeout')),30000);
+   const timer=setTimeout(()=>finish(Error('timeout')),60000);
    function finish(error,data){clearTimeout(timer);window.removeEventListener('message',receive);post.remove();iframe.remove();error?reject(error):resolve(data);}
    function receive(event){const d=event.data;if(!googleOrigin(event.origin)||!d||d.channel!=='klik-reviews-v1'||d.nonce!==nonce)return;const r=d.result;if(r&&r.ok===true&&r.saved===true&&r.status==='PENDING'&&/^[a-zA-Z0-9_-]{8,80}$/.test(r.id||''))finish(null,r);else finish(Error(r&&r.error||'unavailable'));}
    window.addEventListener('message',receive);

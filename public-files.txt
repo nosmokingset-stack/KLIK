@@ -7,6 +7,7 @@ README.md
 REVIEWS-MODERATION.md
 VERIFY-COMPARISON-UPDATE.md
 VERIFY-DESIGN.md
+VERIFY-DOMAIN.md
 VERIFY-REVIEWS.md
 VERIFY-USAGE-DESIGN.md
 VERIFY-V1.1.md
@@ -143,6 +144,8 @@ preview/design-problem-390-uk.png
 preview/desktop-v1.1.png
 preview/desktop-v1.3.png
 preview/desktop-v1.4.png
+preview/domain-order-success.png
+preview/domain-ui-tests.json
 preview/faq-v1.4.png
 preview/flag-transition-care-1440.png
 preview/flag-transition-care-390.png
@@ -244,6 +247,7 @@ styles-v1.4.css
 styles-v1.5.css
 template.xml
 verify-comparison-update.cjs
+verify-domain.cjs
 verify-reviews-ui.cjs
 verify-usage-design.cjs
 verify-usage-public.cjs

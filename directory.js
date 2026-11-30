@@ -76,7 +76,7 @@
   const quantity=Number(root.querySelector('[name=quantity]:checked').value),colors=[root.querySelector('[name=color1]:checked').value];
   if(quantity===2)colors.push(root.querySelector('[name=color2]:checked').value);
   if(colors.some(c=>!config[c])){show(say('Обраний колір тимчасово недоступний.','Выбранный цвет временно недоступен.'));return;}
-  if(!['https://klickkhua.blogspot.com','https://klik.kh.ua'].includes(location.origin)){show(say('Оформлення доступне лише на сайті KLIK.','Оформление доступно только на сайте KLIK.'));return;}
+  if(!['https://klickkhua.blogspot.com','https://klik.kh.ua','https://www.klik.kh.ua'].includes(location.origin)){show(say('Оформлення доступне лише на сайті KLIK.','Оформление доступно только на сайте KLIK.'));return;}
   requestId=requestId||crypto.randomUUID();requestNonce=crypto.randomUUID().replaceAll('-','');
   const order={name,phone,quantity,colors,settlementRef:selectedCity.ref,settlementName:selectedCity.label,pointRef:selectedBranch.ref,
    consent:true,legalVersion:config.legal,language:document.documentElement.lang,requestId,confirmedPrice:quantity===1?config.one:config.two};

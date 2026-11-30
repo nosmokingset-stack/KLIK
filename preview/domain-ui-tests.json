@@ -1,0 +1,48 @@
+{
+  "report": [
+    {
+      "origin": "https://www.klik.kh.ua",
+      "width": 1440,
+      "lang": "uk",
+      "accepted": true,
+      "posts": 1
+    },
+    {
+      "origin": "https://www.klik.kh.ua",
+      "width": 390,
+      "lang": "ru",
+      "accepted": true,
+      "posts": 1
+    },
+    {
+      "origin": "https://klik.kh.ua",
+      "width": 1440,
+      "lang": "ru",
+      "accepted": true,
+      "posts": 1
+    },
+    {
+      "origin": "https://klik.kh.ua",
+      "width": 390,
+      "lang": "uk",
+      "accepted": true,
+      "posts": 1
+    },
+    {
+      "origin": "https://www.klik.kh.ua.attacker.example",
+      "width": 1440,
+      "lang": "uk",
+      "accepted": false,
+      "posts": 0
+    },
+    {
+      "origin": "https://attacker.example",
+      "width": 390,
+      "lang": "ru",
+      "accepted": false,
+      "posts": 0
+    }
+  ],
+  "errors": [],
+  "transport": "Controlled API; real cloud order tested separately"
+}

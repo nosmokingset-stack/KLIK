@@ -138,3 +138,7 @@
 !/preview/reviews-ui-tests.json
 !/VERIFY-REVIEWS.md
 !/REVIEWS-MODERATION.md
+!/verify-domain.cjs
+!/VERIFY-DOMAIN.md
+!/preview/domain-*.png
+!/preview/domain-ui-tests.json

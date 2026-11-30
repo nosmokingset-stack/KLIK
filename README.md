@@ -6,6 +6,8 @@ Standalone Blogger XML theme and buildless local preview. Ukrainian is the defau
 
 ## Preview and source
 
+Official-domain fix 2026-11-30: orders support HTTPS www.klik.kh.ua and klik.kh.ua. The existing KLIK Orders API was updated to version 12; a real order, sheet persistence, Gmail notification and success UI were verified. The test order was archived outside sales. HTML canonical/og:url use the official www URL. See VERIFY-DOMAIN.md. Install the new template.xml manually to apply the client fix on Blogger.
+
 KLIK Reviews deployed and verified on 2026-11-30: isolated Google backend, private moderation sheet, anonymous threaded comments, email notifications, separate disabled demo data and labelled prepared Q&A. Both languages and mobile layouts passed checks. HTML and Blogger XML include the live endpoint. See VERIFY-REVIEWS.md and REVIEWS-MODERATION.md. Live Blogger and KLIK Orders were not changed.
 
 Latest update: comparison images replaced with approved plain crops; the titled usage photo/video block now follows the comfort caption and has a full clickable video preview; a dedicated flat/convex button section precedes the instructions. See VERIFY-COMPARISON-UPDATE.md and preview/comparison-update-*.png. Live Blogger publication remains the owner's manual step.
@@ -16,7 +18,7 @@ Delivery search was optimized on 2026-11-27. See [the measured before/after repo
 
 Open index.html locally, or run `node serve.cjs` and visit http://127.0.0.1:4173/. `preview/index.html` is an alternate preview entry. Internet access is used for Google Fonts; system-font fallbacks are available.
 
-Version 1.5 contains six landing sections, ten localized FAQ entries and a Ukraine-wide delivery form for Nova Poshta branches and lockers. Customers can read the three legal drafts from the footer and the order dialog. The build includes legal.html in both outputs. The real store remains disabled by the order switch in the settings sheet; neither Blogger installation nor sales activation is included. See VERIFY-V1.5.md for tests, operational constraints and launch requirements.
+Version 1.5 contains six landing sections, ten localized FAQ entries and a Ukraine-wide delivery form for Nova Poshta branches and lockers. Customers can read the three legal drafts from the footer and the order dialog. The build includes legal.html in both outputs. The current order API reports the store enabled by the owner; this task did not change the switch. Blogger installation remains manual. See VERIFY-V1.5.md for tests, operational constraints and launch requirements.
 
 The existing header, navigation, brand typography/colors, decorative waves and approved comparison block are preserved. Comparison text, frames and arrow are native, localized HTML/CSS/SVG. Reduced motion is supported throughout.
 
@@ -35,4 +37,4 @@ Yellow and blue availability are controlled independently in the settings sheet.
 
 Earlier water-station photos with unconfirmed rights, original high-resolution images, rejected edits and local working files are not published. The newly supplied and explicitly selected v1.2 transparent kiosk asset is included in two WebP sizes without regeneration. See PUBLICATION.md. Retain old asset paths when releasing updates so earlier themes keep working.
 
-Current Blogger address: https://klickkhua.blogspot.com/ . Future domain: https://klik.kh.ua/ . The future domain is not connected by this project. The Blogger theme has not been published by this work.
+Official domain: https://www.klik.kh.ua/ . The apex https://klik.kh.ua/ redirects to www. The previous Blogger address remains compatible. This work does not change DNS or Blogger domain settings.

@@ -1363,7 +1363,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
   const quantity=Number(root.querySelector('[name=quantity]:checked').value),colors=[root.querySelector('[name=color1]:checked').value];
   if(quantity===2)colors.push(root.querySelector('[name=color2]:checked').value);
   if(colors.some(c=>!config[c])){show(say('Обраний колір тимчасово недоступний.','Выбранный цвет временно недоступен.'));return;}
-  if(!['https://klickkhua.blogspot.com','https://klik.kh.ua'].includes(location.origin)){show(say('Оформлення доступне лише на сайті KLIK.','Оформление доступно только на сайте KLIK.'));return;}
+  if(!['https://klickkhua.blogspot.com','https://klik.kh.ua','https://www.klik.kh.ua'].includes(location.origin)){show(say('Оформлення доступне лише на сайті KLIK.','Оформление доступно только на сайте KLIK.'));return;}
   requestId=requestId||crypto.randomUUID();requestNonce=crypto.randomUUID().replaceAll('-','');
   const order={name,phone,quantity,colors,settlementRef:selectedCity.ref,settlementName:selectedCity.label,pointRef:selectedBranch.ref,
    consent:true,legalVersion:config.legal,language:document.documentElement.lang,requestId,confirmedPrice:quantity===1?config.one:config.two};
@@ -1437,7 +1437,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  function apiPost(payload){
   return new Promise((resolve,reject)=>{
    const nonce=random(),iframe=element('iframe'),post=element('form');iframe.name='klik_reviews_'+nonce;iframe.title='KLIK Reviews';iframe.hidden=true;post.hidden=true;post.method='POST';post.action=endpoint;post.target=iframe.name;
-   const timer=setTimeout(()=>finish(Error('timeout')),30000);
+   const timer=setTimeout(()=>finish(Error('timeout')),60000);
    function finish(error,data){clearTimeout(timer);window.removeEventListener('message',receive);post.remove();iframe.remove();error?reject(error):resolve(data);}
    function receive(event){const d=event.data;if(!googleOrigin(event.origin)||!d||d.channel!=='klik-reviews-v1'||d.nonce!==nonce)return;const r=d.result;if(r&&r.ok===true&&r.saved===true&&r.status==='PENDING'&&/^[a-zA-Z0-9_-]{8,80}$/.test(r.id||''))finish(null,r);else finish(Error(r&&r.error||'unavailable'));}
    window.addEventListener('message',receive);

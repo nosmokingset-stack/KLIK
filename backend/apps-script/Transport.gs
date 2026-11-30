@@ -1,7 +1,7 @@
 // POST never returns customer details. Origin and nonce are transport checks, not authentication.
 function doPost(e){
   const p=e&&e.parameter||{},origin=String(p.origin||''),nonce=String(p.nonce||'');
-  const allowed=['https://klickkhua.blogspot.com','https://klik.kh.ua'];
+  const allowed=['https://klickkhua.blogspot.com','https://klik.kh.ua','https://www.klik.kh.ua'];
   let result={ok:false,error:'unavailable'};
   if(allowed.includes(origin)&&/^[0-9a-f]{32}$/.test(nonce)){
     try{

@@ -14,4 +14,6 @@ ctx.doPost({parameter:{origin:'https://klik.kh.ua',nonce,order:'x'.repeat(4097)}
 ctx.doPost({parameter:{origin:'https://klik.kh.ua',nonce,order:JSON.stringify({website:'spam'})}});assert.equal(called,0);
 ctx.doPost({parameter:{origin:'https://klik.kh.ua',nonce,order}});assert.equal(called,1);
 assert(html.includes('store_closed'));assert(!html.includes('test'));assert(html.includes('https://klik.kh.ua'));
+for(const origin of ['https://www.klik.kh.ua','https://klik.kh.ua','https://klickkhua.blogspot.com']){const before=called;ctx.doPost({parameter:{origin,nonce,order}});assert.equal(called,before+1);assert(html.includes(JSON.stringify(origin)));}
+for(const origin of ['http://www.klik.kh.ua','https://www.klik.kh.ua.attacker.example','https://attacker.example']){const before=called;ctx.doPost({parameter:{origin,nonce,order}});assert.equal(called,before);}
 console.log('PASS: closed order response, origin, nonce, size, spam trap and no customer data in response');
