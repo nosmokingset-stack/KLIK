@@ -6,6 +6,8 @@ Standalone Blogger XML theme and buildless local preview. Ukrainian is the defau
 
 ## Preview and source
 
+Design update 2026-11-30: approved usage photo and native video player below the existing collage; readable hero wordmark spacing; compact approved Ukrainian/Russian care copy. See VERIFY-USAGE-DESIGN.md for validation and screenshots. `klik-preview.html` is a single-file HTML version using pinned public media, while `index.html` uses the project sidecar files. The live Blogger site was not updated.
+
 Delivery search was optimized on 2026-11-27. See [the measured before/after report](NP-SEARCH-REPORT.md) and preview/np-performance.json. The UI now uses anchored, keyboard-accessible lists, a short public-data cache and first-page rendering. New `pointsSearch` server code is saved in the separate KLIK Orders source project; activating it requires updating that existing web-app deployment. No live deployment or Blogger installation was performed. Until then the new client remains compatible with the old endpoint and progressively loads pages.
 
 Open index.html locally, or run `node serve.cjs` and visit http://127.0.0.1:4173/. `preview/index.html` is an alternate preview entry. Internet access is used for Google Fonts; system-font fallbacks are available.

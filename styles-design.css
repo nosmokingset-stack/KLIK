@@ -37,3 +37,21 @@
 .problem>.container>.problem-subtitle{text-align:center;margin-bottom:34px}
 .how-end p{margin-top:0}
 @media(max-width:650px){:root{--ribbon-height:38px}.hero-comfort{font-size:18px;margin:23px 0}.problem-introduction{font-size:16px;line-height:1.75;margin-bottom:22px}.problem-collage{margin-bottom:24px}.problem-collage img{border-radius:12px}.problem>.container>.problem-subtitle{margin-bottom:25px}}
+
+/* Approved documentary media: original ratios, no cropping, no autoplay. */
+.usage-composition{display:grid;grid-template-columns:1.7648305085fr .5625fr;align-items:center;gap:14px;max-width:1240px;margin:0 auto 34px}
+.usage-photo,.usage-video-wrap{width:100%;border-radius:20px;overflow:hidden}
+.usage-photo{height:auto}
+.usage-video-wrap{position:relative;aspect-ratio:9/16;background:#092f50}
+.usage-video-wrap video{display:block;width:100%;height:100%;object-fit:contain}
+.usage-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--yellow);color:var(--deep);box-shadow:0 4px 22px #001b4960;cursor:pointer}
+.usage-play[hidden]{display:none}
+.usage-play svg{margin-left:3px}
+.usage-play:hover{background:#ffe04a}
+.care-copy ul{gap:9px;margin-top:16px}
+.care-copy li{gap:13px;padding:11px 15px}
+.care-copy .icon{width:31px;height:31px}
+.care-copy h3{font-size:18px;line-height:1.35;margin-bottom:2px}
+.care-copy li p{font-size:16px;line-height:1.45}
+.care-copy>p{margin:10px 0;line-height:1.55}
+@media(max-width:650px){.usage-composition{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:25px}.usage-photo,.usage-video-wrap{border-radius:12px}.usage-video-wrap{max-width:360px;justify-self:center}.care-copy li{padding:10px 12px;gap:11px}.care-copy h3{font-size:17px}}

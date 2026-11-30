@@ -38,3 +38,13 @@ ${absoluteBody}
 console.log('Built index.html and template.xml. Asset base: '+root);
 fs.mkdirSync('preview',{recursive:true});
 fs.writeFileSync('preview/index.html',fs.readFileSync('index.html','utf8').replace('<head>','<head><base href="../"/>'));
+// Stable output when Git checks source files out with Windows CRLF endings.
+for(const file of ['index.html','template.xml','preview/index.html'])fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'));
+// Single-file review version shares the same markup, styles and pinned public media.
+const standalone=fs.readFileSync('index.html','utf8')
+ .replace(body.replace(/\r\n/g,'\n'),()=>absoluteBody.replace(/\r\n/g,'\n'))
+ .replace(/<link rel="stylesheet"[^>]*\/>/g,'')
+ .replace('</head>',()=>`<style>${css}</style></head>`)
+ .replace(/<script src="[^"]+" defer="defer"><\/script>/g,'')
+ .replace('</body>',()=>`<script>${js}</script></body>`);
+fs.writeFileSync('klik-preview.html',standalone.replace(/\r\n/g,'\n'));

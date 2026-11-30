@@ -1,5 +1,12 @@
 # История изменений
 
+## Дизайн и медиа, 2026-11-30
+
+- Added consented documentary KLIK photo/video composition after the existing problem collage, with responsive layout, WebP images, a real-frame poster and native video controls; no autoplay or initial video download.
+- Fixed hero wordmark letter spacing and kerning while preserving its typeface, weight, italic style and dark-blue color.
+- Replaced care copy with the approved Ukrainian/Russian text and reduced card padding without altering the product photo or caption.
+- Added a single-file HTML review build and desktop/mobile screenshots. No live Blogger deployment or Apps Script/Sheets changes.
+
 ## Дизайн и тексты лендинга, 2026-11-27
 
 - Фоны секций ограничены исходными кривыми сине-жёлтых лент через CSS-маски; формы и градиенты лент сохранены.

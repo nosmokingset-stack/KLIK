@@ -5,6 +5,7 @@ NP-SEARCH-REPORT.md
 PUBLICATION.md
 README.md
 VERIFY-DESIGN.md
+VERIFY-USAGE-DESIGN.md
 VERIFY-V1.1.md
 VERIFY-V1.2.md
 VERIFY-V1.3.md
@@ -58,6 +59,11 @@ assets/products/07-hero-water-640-transparent.webp
 assets/products/07-hero-water-640-white.webp
 assets/products/klik-bottom-master.png
 assets/products/klik-bottom.webp
+assets/usage/README.md
+assets/usage/klik-in-use.mp4
+assets/usage/klik-video-poster.webp
+assets/usage/klik-woman-1666.webp
+assets/usage/klik-woman-800.webp
 assets/water-stations/PUBLIC-STATUS.md
 assets/water-stations/kiosk-approved-v1.2-1200.webp
 assets/water-stations/kiosk-approved-v1.2-800.webp
@@ -85,6 +91,7 @@ build.cjs
 directory-search.js
 directory.js
 index.html
+klik-preview.html
 legal.html
 preview/care-v1.3.png
 preview/contacts-v1.4.png
@@ -165,6 +172,20 @@ preview/ribbon-order-1440.png
 preview/ribbon-order-390.png
 preview/ribbon-problem-1440.png
 preview/ribbon-problem-390.png
+preview/usage-care-1440-ru.png
+preview/usage-care-1440-uk.png
+preview/usage-care-390-ru.png
+preview/usage-care-390-uk.png
+preview/usage-checks.json
+preview/usage-logo-1440-ru.png
+preview/usage-logo-1440-uk.png
+preview/usage-logo-390-ru.png
+preview/usage-logo-390-uk.png
+preview/usage-media-1440-ru.png
+preview/usage-media-1440-uk.png
+preview/usage-media-390-ru.png
+preview/usage-media-390-uk.png
+preview/usage-public-links.json
 public-files.txt
 references/README.md
 serve.cjs
@@ -177,3 +198,5 @@ styles-v1.3.css
 styles-v1.4.css
 styles-v1.5.css
 template.xml
+verify-usage-design.cjs
+verify-usage-public.cjs
