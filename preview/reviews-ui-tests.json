@@ -1,0 +1,185 @@
+{
+  "layouts": [
+    {
+      "width": 320,
+      "lang": "uk",
+      "overflow": false,
+      "photo": {
+        "width": 288,
+        "height": 258.171875
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 320,
+      "lang": "ru",
+      "overflow": false,
+      "photo": {
+        "width": 288,
+        "height": 258.171875
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 390,
+      "lang": "uk",
+      "overflow": false,
+      "photo": {
+        "width": 358,
+        "height": 312.4375
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 390,
+      "lang": "ru",
+      "overflow": false,
+      "photo": {
+        "width": 358,
+        "height": 312.4375
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 650,
+      "lang": "uk",
+      "overflow": false,
+      "photo": {
+        "width": 610,
+        "height": 391.25
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 650,
+      "lang": "ru",
+      "overflow": false,
+      "photo": {
+        "width": 610,
+        "height": 391.25
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 768,
+      "lang": "uk",
+      "overflow": false,
+      "photo": {
+        "width": 298.75,
+        "height": 343.75
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 768,
+      "lang": "ru",
+      "overflow": false,
+      "photo": {
+        "width": 298.75,
+        "height": 343.75
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 1024,
+      "lang": "uk",
+      "overflow": false,
+      "photo": {
+        "width": 429.125,
+        "height": 474.109375
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 1024,
+      "lang": "ru",
+      "overflow": false,
+      "photo": {
+        "width": 429.125,
+        "height": 474.109375
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 1440,
+      "lang": "uk",
+      "overflow": false,
+      "photo": {
+        "width": 546.75,
+        "height": 545
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 1440,
+      "lang": "ru",
+      "overflow": false,
+      "photo": {
+        "width": 546.75,
+        "height": 545
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 1920,
+      "lang": "uk",
+      "overflow": false,
+      "photo": {
+        "width": 546.75,
+        "height": 545
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    },
+    {
+      "width": 1920,
+      "lang": "ru",
+      "overflow": false,
+      "photo": {
+        "width": 546.75,
+        "height": 545
+      },
+      "cards": 5,
+      "official": 4,
+      "prepared": 4
+    }
+  ],
+  "tests": [
+    "lazy initial load",
+    "both languages",
+    "draft and parent survive language switch",
+    "confirmed-save-only success",
+    "idempotent retry request",
+    "PENDING not rendered",
+    "nested official replies",
+    "demo labels and pagination",
+    "XSS text-only render",
+    "features and unchanged order/FAQ/search"
+  ],
+  "errors": []
+}

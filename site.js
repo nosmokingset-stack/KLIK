@@ -253,6 +253,8 @@
  const toggle=document.querySelector('.menu-toggle');
  const nav=document.querySelector('.nav');
  function setMenu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',translations[language][open?'closeMenu':'menu']);}
+ Object.assign(translations.uk,{"careTitle":"Особливості KLIK","careSub":"Продумано до дрібниць!","shield":"Дбайливий контакт","shieldD":"Магніт прихований усередині корпусу та не контактує з металевою поверхнею автомата.","gear":"Без втручання в конструкцію","gearD":"Не потребує перероблення автомата чи підключення до електроніки.","fix":"Надійне кріплення","fixD":"Вбудований магніт утримує KLIK під час набирання води.","material":"Якісний матеріал","materialD":"Корпус виготовлений із міцного та зносостійкого PETG-пластику.","odor":"Без запаху","odorD":"Не має неприємного хімічного запаху."});
+ Object.assign(translations.ru,{"careTitle":"Особенности KLIK","careSub":"Продумано до мелочей!","shield":"Бережный контакт","shieldD":"Магнит скрыт внутри корпуса и не соприкасается с металлической поверхностью автомата.","gear":"Без вмешательства в конструкцию","gearD":"Не требует переделки автомата или подключения к электронике.","fix":"Надёжное крепление","fixD":"Встроенный магнит удерживает KLIK во время набора воды.","material":"Качественный материал","materialD":"Корпус изготовлен из прочного и износостойкого PETG-пластика.","odor":"Без запаха","odorD":"Не имеет неприятного химического запаха."});
  function applyLanguage(value){
   language=Object.hasOwn(translations,value)?value:'uk';
   const dict=translations[language]; document.documentElement.lang=language;

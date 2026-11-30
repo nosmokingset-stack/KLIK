@@ -6,6 +6,8 @@ Standalone Blogger XML theme and buildless local preview. Ukrainian is the defau
 
 ## Preview and source
 
+KLIK Reviews preparation (Google authorization pending): new isolated review source is in backend/reviews, with private moderation, anonymous threaded comments, notification retry, separate demo data and labelled prepared Q&A. The care section now contains five approved features with embedded Lucide icons; the extra instruction warning was removed while FAQ was retained. See VERIFY-REVIEWS.md and REVIEWS-MODERATION.md. The new Google project requires owner authorization before deployment; reviews.config.json intentionally has no endpoint until that succeeds. UI screenshots currently use a controlled test API, not a live Google response. Blogger and KLIK Orders remain unchanged.
+
 Latest update: comparison images replaced with approved plain crops; the titled usage photo/video block now follows the comfort caption and has a full clickable video preview; a dedicated flat/convex button section precedes the instructions. See VERIFY-COMPARISON-UPDATE.md and preview/comparison-update-*.png. Live Blogger publication remains the owner's manual step.
 
 Design update 2026-11-30: approved usage photo and native video player below the existing collage; readable hero wordmark spacing; compact approved Ukrainian/Russian care copy. See VERIFY-USAGE-DESIGN.md for validation and screenshots. `klik-preview.html` is a single-file HTML version using pinned public media, while `index.html` uses the project sidecar files. The live Blogger site was not updated.
