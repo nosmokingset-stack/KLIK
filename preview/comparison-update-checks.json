@@ -1,0 +1,1265 @@
+{
+  "baseline": "4eded29",
+  "preserved": "Existing how/care/order, comparison copy and arrow, six existing ribbons, usage media, search and legal sources",
+  "results": [
+    {
+      "width": 320,
+      "lang": "uk",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 16,
+          "y": 978.421875,
+          "width": 288,
+          "height": 336
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 16,
+          "y": 1336.421875,
+          "width": 288,
+          "height": 144
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 16,
+          "y": 1504.421875,
+          "width": 288,
+          "height": 27
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 16,
+          "y": 1556.421875,
+          "width": 288,
+          "height": 1230.75
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 16,
+          "y": 2815.171875,
+          "width": 288,
+          "height": 54
+        },
+        {
+          "selector": ".usage-block",
+          "x": 16,
+          "y": 2901.171875,
+          "width": 288,
+          "height": 801.96875
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 3768.140625,
+          "width": 320,
+          "height": 896.3125
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 4664.453125,
+          "width": 320,
+          "height": 1710.421875
+        }
+      ],
+      "cards": [
+        {
+          "width": 288,
+          "height": 270.1875
+        },
+        {
+          "width": 288,
+          "height": 270.1875
+        }
+      ],
+      "photo": {
+        "x": 16,
+        "y": 3015.953125,
+        "width": 288,
+        "height": 163.1875
+      },
+      "video": {
+        "x": 16,
+        "y": 3191.140625,
+        "width": 288,
+        "height": 512
+      },
+      "label": "Дивитися відео",
+      "universalTitle": "Різні кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 320,
+      "lang": "ru",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 16,
+          "y": -1322.078125,
+          "width": 288,
+          "height": 308
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 16,
+          "y": -992.078125,
+          "width": 288,
+          "height": 144
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 16,
+          "y": -824.078125,
+          "width": 288,
+          "height": 27
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 16,
+          "y": -772.078125,
+          "width": 288,
+          "height": 1426.9375
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 16,
+          "y": 682.859375,
+          "width": 288,
+          "height": 54
+        },
+        {
+          "selector": ".usage-block",
+          "x": 16,
+          "y": 768.859375,
+          "width": 288,
+          "height": 801.859375
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 1635.71875,
+          "width": 320,
+          "height": 896.3125
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 2532.03125,
+          "width": 320,
+          "height": 1710.421875
+        }
+      ],
+      "cards": [
+        {
+          "width": 288,
+          "height": 270.1875
+        },
+        {
+          "width": 288,
+          "height": 270.1875
+        }
+      ],
+      "photo": {
+        "x": 16,
+        "y": 883.640625,
+        "width": 288,
+        "height": 163.078125
+      },
+      "video": {
+        "x": 16,
+        "y": 1058.71875,
+        "width": 288,
+        "height": 512
+      },
+      "label": "Смотреть видео",
+      "universalTitle": "Разные кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 390,
+      "lang": "uk",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 16,
+          "y": 1017.515625,
+          "width": 358,
+          "height": 280
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 16,
+          "y": 1319.515625,
+          "width": 358,
+          "height": 179
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 16,
+          "y": 1522.515625,
+          "width": 358,
+          "height": 27
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 16,
+          "y": 1574.515625,
+          "width": 358,
+          "height": 1143.390625
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 16,
+          "y": 2745.90625,
+          "width": 358,
+          "height": 27
+        },
+        {
+          "selector": ".usage-block",
+          "x": 16,
+          "y": 2804.90625,
+          "width": 358,
+          "height": 940.46875
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 3810.375,
+          "width": 390,
+          "height": 974.3125
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 4784.6875,
+          "width": 390,
+          "height": 1789.078125
+        }
+      ],
+      "cards": [
+        {
+          "width": 358,
+          "height": 322.6875
+        },
+        {
+          "width": 358,
+          "height": 322.6875
+        }
+      ],
+      "photo": {
+        "x": 16,
+        "y": 2894.09375,
+        "width": 358,
+        "height": 202.84375
+      },
+      "video": {
+        "x": 16,
+        "y": 3108.9375,
+        "width": 358,
+        "height": 636.4375
+      },
+      "label": "Дивитися відео",
+      "universalTitle": "Різні кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 390,
+      "lang": "ru",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 16,
+          "y": -1245.484375,
+          "width": 358,
+          "height": 280
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 16,
+          "y": -943.484375,
+          "width": 358,
+          "height": 179
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 16,
+          "y": -740.484375,
+          "width": 358,
+          "height": 27
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 16,
+          "y": -688.484375,
+          "width": 358,
+          "height": 1447.96875
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 16,
+          "y": 787.484375,
+          "width": 358,
+          "height": 54
+        },
+        {
+          "selector": ".usage-block",
+          "x": 16,
+          "y": 873.484375,
+          "width": 358,
+          "height": 965.921875
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 1904.40625,
+          "width": 390,
+          "height": 1001.3125
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 2905.71875,
+          "width": 390,
+          "height": 1816.078125
+        }
+      ],
+      "cards": [
+        {
+          "width": 358,
+          "height": 322.6875
+        },
+        {
+          "width": 358,
+          "height": 322.6875
+        }
+      ],
+      "photo": {
+        "x": 16,
+        "y": 988.265625,
+        "width": 358,
+        "height": 202.703125
+      },
+      "video": {
+        "x": 16,
+        "y": 1202.96875,
+        "width": 358,
+        "height": 636.4375
+      },
+      "label": "Смотреть видео",
+      "universalTitle": "Разные кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 650,
+      "lang": "uk",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 20,
+          "y": 728.1875,
+          "width": 610,
+          "height": 168
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 20,
+          "y": 918.1875,
+          "width": 610,
+          "height": 305
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 20,
+          "y": 1247.1875,
+          "width": 610,
+          "height": 27
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 85,
+          "y": 1299.1875,
+          "width": 480,
+          "height": 1652.1875
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 20,
+          "y": 2979.375,
+          "width": 610,
+          "height": 27
+        },
+        {
+          "selector": ".usage-block",
+          "x": 20,
+          "y": 3038.375,
+          "width": 610,
+          "height": 1086.59375
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 4189.96875,
+          "width": 650,
+          "height": 976.84375
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 5166.8125,
+          "width": 650,
+          "height": 2427.515625
+        }
+      ],
+      "cards": [
+        {
+          "width": 420,
+          "height": 369.1875
+        },
+        {
+          "width": 420,
+          "height": 369.1875
+        }
+      ],
+      "photo": {
+        "x": 20,
+        "y": 3127.5625,
+        "width": 610,
+        "height": 345.40625
+      },
+      "video": {
+        "x": 145,
+        "y": 3484.96875,
+        "width": 360,
+        "height": 640
+      },
+      "label": "Дивитися відео",
+      "universalTitle": "Різні кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 650,
+      "lang": "ru",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 20,
+          "y": -1512.8125,
+          "width": 610,
+          "height": 168
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 20,
+          "y": -1322.8125,
+          "width": 610,
+          "height": 305
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 20,
+          "y": -993.8125,
+          "width": 610,
+          "height": 27
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 85,
+          "y": -941.8125,
+          "width": 480,
+          "height": 1630.4375
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 20,
+          "y": 716.625,
+          "width": 610,
+          "height": 27
+        },
+        {
+          "selector": ".usage-block",
+          "x": 20,
+          "y": 775.625,
+          "width": 610,
+          "height": 1086.59375
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 1927.21875,
+          "width": 650,
+          "height": 1003.84375
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 2931.0625,
+          "width": 650,
+          "height": 2427.515625
+        }
+      ],
+      "cards": [
+        {
+          "width": 420,
+          "height": 369.1875
+        },
+        {
+          "width": 420,
+          "height": 369.1875
+        }
+      ],
+      "photo": {
+        "x": 20,
+        "y": 864.8125,
+        "width": 610,
+        "height": 345.40625
+      },
+      "video": {
+        "x": 145,
+        "y": 1222.21875,
+        "width": 360,
+        "height": 640
+      },
+      "label": "Смотреть видео",
+      "universalTitle": "Разные кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 768,
+      "lang": "uk",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 20,
+          "y": 737,
+          "width": 728,
+          "height": 161.953125
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 20,
+          "y": 928.953125,
+          "width": 728,
+          "height": 364
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 20,
+          "y": 1326.953125,
+          "width": 728,
+          "height": 27
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 20,
+          "y": 1387.953125,
+          "width": 728,
+          "height": 762.390625
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 20,
+          "y": 2178.34375,
+          "width": 728,
+          "height": 34.5
+        },
+        {
+          "selector": ".usage-block",
+          "x": 20,
+          "y": 2254.84375,
+          "width": 728,
+          "height": 403.15625
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 2750,
+          "width": 768,
+          "height": 558.0625
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 3308.0625,
+          "width": 768,
+          "height": 685.03125
+        }
+      ],
+      "cards": [
+        {
+          "width": 352,
+          "height": 325.59375
+        },
+        {
+          "width": 352,
+          "height": 325.59375
+        }
+      ],
+      "photo": {
+        "x": 20,
+        "y": 2351.328125,
+        "width": 541.421875,
+        "height": 306.578125
+      },
+      "video": {
+        "x": 575.421875,
+        "y": 2351.234375,
+        "width": 172.5625,
+        "height": 306.765625
+      },
+      "label": "Дивитися відео",
+      "universalTitle": "Різні кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 768,
+      "lang": "ru",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 20,
+          "y": -1006.21875,
+          "width": 728,
+          "height": 161.953125
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 20,
+          "y": -814.265625,
+          "width": 728,
+          "height": 364
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 20,
+          "y": -416.265625,
+          "width": 728,
+          "height": 27
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 20,
+          "y": -355.265625,
+          "width": 728,
+          "height": 739.203125
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 20,
+          "y": 411.9375,
+          "width": 728,
+          "height": 34.5
+        },
+        {
+          "selector": ".usage-block",
+          "x": 20,
+          "y": 488.4375,
+          "width": 728,
+          "height": 403.15625
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 983.59375,
+          "width": 768,
+          "height": 558.0625
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 1541.65625,
+          "width": 768,
+          "height": 685.03125
+        }
+      ],
+      "cards": [
+        {
+          "width": 352,
+          "height": 325.59375
+        },
+        {
+          "width": 352,
+          "height": 325.59375
+        }
+      ],
+      "photo": {
+        "x": 20,
+        "y": 584.921875,
+        "width": 541.421875,
+        "height": 306.578125
+      },
+      "video": {
+        "x": 575.421875,
+        "y": 584.828125,
+        "width": 172.5625,
+        "height": 306.765625
+      },
+      "label": "Смотреть видео",
+      "universalTitle": "Разные кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 1024,
+      "lang": "uk",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 32,
+          "y": 816.3125,
+          "width": 960,
+          "height": 129.5625
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 20,
+          "y": 975.875,
+          "width": 984,
+          "height": 492
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 20,
+          "y": 1501.875,
+          "width": 984,
+          "height": 30.71875
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 20,
+          "y": 1566.59375,
+          "width": 984,
+          "height": 818.34375
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 20,
+          "y": 2412.9375,
+          "width": 984,
+          "height": 34.5
+        },
+        {
+          "selector": ".usage-block",
+          "x": 20,
+          "y": 2489.4375,
+          "width": 984,
+          "height": 516.421875
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 3097.859375,
+          "width": 1024,
+          "height": 674.46875
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 3772.328125,
+          "width": 1024,
+          "height": 785.203125
+        }
+      ],
+      "cards": [
+        {
+          "width": 428,
+          "height": 382.59375
+        },
+        {
+          "width": 428,
+          "height": 382.59375
+        }
+      ],
+      "photo": {
+        "x": 20,
+        "y": 2589.21875,
+        "width": 735.546875,
+        "height": 416.5
+      },
+      "video": {
+        "x": 769.546875,
+        "y": 2589.09375,
+        "width": 234.4375,
+        "height": 416.765625
+      },
+      "label": "Дивитися відео",
+      "universalTitle": "Різні кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 1024,
+      "lang": "ru",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 32,
+          "y": -913.6875,
+          "width": 960,
+          "height": 129.5625
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 20,
+          "y": -754.125,
+          "width": 984,
+          "height": 492
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 20,
+          "y": -228.125,
+          "width": 984,
+          "height": 30.71875
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 20,
+          "y": -163.40625,
+          "width": 984,
+          "height": 818.34375
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 20,
+          "y": 682.9375,
+          "width": 984,
+          "height": 34.5
+        },
+        {
+          "selector": ".usage-block",
+          "x": 20,
+          "y": 759.4375,
+          "width": 984,
+          "height": 516.421875
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 1367.859375,
+          "width": 1024,
+          "height": 674.46875
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 2042.328125,
+          "width": 1024,
+          "height": 809.203125
+        }
+      ],
+      "cards": [
+        {
+          "width": 428,
+          "height": 382.59375
+        },
+        {
+          "width": 428,
+          "height": 382.59375
+        }
+      ],
+      "photo": {
+        "x": 20,
+        "y": 859.21875,
+        "width": 735.546875,
+        "height": 416.5
+      },
+      "video": {
+        "x": 769.546875,
+        "y": 859.09375,
+        "width": 234.4375,
+        "height": 416.765625
+      },
+      "label": "Смотреть видео",
+      "universalTitle": "Разные кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 1440,
+      "lang": "uk",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 240,
+          "y": 889.796875,
+          "width": 960,
+          "height": 129.5625
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 100,
+          "y": 1049.359375,
+          "width": 1240,
+          "height": 620
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 100,
+          "y": 1703.359375,
+          "width": 1240,
+          "height": 34.5
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 100,
+          "y": 1771.859375,
+          "width": 1240,
+          "height": 926.3125
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 100,
+          "y": 2726.171875,
+          "width": 1240,
+          "height": 34.5
+        },
+        {
+          "selector": ".usage-block",
+          "x": 100,
+          "y": 2802.671875,
+          "width": 1240,
+          "height": 635.15625
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 3529.828125,
+          "width": 1440,
+          "height": 674.46875
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 4204.296875,
+          "width": 1440,
+          "height": 844.640625
+        }
+      ],
+      "cards": [
+        {
+          "width": 428,
+          "height": 382.59375
+        },
+        {
+          "width": 428,
+          "height": 382.59375
+        }
+      ],
+      "photo": {
+        "x": 100,
+        "y": 2911.0625,
+        "width": 929.671875,
+        "height": 526.765625
+      },
+      "video": {
+        "x": 1043.671875,
+        "y": 2911.0625,
+        "width": 296.3125,
+        "height": 526.765625
+      },
+      "label": "Дивитися відео",
+      "universalTitle": "Різні кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 1440,
+      "lang": "ru",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 240,
+          "y": -1217.203125,
+          "width": 960,
+          "height": 129.5625
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 100,
+          "y": -1057.640625,
+          "width": 1240,
+          "height": 620
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 100,
+          "y": -403.640625,
+          "width": 1240,
+          "height": 34.5
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 100,
+          "y": -335.140625,
+          "width": 1240,
+          "height": 903.125
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 100,
+          "y": 595.984375,
+          "width": 1240,
+          "height": 34.5
+        },
+        {
+          "selector": ".usage-block",
+          "x": 100,
+          "y": 672.484375,
+          "width": 1240,
+          "height": 635.15625
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 1399.640625,
+          "width": 1440,
+          "height": 674.46875
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 2074.109375,
+          "width": 1440,
+          "height": 844.640625
+        }
+      ],
+      "cards": [
+        {
+          "width": 428,
+          "height": 382.59375
+        },
+        {
+          "width": 428,
+          "height": 382.59375
+        }
+      ],
+      "photo": {
+        "x": 100,
+        "y": 780.875,
+        "width": 929.671875,
+        "height": 526.765625
+      },
+      "video": {
+        "x": 1043.671875,
+        "y": 780.875,
+        "width": 296.3125,
+        "height": 526.765625
+      },
+      "label": "Смотреть видео",
+      "universalTitle": "Разные кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 1920,
+      "lang": "uk",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 480,
+          "y": 934.796875,
+          "width": 960,
+          "height": 129.5625
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 340,
+          "y": 1094.359375,
+          "width": 1240,
+          "height": 620
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 340,
+          "y": 1748.359375,
+          "width": 1240,
+          "height": 34.5
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 340,
+          "y": 1816.859375,
+          "width": 1240,
+          "height": 926.3125
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 340,
+          "y": 2771.171875,
+          "width": 1240,
+          "height": 34.5
+        },
+        {
+          "selector": ".usage-block",
+          "x": 340,
+          "y": 2847.671875,
+          "width": 1240,
+          "height": 635.15625
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 3574.828125,
+          "width": 1920,
+          "height": 674.46875
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 4249.296875,
+          "width": 1920,
+          "height": 844.640625
+        }
+      ],
+      "cards": [
+        {
+          "width": 428,
+          "height": 382.59375
+        },
+        {
+          "width": 428,
+          "height": 382.59375
+        }
+      ],
+      "photo": {
+        "x": 340,
+        "y": 2956.0625,
+        "width": 929.671875,
+        "height": 526.765625
+      },
+      "video": {
+        "x": 1283.671875,
+        "y": 2956.0625,
+        "width": 296.3125,
+        "height": 526.765625
+      },
+      "label": "Дивитися відео",
+      "universalTitle": "Різні кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    },
+    {
+      "width": 1920,
+      "lang": "ru",
+      "overflow": false,
+      "order": [
+        {
+          "selector": ".problem-introduction",
+          "x": 480,
+          "y": -1217.203125,
+          "width": 960,
+          "height": 129.5625
+        },
+        {
+          "selector": ".problem-collage",
+          "x": 340,
+          "y": -1057.640625,
+          "width": 1240,
+          "height": 620
+        },
+        {
+          "selector": ".problem-subtitle",
+          "x": 340,
+          "y": -403.640625,
+          "width": 1240,
+          "height": 34.5
+        },
+        {
+          "selector": ".comparison-grid",
+          "x": 340,
+          "y": -335.140625,
+          "width": 1240,
+          "height": 903.125
+        },
+        {
+          "selector": ".comparison-end",
+          "x": 340,
+          "y": 595.984375,
+          "width": 1240,
+          "height": 34.5
+        },
+        {
+          "selector": ".usage-block",
+          "x": 340,
+          "y": 672.484375,
+          "width": 1240,
+          "height": 635.15625
+        },
+        {
+          "selector": "#universality",
+          "x": 0,
+          "y": 1399.640625,
+          "width": 1920,
+          "height": 674.46875
+        },
+        {
+          "selector": "#how-to-use",
+          "x": 0,
+          "y": 2074.109375,
+          "width": 1920,
+          "height": 844.640625
+        }
+      ],
+      "cards": [
+        {
+          "width": 428,
+          "height": 382.59375
+        },
+        {
+          "width": 428,
+          "height": 382.59375
+        }
+      ],
+      "photo": {
+        "x": 340,
+        "y": 780.875,
+        "width": 929.671875,
+        "height": 526.765625
+      },
+      "video": {
+        "x": 1283.671875,
+        "y": 780.875,
+        "width": 296.3125,
+        "height": 526.765625
+      },
+      "label": "Смотреть видео",
+      "universalTitle": "Разные кнопки – один KLIK!",
+      "wordmarkSpacing": "normal"
+    }
+  ],
+  "playback": [
+    {
+      "mobile": false,
+      "width": 720,
+      "height": 1280,
+      "controls": true,
+      "autoplay": false,
+      "preload": "none",
+      "audioBytes": 12803,
+      "muted": false,
+      "paused": true,
+      "time": 8
+    },
+    {
+      "mobile": true,
+      "width": 720,
+      "height": 1280,
+      "controls": true,
+      "autoplay": false,
+      "preload": "none",
+      "audioBytes": 12803,
+      "muted": false,
+      "paused": true,
+      "time": 8
+    }
+  ],
+  "errors": []
+}
