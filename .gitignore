@@ -113,3 +113,12 @@
 !/klik-preview.html
 !/verify-usage-design.cjs
 !/verify-usage-public.cjs
+!/assets/compatibility/
+/assets/compatibility/*
+!/assets/compatibility/*.webp
+!/assets/compatibility/README.md
+!/VERIFY-COMPARISON-UPDATE.md
+!/verify-comparison-update.cjs
+!/preview/comparison-update-*.png
+!/preview/comparison-update-checks.json
+!/preview/comparison-update-public-links.json
