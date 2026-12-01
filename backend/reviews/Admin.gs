@@ -5,7 +5,7 @@ function krReservedName_(name){
   return /k[li]{2}k/.test(value)||/^(admin|administrator|администратор|адміністратор)$/.test(value);
 }
 function krAdminPage_(p){
-  try{krOwner_();const t=HtmlService.createTemplateFromFile('Admin');t.focusId=krId_(p.comment)?String(p.comment):'';return t.evaluate().setTitle('KLIK – управление комментариями').addMetaTag('viewport','width=device-width, initial-scale=1');}
+  try{krOwner_();const t=HtmlService.createTemplateFromFile('Admin');t.focusId=krId_(p.comment)?String(p.comment):'';const orders=krProperties_().getProperty('ORDERS_ADMIN_URL')||'';t.ordersUrl=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?admin=1)?$/.test(orders)?orders+(orders.includes('?')?'':'?admin=1'):'';return t.evaluate().setTitle('KLIK – управление комментариями').addMetaTag('viewport','width=device-width, initial-scale=1');}
   catch(_){return HtmlService.createHtmlOutput('<!doctype html><meta charset="utf-8"><title>KLIK</title><p>Доступ запрещён. Используйте аккаунт владельца проекта.</p>');}
 }
 function adminBootstrap(){

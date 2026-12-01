@@ -87,6 +87,10 @@
 !/backend/apps-script/*.gs
 !/backend/apps-script/*.html
 !/backend/apps-script/appsscript.json
+!/backend/apps-script/admin-manifest.json
+!/backend/tests/orders-admin.cjs
+!/backend/tests/orders-admin-ui.cjs
+!/ORDERS-ADMIN.md
 !/backend/apps-script/README.md
 **/.clasp*.json
 **/.clasprc*

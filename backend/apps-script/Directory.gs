@@ -98,6 +98,7 @@ function verifiedPoint_(settlementRef,pointRef){
 }
 function doGet(e){
   const p=e&&e.parameter||{};let body;
+  if(p.admin==='1')return koPage_(p);
   try{
     if(p.action==='health')body={ok:true,scope:'UA',features:{pointSearch:true}};
     else if(p.action==='cities')body={ok:true,items:cityLookup_(p.q),features:{pointSearch:true}};
@@ -105,7 +106,7 @@ function doGet(e){
     else if(p.action==='pointsSearch')body=Object.assign({ok:true},pointSearch_(p.city,p.q));
     else if(p.action==='config'){
       const book=SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID'));
-      const cfg=orderSettings_(book);
+      const cfg=koPublicSettings_(book,orderSettings_(book));
       body={ok:true,one:cfg.one,two:cfg.two,yellow:cfg.yellow,blue:cfg.blue,enabled:cfg.enabled,legal:cfg.legal};
     }
     else body={ok:false,error:'unknown_action'};

@@ -24,10 +24,11 @@ function validateOrder_(payload,cfg,point){
   return {name,phone,amount};
 }
 function findOrder_(sheet,requestId){
-  const n=sheet.getLastRow()-1;if(n<=0)return null;
-  const refs=sheet.getRange(2,25,n,1).getDisplayValues();
-  const i=refs.findIndex(r=>r[0]===requestId);
-  return i<0?null:sheet.getRange(i+2,1,1,25).getDisplayValues()[0];
+  const archive=typeof sheet.getParent==='function'?sheet.getParent().getSheetByName('Архів замовлень'):null;
+  for(const current of [sheet,archive].filter(Boolean)){const n=current.getLastRow()-1;if(n<=0)continue;
+   const refs=current.getRange(2,25,n,1).getDisplayValues(),i=refs.findIndex(r=>String(r[0]).replace(/^'/,'')===requestId);
+   if(i>=0)return current.getRange(i+2,1,1,25).getDisplayValues()[0];
+  }return null;
 }
 function createOrderPrivate_(book,payload){
   if(!payload || typeof payload!=='object')throw Error('invalid');
@@ -52,6 +53,7 @@ function createOrderPrivate_(book,payload){
     if(!cfg.enabled)return {ok:false,error:'store_closed'};
     const v=validateOrder_(payload,cfg,point);
     if(v.priceChanged)return {ok:false,error:'price_changed',price:v.price};
+    koReserveNew_(book,payload.colors);
     const counterKey=book.getId()===props.getProperty('KLIK_TEST_BOOK_ID')?'ORDER_TEST_COUNTER':'ORDER_COUNTER';
     notify=counterKey!=='ORDER_TEST_COUNTER';
     const raw=props.getProperty(counterKey);
@@ -66,6 +68,9 @@ function createOrderPrivate_(book,payload){
       textCell_(payload.settlementName),textCell_(point.name),textCell_(point.address),textCell_(point.ref),
       payload.quantity===1?'Одна кнопка':'Дві кнопки',payload.quantity,colors[0],colors[1]||'',v.amount,
       'При отриманні','','','','',payload.language,'Так',textCell_(cfg.legal),'Сайт KLIK',textCell_(payload.requestId)]);
+    try{if(typeof koAudit_==='function'&&book.getSheetByName('Історія замовлень'))koAudit_(book,number,'CREATED',[],sheet.getRange(sheet.getLastRow(),1,1,25).getValues()[0]);}catch(_){
+      try{book.getSheetByName('Журнал').appendRow([new Date(),'Історія замовлення','Помилка',number,'Замовлення збережено; запис історії не підтверджено','audit_error']);}catch(__){}
+    }
     SpreadsheetApp.flush();
     result={ok:true,number,duplicate:false};
   }finally{lock.releaseLock();}

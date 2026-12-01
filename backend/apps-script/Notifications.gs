@@ -9,7 +9,9 @@ function sendOrderNoticePrivate_(book,number,row){
     ...(row[13]?['Колір кнопки №2: '+row[13]]:[]),
     'Вартість товару: '+row[14]+' грн','Оплата: при отриманні','Статус: Нове',
     'Таблиця: '+book.getUrl()].join('\n');
-  MailApp.sendEmail(address,'KLIK – нове замовлення №'+number,body);
+  const panel=PropertiesService.getScriptProperties().getProperty('ORDERS_ADMIN_URL'),link=panel&&/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(panel)?panel+'?admin=1&order='+encodeURIComponent(number):'';
+  const escape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  MailApp.sendEmail({to:address,subject:'KLIK – нове замовлення №'+number,body:body+(link?'\nОткрыть заказ: '+link:''),htmlBody:'<div style="font:16px Arial;color:#10223a"><h2 style="color:#09278c">Нове замовлення KLIK</h2><pre style="white-space:pre-wrap;font:14px Arial;line-height:1.6">'+escape(body)+'</pre>'+(link?'<p><a style="display:inline-block;background:#ffd200;color:#09278c;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:bold" href="'+escape(link)+'">Открыть заказ</a></p>':'')+'</div>'});
 }
 function sendOrderNoticeOnce_(book,number,row){
   if(!/^KLIK\d{6,}$/.test(number))throw Error('invalid_order_number');

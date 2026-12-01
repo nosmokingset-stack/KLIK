@@ -1,5 +1,5 @@
 function summarizeKlik_(rows,today,dayOf) {
-  const statuses = Object.fromEntries(KLIK.statuses.map(s=>[s,0]));
+  const statuses = Object.fromEntries((typeof KO_STATUS!=='undefined'?KO_STATUS:KLIK.statuses).map(s=>[s,0]));
   const colors = {'Жовтий':0,'Синій':0}, packs = {'Одна кнопка':0,'Дві кнопки':0}, days = {};
   let all=0,units=0,value=0,received=0,month=0,daily=0;
   for(const row of rows){
@@ -27,7 +27,8 @@ function refreshStats_(book) {
   const source=book.getSheetByName('Замовлення'), sheet=book.getSheetByName('Статистика');
   const dateOf=d=>d instanceof Date?Utilities.formatDate(d,KLIK.zone,'yyyy-MM-dd'):'';
   const last=source.getLastRow();
-  const data=summarizeKlik_(last<2?[]:source.getRange(2,1,last-1,15).getValues(),dateOf(new Date()),dateOf);
+  const records=typeof koRows_==='function'?koRows_(book).map(r=>r.raw.slice(0,15)):(last<2?[]:source.getRange(2,1,last-1,15).getValues());
+  const data=summarizeKlik_(records,dateOf(new Date()),dateOf);
   const blocks=[
     [1,'Показник','Значення',data.metrics],
     [4,'День','Замовлення',Object.entries(data.days).sort((a,b)=>a[0].localeCompare(b[0]))],
@@ -43,7 +44,7 @@ function refreshStats_(book) {
     sheet.setColumnWidth(col,col===1?325:165);sheet.setColumnWidth(col+1,110);
   }
   sheet.setFrozenRows(1);sheet.setTabColor('#FFD200');
-  sheet.getRange('B14:B16').setNumberFormat('#,##0.00 "грн"');
+  data.metrics.forEach((row,i)=>{if(/Сума оформлених|Вартість отриманих|Середня вартість/.test(row[0]))sheet.getRange(i+2,2).setNumberFormat('#,##0.00 "грн"');});
   sheet.getRange('A2:A18').setWrap(true);
   sheet.getRange('A20').setValue('Отримання визначається за статусом, не за банківською випискою. Часткові повернення не обліковуються.').setWrap(true);
   sheet.setRowHeight(20,75);
@@ -57,5 +58,6 @@ function refreshStats_(book) {
 function onEdit(e) {
   if(!e || !e.range || e.range.getSheet().getName()!=='Замовлення')return;
   if(e.source.getId()!==PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID'))return;
+  if(typeof koObserveEdits_==='function')koObserveEdits_(e);
   refreshStats_(e.source);
 }

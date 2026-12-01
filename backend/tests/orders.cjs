@@ -20,7 +20,7 @@ ctx.LockService={getScriptLock:()=>({waitLock:()=>{assert(!held);held=true},rele
 ctx.PropertiesService={getScriptProperties:()=>({getProperty:k=>k==='ORDER_COUNTER'?seq:null,setProperty:(_,v)=>{seq=v}})};
 ctx.SpreadsheetApp={flush:()=>{}};
 ctx.CacheService={getScriptCache:()=>({get:()=>p.settlementName})};
-ctx.verifiedPoint_=()=>point;
+ctx.verifiedPoint_=()=>point;ctx.koReserveNew_=()=>{};
 assert.equal(ctx.createOrderPrivate_(book,p).number,'KLIK000001');
 sheet.getRange=(r,c)=>({getDisplayValues:()=>c===25?rows.map(x=>[String(x[24]).replace(/^'/,'')]):[rows[r-2].map(x=>String(x).replace(/^'/,''))]});
 assert.equal(ctx.createOrderPrivate_(book,p).duplicate,true);

@@ -12,12 +12,21 @@ ctx.migrateNotificationAddress_();
 assert.equal(addr,'nosmokingset@gmail.com');
 addr='other@example.com';ctx.migrateNotificationAddress_();assert.equal(addr,'other@example.com');
 ctx.sendOrderNoticePrivate_(book,'KLIK000001',Array(25).fill(''));
-assert.equal(sent[0],'other@example.com');
+assert.equal(sent[0].to,'other@example.com');
+const noticeRow=Array(25).fill('');noticeRow[4]='<img src=x onerror=alert(1)>';
+const savedProperties=ctx.PropertiesService;
+ctx.PropertiesService={getScriptProperties:()=>({getProperty:k=>k==='ORDERS_ADMIN_URL'?'https://script.google.com/macros/s/test/exec':null})};
+ctx.sendOrderNoticePrivate_(book,'KLIK000007',noticeRow);
+assert(sent[0].htmlBody.includes('Открыть заказ'));
+assert(sent[0].htmlBody.includes('order=KLIK000007'));
+assert(!sent[0].htmlBody.includes('<img'));
+assert(sent[0].body.includes('Открыть заказ: https://script.google.com/'));
+ctx.PropertiesService=savedProperties;
 for(const [one,two] of [['Жовтий','Жовтий'],['Жовтий','Синій'],['Синій','Жовтий'],['Синій','Синій']]){
   const row=Array(25).fill('');row[12]=one;row[13]=two;
   ctx.sendOrderNoticePrivate_(book,'KLIK000001',row);
-  assert(sent[2].includes('Колір кнопки №1: '+one));
-  assert(sent[2].includes('Колір кнопки №2: '+two));
+  assert(sent[0].body.includes('Колір кнопки №1: '+one));
+  assert(sent[0].body.includes('Колір кнопки №2: '+two));
 }
 const noticeProps={};
 ctx.PropertiesService={getScriptProperties:()=>({getProperty:k=>noticeProps[k]||null,setProperty:(k,v)=>{noticeProps[k]=v}})};
