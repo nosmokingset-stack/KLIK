@@ -26,13 +26,13 @@
    cache.delete(key);cache.set(key,{at:Date.now(),value});while(cache.size>maxEntries)cache.delete(cache.keys().next().value);
    clearTimeout(persistTimer);persistTimer=setTimeout(()=>{try{localStorage.setItem(cacheKey,JSON.stringify([...cache]));}catch(_){}},80);
   }
-  function lookup(action,payload,refresh=false){
+  function lookup(action,payload,refresh=false,options={}){
    const key=keyFor(action,payload),hit=!refresh&&cached(action,payload);if(hit)return Promise.resolve(hit);
    if(pending.has(key))return pending.get(key);
-   const task=request(action,payload).then(value=>{remember(key,value);return value;}).finally(()=>pending.delete(key));pending.set(key,task);return task;
+   const task=request(action,payload,options).then(value=>{remember(key,value);return value;}).finally(()=>pending.delete(key));pending.set(key,task);return task;
   }
-  let selectedCity=null,selectedBranch=null,cityItems=[],branchItems=[],lastCityQuery='';
-  let cityRevision=0,pointRevision=0,cityTimer,pointTimer,cityBusy=false,cityPending=null,pointBusy=false,pointPending=null,pointSearch=false;
+  let selectedCity=null,selectedBranch=null,cityItems=[],branchItems=[],lastCityQuery='',defaultStarted=false,defaultTask=null,customerCityTouched=false;
+  let cityRevision=0,pointRevision=0,cityTimer,pointTimer,cityAbort=null,cityBusy=false,cityPending=null,pointBusy=false,pointPending=null,pointSearch=false;
   let cityState='idle',pointState='idle';
   const notify=()=>onSelection({city:selectedCity,branch:selectedBranch});
   const pointLabel=item=>ru()&&item.nameRu?item.nameRu:item.name;
@@ -85,19 +85,28 @@
   function clearBranch(){selectedBranch=null;branch.value='';branch.disabled=!selectedCity;branchItems=[];pointRevision++;clearTimeout(pointTimer);pointPending=null;pointState='idle';branchStatus.textContent='';pointView.close();notify();}
   function acceptFeatures(result){if(result.features?.pointSearch===true)pointSearch=true;}
   function showCities(items){cityItems=items.filter(validCity);cityState='ready';cityStatus.textContent=cityItems.length?say('Знайдено: ','Найдено: ')+cityItems.length:say('Не знайдено','Не найдено');if(document.activeElement===city)cityView.show(cityItems,selectedCity?.ref,say('Не знайдено. Уточни назву.','Не найдено. Уточни название.'));}
+  function recentCities(q){
+   const query=fold(q),matches=new Map();
+   for(const [key,entry]of cache)if(key.startsWith('cities:')&&Date.now()-entry.at<ttl)for(const item of entry.value.items||[]){
+    const name=fold(item.label?.split(',')[0].replace(/^(?:м\.|с\.|смт\.?|с-ще|селище|місто|село)\s*/u,''));
+    if(validCity(item)&&name.includes(query))matches.set(item.ref,item);
+   }
+   return [...matches.values()].slice(0,30);
+  }
   function scheduleCities(){
-   const q=normalize(city.value),revision=++cityRevision;clearTimeout(cityTimer);cityPending=null;
+   const q=normalize(city.value),revision=++cityRevision;clearTimeout(cityTimer);cityPending=null;cityAbort?.abort();
    if(selectedCity&&city.value===selectedCity.label)return;
    selectedCity=null;clearBranch();cityView.close();cityItems=[];lastCityQuery=q;notify();
    if(q.length<3){cityState='idle';cityStatus.textContent=say('Введи щонайменше 3 символи','Введи не менее 3 символов');return;}
    const hit=cached('cities',{q});if(hit){acceptFeatures(hit);showCities(hit.items||[]);return;}
-   cityState='loading';cityStatus.textContent='';loading(cityView,'city');
-   cityTimer=setTimeout(()=>{cityPending={q,revision};drainCities();},150);
+   cityState='loading';cityStatus.textContent='';const recent=recentCities(q);
+   if(recent.length){cityItems=recent;cityView.show(recent,null);cityStatus.textContent=say('Шукаємо…','Ищем…');}else loading(cityView,'city');
+   cityTimer=setTimeout(()=>{cityPending={q,revision};drainCities();},250);
   }
   async function drainCities(){
    if(cityBusy)return;cityBusy=true;
    try{while(cityPending){const job=cityPending;cityPending=null;if(job.revision!==cityRevision)continue;
-    try{const result=await lookup('cities',{q:job.q});acceptFeatures(result);if(job.revision===cityRevision&&!selectedCity)showCities(result.items||[]);}
+    try{cityAbort=new AbortController();const result=await lookup('cities',{q:job.q},false,{signal:cityAbort.signal});acceptFeatures(result);if(job.revision===cityRevision&&!selectedCity)showCities(result.items||[]);}
     catch(_){if(job.revision===cityRevision){cityState='error';cityStatus.textContent=say('Не вдалося завантажити. Повтори пошук.','Не удалось загрузить. Повтори поиск.');cityView.close();}}
    }}finally{cityBusy=false;}
   }
@@ -156,11 +165,12 @@
   }
   function choose(kind,item){
    if(kind==='city'){
+    customerCityTouched=true;cityAbort?.abort();
     cityRevision++;clearTimeout(cityTimer);cityPending=null;selectedCity=item;city.value=item.label;cityView.close();cityStatus.textContent='';clearBranch();refreshLabels();notify();branch.focus({preventScroll:true});
    }else{pointRevision++;clearTimeout(pointTimer);pointPending=null;selectedBranch=item;branch.value=pointLabel(item);pointView.close();branchStatus.textContent='';notify();}
    root.dispatchEvent(new Event('change',{bubbles:true}));
   }
-  city.addEventListener('input',scheduleCities);branch.addEventListener('input',schedulePoints);
+  city.addEventListener('input',()=>{customerCityTouched=true;scheduleCities();});branch.addEventListener('input',schedulePoints);
   city.addEventListener('focus',()=>{if(cityItems.length)cityView.show(cityItems,selectedCity?.ref);else if(!selectedCity&&normalize(city.value).length>=3)scheduleCities();});
   branch.addEventListener('focus',()=>{if(!selectedCity)return;if(branchItems.length)pointView.show(branchItems,selectedBranch?.ref);if(!selectedBranch)queuePoints(branch.value);});
   document.addEventListener('pointerdown',event=>{if(!event.target.closest('.directory-control')){cityView.close(true);pointView.close(true);}});
@@ -176,6 +186,16 @@
   }
   new MutationObserver(refreshLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   branch.disabled=true;refreshLabels();
-  return {reset(){const ref=selectedCity?.ref;if(ref){snapshots.delete(ref);for(const [key,entry] of cache)if(key.includes(ref)||key.startsWith('cities:')&&entry.value.items?.some(item=>item.ref===ref))cache.delete(key);try{localStorage.setItem(cacheKey,JSON.stringify([...cache]));}catch(_){}}cityRevision++;clearTimeout(cityTimer);cityPending=null;selectedCity=null;cityItems=[];city.value='';cityView.close();cityStatus.textContent='';clearBranch();refreshLabels();notify();},refreshLabels};
+  function initializeDefault(){
+   if(defaultStarted||selectedCity||customerCityTouched)return defaultTask;defaultStarted=true;const revision=cityRevision;
+   defaultTask=lookup('cities',{q:'харків'}).then(result=>{
+    acceptFeatures(result);if(customerCityTouched||selectedCity||cityRevision!==revision||city.value.trim())return;
+    const item=(result.items||[]).find(x=>validCity(x)&&/^м\.\s*Харків,\s*Харківська обл\.?$/i.test(x.label));
+    if(!item)return;cityRevision++;selectedCity=item;city.value=item.label;lastCityQuery='харків';cityState='ready';cityStatus.textContent='';clearBranch();refreshLabels();notify();
+    // Warm the first page without stealing focus or opening a dropdown.
+    queuePoints('');
+   }).catch(()=>{if(!customerCityTouched&&!selectedCity)cityStatus.textContent=say('Не вдалося завантажити. Повтори пошук.','Не удалось загрузить. Повтори поиск.');});return defaultTask;
+  }
+  return {initializeDefault,retry(){if(!selectedCity&&normalize(city.value).length>=3)scheduleCities();else if(selectedCity&&!selectedBranch)queuePoints(branch.value);},reset(){customerCityTouched=true;const ref=selectedCity?.ref;if(ref){snapshots.delete(ref);for(const [key,entry] of cache)if(key.includes(ref)||key.startsWith('cities:')&&entry.value.items?.some(item=>item.ref===ref))cache.delete(key);try{localStorage.setItem(cacheKey,JSON.stringify([...cache]));}catch(_){}}cityRevision++;clearTimeout(cityTimer);cityPending=null;selectedCity=null;cityItems=[];city.value='';cityView.close();cityStatus.textContent='';clearBranch();refreshLabels();notify();},refreshLabels};
  };
 })();

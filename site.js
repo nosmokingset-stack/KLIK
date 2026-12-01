@@ -296,7 +296,7 @@
    const cfg=window.klikPublicConfig;
    document.getElementById('order-total').textContent=(cfg?(count===1?cfg.one:cfg.two):(count===1?199:299))+' '+translations[language].currency;
    const selectedBlue=form.querySelector('[name="color1"]:checked').value==='blue'||count===2&&form.querySelector('[name="color2"]:checked').value==='blue';
-   document.getElementById('blue-status').hidden=!selectedBlue||Boolean(window.klikPublicConfig&&window.klikPublicConfig.blue);
+   document.getElementById('blue-status').hidden=!selectedBlue||window.klikPublicConfig?.blue!==false;
    if(validationActive)validateFields();
   };
   function finishClose(){if(dialog.open)return;syncScrollLock();if(opener&&opener.isConnected)opener.focus({preventScroll:true});}
@@ -319,6 +319,7 @@
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   });
   form.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener('change',()=>{renderOrder();document.getElementById('order-submit-status').hidden=true;}));
+  window.addEventListener('klik:config',renderOrder);
   function nationalDigits(raw){let digits=raw.replace(/\D/g,'');if(digits.startsWith('00380'))digits=digits.slice(2);if(digits.startsWith('380'))digits=digits.slice(3);if(digits.startsWith('0'))digits=digits.slice(1);return digits.slice(0,9);}
   function formatPhone(digits){let value='+380';if(digits.length)value+=' ('+digits.slice(0,2);if(digits.length>=2)value+=')';if(digits.length>2)value+=' '+digits.slice(2,5);if(digits.length>5)value+='-'+digits.slice(5,7);if(digits.length>7)value+='-'+digits.slice(7,9);return value;}
   phone.addEventListener('focus',()=>{if(!phone.value)phone.value='+380';});

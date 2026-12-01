@@ -8,19 +8,10 @@
  let selectedCity=null,selectedBranch=null;
  const ru=()=>document.documentElement.lang==='ru';
  const say=(uk,rus)=>ru()?rus:uk;
- let config=null,requestId=null,inFlight=false,requestNonce='',resultFrame=null;
- function send(action,payload={}){
+ let config=null,configTask=null,configAt=0,requestId=null,inFlight=false,requestNonce='',resultFrame=null;
+ function send(action,payload={},options={}){
   if(!['cities','points','pointsSearch','config'].includes(action))return Promise.reject(Error('invalid'));
-  const callback='klikDirectory_'+crypto.randomUUID().replaceAll('-','');
-  const url=new URL(endpoint);url.searchParams.set('action',action);url.searchParams.set('callback',callback);
-  for(const [key,value] of Object.entries(payload))url.searchParams.set(key,String(value));
-  return new Promise((resolve,reject)=>{
-   const script=document.createElement('script');
-   const cleanup=late=>{clearTimeout(timeout);script.remove();if(late){window[callback]=()=>{};setTimeout(()=>delete window[callback],300000);}else delete window[callback];};
-   const timeout=setTimeout(()=>{cleanup(true);reject(Error('timeout'));},20000);
-   window[callback]=result=>{cleanup(false);if(result&&result.ok)resolve(result);else{const error=Error('unavailable');error.code=result&&result.error;reject(error);}};
-   script.onerror=()=>{cleanup(true);reject(Error('offline'));};script.src=url.href;document.head.append(script);
-  });
+  return window.klikReadJSON(endpoint,action,payload,options);
  }
  const picker=window.createKlikDirectorySearch({root,request:send,endpoint,onSelection:state=>{selectedCity=state.city;selectedBranch=state.branch;}});
  function applyConfig(c){
@@ -35,15 +26,22 @@
    document.querySelectorAll('[data-i18n=saving]').forEach(el=>{el.hidden=saving<=0;if(saving>0)el.textContent=(ru()?'Экономия ':'Економія ')+saving+' грн';});
    root.querySelector('#order-total').textContent=(count===1?c.one:c.two)+' грн';
  }
- async function loadConfig(){
-  try{
+ function loadConfig(){
+  if(configTask)return configTask;
+  configTask=(async()=>{try{
    const c=await send('config');
-   if(!Number.isSafeInteger(c.one)||!Number.isSafeInteger(c.two)||c.one<=0||c.two<=0||typeof c.legal!=='string')throw Error('config');
-   config=window.klikPublicConfig=c;
+   if(!Number.isSafeInteger(c.one)||!Number.isSafeInteger(c.two)||c.one<=0||c.two<=0||typeof c.legal!=='string'||['yellow','blue','enabled'].some(k=>typeof c[k]!=='boolean'))throw Error('config');
+   config=window.klikPublicConfig=c;configAt=Date.now();
    applyConfig(c);
-  }catch(_){config=null;window.klikPublicConfig=null;}
+  }catch(_){config=null;window.klikPublicConfig=null;root.querySelectorAll('[name=color1],[name=color2]').forEach(input=>{input.disabled=input.name==='color2'&&Number(root.querySelector('[name=quantity]:checked').value)===1;});}
+  finally{window.dispatchEvent(new Event('klik:config'));}})().finally(()=>{configTask=null;});return configTask;
  }
  loadConfig();
+ const dialog=root.closest('dialog');
+ const opened=()=>{if(dialog.open){picker.initializeDefault();if(!config||Date.now()-configAt>60000)loadConfig();}};
+ dialog?.addEventListener('toggle',opened);
+ if(dialog)new MutationObserver(opened).observe(dialog,{attributes:true,attributeFilter:['open']});
+ window.addEventListener('online',()=>{loadConfig();picker.retry();});
  document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{if(config)applyConfig(config);}));
  root.addEventListener('input',()=>{if(!inFlight)requestId=null;});
  root.addEventListener('change',()=>{if(!inFlight)requestId=null;});
@@ -87,7 +85,7 @@
    const input=document.createElement('input');input.name=key;input.value=value;post.append(input);
   }
   document.body.append(post);post.submit();post.remove();
-  const timer=setTimeout(()=>{window.removeEventListener('message',response);if(inFlight){inFlight=false;button.disabled=false;show(say('Відповідь не отримано. Спробуй ще раз: поля форми збережено.','Ответ не получен. Попробуй ещё раз: поля формы сохранены.'));}},35000);
+  const timer=setTimeout(()=>{window.removeEventListener('message',response);if(inFlight){inFlight=false;button.disabled=false;show(say('Відповідь не отримано. Спробуй ще раз: поля форми збережено.','Ответ не получен. Попробуй ещё раз: поля формы сохранены.'));}},60000);
   function response(e){
    if(!inFlight||!resultFrame||!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/i.test(e.origin))return;
    function contains(win,target,depth){

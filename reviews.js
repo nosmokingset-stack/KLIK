@@ -14,13 +14,7 @@
  const validEndpoint=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint);
  function apiGet(action,params={}){
   if(!validEndpoint)return Promise.reject(Error('unavailable'));
-  return new Promise((resolve,reject)=>{
-   const callback='__klikReviews_'+random(12),script=document.createElement('script'),url=new URL(endpoint);url.searchParams.set('action',action);url.searchParams.set('callback',callback);Object.entries(params).forEach(([k,v])=>{if(v!==null&&v!==undefined)url.searchParams.set(k,String(v));});
-   let timer=setTimeout(()=>finish(Error('timeout')),15000);
-   function finish(error,data){clearTimeout(timer);script.remove();delete window[callback];error?reject(error):resolve(data);}
-   window[callback]=data=>data&&data.ok===true?finish(null,data):finish(Error(data&&data.error||'unavailable'));
-   script.onerror=()=>finish(Error('network'));script.src=url.href;document.head.append(script);
-  });
+  return window.klikReadJSON(endpoint,action,params,{callbackPrefix:'__klikReviews_',callbackBytes:12});
  }
  function googleOrigin(origin){try{const u=new URL(origin);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/.test(u.hostname));}catch(_){return false;}}
  function apiPost(payload){
@@ -50,5 +44,5 @@
  async function submit(event,state){event.preventDefault();if(submitting)return;const name=state.form.elements.name.value.trim(),text=state.form.elements.text.value.trim();if(name.length<2||name.length>60||text.length<3||text.length>3000){message(state,'invalid');return;}if(!validEndpoint||!visitor){message(state,'unavailable');return;}const fingerprint=JSON.stringify([name,text,state.parentId]);if(!state.request||state.request.fingerprint!==fingerprint)state.request={fingerprint,id:random()};const payload={name,text,parentId:state.parentId,lang:lang(),visitorId:visitor,requestId:state.request.id,website:state.form.elements.website.value};submitting=true;state.busy=true;message(state,'');for(const s of forms.values())s.form.querySelector('[type=submit]').disabled=true;translate();
  try{const token=await getChallenge(),wait=token.waitMs-(Date.now()-token.received);if(wait>0)await new Promise(r=>setTimeout(r,wait));payload.challenge=token.token;await apiPost(payload);if(state.form.elements.text.value.trim()===text)state.form.elements.text.value='';state.request=null;challenge=null;message(state,'success',true);}catch(error){const key=error.message==='reserved_name'?'reserved':error.message==='invalid'?'invalid':error.message==='duplicate'?'duplicate':error.message==='rate_limited'?'rate':['parent_unavailable','thread_full'].includes(error.message)?'parent':'error';if(error.message==='spam')challenge=null;message(state,key);}finally{submitting=false;state.busy=false;for(const s of forms.values())s.form.querySelector('[type=submit]').disabled=false;translate();}}
  bind(home.querySelector('form'));more.addEventListener('click',()=>{if(next)load(true);});new MutationObserver(()=>{translate();render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});translate();
- function begin(){if(initialized)return;initialized=true;load();}if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)begin();},{rootMargin:'200px'});observer.observe(root);}else{visible=true;begin();}setInterval(()=>{if(initialized&&visible&&!document.hidden)load(false,true);},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&initialized&&visible)load(false,true);});
+ function begin(){if(initialized)return;initialized=true;load();}if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)begin();},{rootMargin:'200px'});observer.observe(root);}else{visible=true;begin();}setInterval(()=>{if(initialized&&visible&&!document.hidden)load(false,true);},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&initialized&&visible)load(false,true);});window.addEventListener('online',()=>{if(initialized)load(false,true);});
 })();

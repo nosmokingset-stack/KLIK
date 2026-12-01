@@ -746,6 +746,34 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
 <!-- Required Blogger layout anchor; no blog feed or standard widgets. -->
 <b:section id="bloggerSystem" class="blogger-system" maxwidgets="1" showaddelement="no"></b:section>
 <script type="text/javascript">//<![CDATA[
+/* Anonymous, read-only Apps Script transport. Never use for private/admin data or writes. */
+(()=>{'use strict';
+ const pending=new Map();
+ window.klikReadJSON=function(endpoint,action,params={},options={}){
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)||!['config','cities','points','pointsSearch','list','challenge'].includes(action))return Promise.reject(Error('invalid'));
+  const url=new URL(endpoint);url.searchParams.set('action',action);Object.entries(params).forEach(([k,v])=>{if(v!==null&&v!==undefined)url.searchParams.set(k,String(v));});
+  const key=url.href;if(pending.has(key))return pending.get(key);
+  const timeout=options.timeoutMs||25000;
+  function jsonp(){return new Promise((resolve,reject)=>{
+   const bytes=new Uint8Array(options.callbackBytes||16);crypto.getRandomValues(bytes);const callback=(options.callbackPrefix||'klikDirectory_')+[...bytes].map(x=>x.toString(16).padStart(2,'0')).join(''),script=document.createElement('script'),target=new URL(url);
+   target.searchParams.set('callback',callback);let done=false;
+   const cancel=()=>finish(Error('cancelled'));
+   const finish=(error,data)=>{if(done)return;done=true;clearTimeout(timer);options.signal?.removeEventListener('abort',cancel);script.remove();if(error){window[callback]=()=>{};setTimeout(()=>delete window[callback],300000);}else delete window[callback];error?reject(error):resolve(data);};
+   const timer=setTimeout(()=>finish(Error('timeout')),timeout);if(options.signal?.aborted){cancel();return;}options.signal?.addEventListener('abort',cancel,{once:true});window[callback]=data=>finish(null,data);script.onerror=()=>finish(Error('network'));script.referrerPolicy='no-referrer';script.src=target.href;document.head.append(script);
+  });}
+  const task=(async()=>{
+   let data;
+   try{const controller=new AbortController(),cancel=()=>controller.abort(),timer=setTimeout(cancel,timeout);if(options.signal?.aborted)controller.abort();options.signal?.addEventListener('abort',cancel,{once:true});try{
+    // Omit Google account cookies: public data must not depend on a signed-in account.
+    const response=await fetch(url.href,{credentials:'omit',mode:'cors',redirect:'follow',cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw Error('network');data=await response.json();if(!data||typeof data.ok!=='boolean')throw Error('response');
+   }finally{clearTimeout(timer);options.signal?.removeEventListener('abort',cancel);}}
+   catch(_){if(options.signal?.aborted)throw Error('cancelled');data=await jsonp();}
+   if(!data||data.ok!==true){const error=Error(data?.error||'unavailable');error.code=data?.error;throw error;}return data;
+  })().finally(()=>pending.delete(key));pending.set(key,task);return task;
+ };
+})();
+
 /* KLIK v1.3 – centralized translations; client-only order dialog. */
 (() => {
  'use strict';
@@ -1044,7 +1072,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    const cfg=window.klikPublicConfig;
    document.getElementById('order-total').textContent=(cfg?(count===1?cfg.one:cfg.two):(count===1?199:299))+' '+translations[language].currency;
    const selectedBlue=form.querySelector('[name="color1"]:checked').value==='blue'||count===2&&form.querySelector('[name="color2"]:checked').value==='blue';
-   document.getElementById('blue-status').hidden=!selectedBlue||Boolean(window.klikPublicConfig&&window.klikPublicConfig.blue);
+   document.getElementById('blue-status').hidden=!selectedBlue||window.klikPublicConfig?.blue!==false;
    if(validationActive)validateFields();
   };
   function finishClose(){if(dialog.open)return;syncScrollLock();if(opener&&opener.isConnected)opener.focus({preventScroll:true});}
@@ -1067,6 +1095,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   });
   form.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener('change',()=>{renderOrder();document.getElementById('order-submit-status').hidden=true;}));
+  window.addEventListener('klik:config',renderOrder);
   function nationalDigits(raw){let digits=raw.replace(/\D/g,'');if(digits.startsWith('00380'))digits=digits.slice(2);if(digits.startsWith('380'))digits=digits.slice(3);if(digits.startsWith('0'))digits=digits.slice(1);return digits.slice(0,9);}
   function formatPhone(digits){let value='+380';if(digits.length)value+=' ('+digits.slice(0,2);if(digits.length>=2)value+=')';if(digits.length>2)value+=' '+digits.slice(2,5);if(digits.length>5)value+='-'+digits.slice(5,7);if(digits.length>7)value+='-'+digits.slice(7,9);return value;}
   phone.addEventListener('focus',()=>{if(!phone.value)phone.value='+380';});
@@ -1126,13 +1155,13 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    cache.delete(key);cache.set(key,{at:Date.now(),value});while(cache.size>maxEntries)cache.delete(cache.keys().next().value);
    clearTimeout(persistTimer);persistTimer=setTimeout(()=>{try{localStorage.setItem(cacheKey,JSON.stringify([...cache]));}catch(_){}},80);
   }
-  function lookup(action,payload,refresh=false){
+  function lookup(action,payload,refresh=false,options={}){
    const key=keyFor(action,payload),hit=!refresh&&cached(action,payload);if(hit)return Promise.resolve(hit);
    if(pending.has(key))return pending.get(key);
-   const task=request(action,payload).then(value=>{remember(key,value);return value;}).finally(()=>pending.delete(key));pending.set(key,task);return task;
+   const task=request(action,payload,options).then(value=>{remember(key,value);return value;}).finally(()=>pending.delete(key));pending.set(key,task);return task;
   }
-  let selectedCity=null,selectedBranch=null,cityItems=[],branchItems=[],lastCityQuery='';
-  let cityRevision=0,pointRevision=0,cityTimer,pointTimer,cityBusy=false,cityPending=null,pointBusy=false,pointPending=null,pointSearch=false;
+  let selectedCity=null,selectedBranch=null,cityItems=[],branchItems=[],lastCityQuery='',defaultStarted=false,defaultTask=null,customerCityTouched=false;
+  let cityRevision=0,pointRevision=0,cityTimer,pointTimer,cityAbort=null,cityBusy=false,cityPending=null,pointBusy=false,pointPending=null,pointSearch=false;
   let cityState='idle',pointState='idle';
   const notify=()=>onSelection({city:selectedCity,branch:selectedBranch});
   const pointLabel=item=>ru()&&item.nameRu?item.nameRu:item.name;
@@ -1185,19 +1214,28 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
   function clearBranch(){selectedBranch=null;branch.value='';branch.disabled=!selectedCity;branchItems=[];pointRevision++;clearTimeout(pointTimer);pointPending=null;pointState='idle';branchStatus.textContent='';pointView.close();notify();}
   function acceptFeatures(result){if(result.features?.pointSearch===true)pointSearch=true;}
   function showCities(items){cityItems=items.filter(validCity);cityState='ready';cityStatus.textContent=cityItems.length?say('Знайдено: ','Найдено: ')+cityItems.length:say('Не знайдено','Не найдено');if(document.activeElement===city)cityView.show(cityItems,selectedCity?.ref,say('Не знайдено. Уточни назву.','Не найдено. Уточни название.'));}
+  function recentCities(q){
+   const query=fold(q),matches=new Map();
+   for(const [key,entry]of cache)if(key.startsWith('cities:')&&Date.now()-entry.at<ttl)for(const item of entry.value.items||[]){
+    const name=fold(item.label?.split(',')[0].replace(/^(?:м\.|с\.|смт\.?|с-ще|селище|місто|село)\s*/u,''));
+    if(validCity(item)&&name.includes(query))matches.set(item.ref,item);
+   }
+   return [...matches.values()].slice(0,30);
+  }
   function scheduleCities(){
-   const q=normalize(city.value),revision=++cityRevision;clearTimeout(cityTimer);cityPending=null;
+   const q=normalize(city.value),revision=++cityRevision;clearTimeout(cityTimer);cityPending=null;cityAbort?.abort();
    if(selectedCity&&city.value===selectedCity.label)return;
    selectedCity=null;clearBranch();cityView.close();cityItems=[];lastCityQuery=q;notify();
    if(q.length<3){cityState='idle';cityStatus.textContent=say('Введи щонайменше 3 символи','Введи не менее 3 символов');return;}
    const hit=cached('cities',{q});if(hit){acceptFeatures(hit);showCities(hit.items||[]);return;}
-   cityState='loading';cityStatus.textContent='';loading(cityView,'city');
-   cityTimer=setTimeout(()=>{cityPending={q,revision};drainCities();},150);
+   cityState='loading';cityStatus.textContent='';const recent=recentCities(q);
+   if(recent.length){cityItems=recent;cityView.show(recent,null);cityStatus.textContent=say('Шукаємо…','Ищем…');}else loading(cityView,'city');
+   cityTimer=setTimeout(()=>{cityPending={q,revision};drainCities();},250);
   }
   async function drainCities(){
    if(cityBusy)return;cityBusy=true;
    try{while(cityPending){const job=cityPending;cityPending=null;if(job.revision!==cityRevision)continue;
-    try{const result=await lookup('cities',{q:job.q});acceptFeatures(result);if(job.revision===cityRevision&&!selectedCity)showCities(result.items||[]);}
+    try{cityAbort=new AbortController();const result=await lookup('cities',{q:job.q},false,{signal:cityAbort.signal});acceptFeatures(result);if(job.revision===cityRevision&&!selectedCity)showCities(result.items||[]);}
     catch(_){if(job.revision===cityRevision){cityState='error';cityStatus.textContent=say('Не вдалося завантажити. Повтори пошук.','Не удалось загрузить. Повтори поиск.');cityView.close();}}
    }}finally{cityBusy=false;}
   }
@@ -1256,11 +1294,12 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
   }
   function choose(kind,item){
    if(kind==='city'){
+    customerCityTouched=true;cityAbort?.abort();
     cityRevision++;clearTimeout(cityTimer);cityPending=null;selectedCity=item;city.value=item.label;cityView.close();cityStatus.textContent='';clearBranch();refreshLabels();notify();branch.focus({preventScroll:true});
    }else{pointRevision++;clearTimeout(pointTimer);pointPending=null;selectedBranch=item;branch.value=pointLabel(item);pointView.close();branchStatus.textContent='';notify();}
    root.dispatchEvent(new Event('change',{bubbles:true}));
   }
-  city.addEventListener('input',scheduleCities);branch.addEventListener('input',schedulePoints);
+  city.addEventListener('input',()=>{customerCityTouched=true;scheduleCities();});branch.addEventListener('input',schedulePoints);
   city.addEventListener('focus',()=>{if(cityItems.length)cityView.show(cityItems,selectedCity?.ref);else if(!selectedCity&&normalize(city.value).length>=3)scheduleCities();});
   branch.addEventListener('focus',()=>{if(!selectedCity)return;if(branchItems.length)pointView.show(branchItems,selectedBranch?.ref);if(!selectedBranch)queuePoints(branch.value);});
   document.addEventListener('pointerdown',event=>{if(!event.target.closest('.directory-control')){cityView.close(true);pointView.close(true);}});
@@ -1276,7 +1315,17 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
   }
   new MutationObserver(refreshLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   branch.disabled=true;refreshLabels();
-  return {reset(){const ref=selectedCity?.ref;if(ref){snapshots.delete(ref);for(const [key,entry] of cache)if(key.includes(ref)||key.startsWith('cities:')&&entry.value.items?.some(item=>item.ref===ref))cache.delete(key);try{localStorage.setItem(cacheKey,JSON.stringify([...cache]));}catch(_){}}cityRevision++;clearTimeout(cityTimer);cityPending=null;selectedCity=null;cityItems=[];city.value='';cityView.close();cityStatus.textContent='';clearBranch();refreshLabels();notify();},refreshLabels};
+  function initializeDefault(){
+   if(defaultStarted||selectedCity||customerCityTouched)return defaultTask;defaultStarted=true;const revision=cityRevision;
+   defaultTask=lookup('cities',{q:'харків'}).then(result=>{
+    acceptFeatures(result);if(customerCityTouched||selectedCity||cityRevision!==revision||city.value.trim())return;
+    const item=(result.items||[]).find(x=>validCity(x)&&/^м\.\s*Харків,\s*Харківська обл\.?$/i.test(x.label));
+    if(!item)return;cityRevision++;selectedCity=item;city.value=item.label;lastCityQuery='харків';cityState='ready';cityStatus.textContent='';clearBranch();refreshLabels();notify();
+    // Warm the first page without stealing focus or opening a dropdown.
+    queuePoints('');
+   }).catch(()=>{if(!customerCityTouched&&!selectedCity)cityStatus.textContent=say('Не вдалося завантажити. Повтори пошук.','Не удалось загрузить. Повтори поиск.');});return defaultTask;
+  }
+  return {initializeDefault,retry(){if(!selectedCity&&normalize(city.value).length>=3)scheduleCities();else if(selectedCity&&!selectedBranch)queuePoints(branch.value);},reset(){customerCityTouched=true;const ref=selectedCity?.ref;if(ref){snapshots.delete(ref);for(const [key,entry] of cache)if(key.includes(ref)||key.startsWith('cities:')&&entry.value.items?.some(item=>item.ref===ref))cache.delete(key);try{localStorage.setItem(cacheKey,JSON.stringify([...cache]));}catch(_){}}cityRevision++;clearTimeout(cityTimer);cityPending=null;selectedCity=null;cityItems=[];city.value='';cityView.close();cityStatus.textContent='';clearBranch();refreshLabels();notify();},refreshLabels};
  };
 })();
 
@@ -1290,19 +1339,10 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  let selectedCity=null,selectedBranch=null;
  const ru=()=>document.documentElement.lang==='ru';
  const say=(uk,rus)=>ru()?rus:uk;
- let config=null,requestId=null,inFlight=false,requestNonce='',resultFrame=null;
- function send(action,payload={}){
+ let config=null,configTask=null,configAt=0,requestId=null,inFlight=false,requestNonce='',resultFrame=null;
+ function send(action,payload={},options={}){
   if(!['cities','points','pointsSearch','config'].includes(action))return Promise.reject(Error('invalid'));
-  const callback='klikDirectory_'+crypto.randomUUID().replaceAll('-','');
-  const url=new URL(endpoint);url.searchParams.set('action',action);url.searchParams.set('callback',callback);
-  for(const [key,value] of Object.entries(payload))url.searchParams.set(key,String(value));
-  return new Promise((resolve,reject)=>{
-   const script=document.createElement('script');
-   const cleanup=late=>{clearTimeout(timeout);script.remove();if(late){window[callback]=()=>{};setTimeout(()=>delete window[callback],300000);}else delete window[callback];};
-   const timeout=setTimeout(()=>{cleanup(true);reject(Error('timeout'));},20000);
-   window[callback]=result=>{cleanup(false);if(result&&result.ok)resolve(result);else{const error=Error('unavailable');error.code=result&&result.error;reject(error);}};
-   script.onerror=()=>{cleanup(true);reject(Error('offline'));};script.src=url.href;document.head.append(script);
-  });
+  return window.klikReadJSON(endpoint,action,payload,options);
  }
  const picker=window.createKlikDirectorySearch({root,request:send,endpoint,onSelection:state=>{selectedCity=state.city;selectedBranch=state.branch;}});
  function applyConfig(c){
@@ -1317,15 +1357,22 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    document.querySelectorAll('[data-i18n=saving]').forEach(el=>{el.hidden=saving<=0;if(saving>0)el.textContent=(ru()?'Экономия ':'Економія ')+saving+' грн';});
    root.querySelector('#order-total').textContent=(count===1?c.one:c.two)+' грн';
  }
- async function loadConfig(){
-  try{
+ function loadConfig(){
+  if(configTask)return configTask;
+  configTask=(async()=>{try{
    const c=await send('config');
-   if(!Number.isSafeInteger(c.one)||!Number.isSafeInteger(c.two)||c.one<=0||c.two<=0||typeof c.legal!=='string')throw Error('config');
-   config=window.klikPublicConfig=c;
+   if(!Number.isSafeInteger(c.one)||!Number.isSafeInteger(c.two)||c.one<=0||c.two<=0||typeof c.legal!=='string'||['yellow','blue','enabled'].some(k=>typeof c[k]!=='boolean'))throw Error('config');
+   config=window.klikPublicConfig=c;configAt=Date.now();
    applyConfig(c);
-  }catch(_){config=null;window.klikPublicConfig=null;}
+  }catch(_){config=null;window.klikPublicConfig=null;root.querySelectorAll('[name=color1],[name=color2]').forEach(input=>{input.disabled=input.name==='color2'&&Number(root.querySelector('[name=quantity]:checked').value)===1;});}
+  finally{window.dispatchEvent(new Event('klik:config'));}})().finally(()=>{configTask=null;});return configTask;
  }
  loadConfig();
+ const dialog=root.closest('dialog');
+ const opened=()=>{if(dialog.open){picker.initializeDefault();if(!config||Date.now()-configAt>60000)loadConfig();}};
+ dialog?.addEventListener('toggle',opened);
+ if(dialog)new MutationObserver(opened).observe(dialog,{attributes:true,attributeFilter:['open']});
+ window.addEventListener('online',()=>{loadConfig();picker.retry();});
  document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{if(config)applyConfig(config);}));
  root.addEventListener('input',()=>{if(!inFlight)requestId=null;});
  root.addEventListener('change',()=>{if(!inFlight)requestId=null;});
@@ -1369,7 +1416,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    const input=document.createElement('input');input.name=key;input.value=value;post.append(input);
   }
   document.body.append(post);post.submit();post.remove();
-  const timer=setTimeout(()=>{window.removeEventListener('message',response);if(inFlight){inFlight=false;button.disabled=false;show(say('Відповідь не отримано. Спробуй ще раз: поля форми збережено.','Ответ не получен. Попробуй ещё раз: поля формы сохранены.'));}},35000);
+  const timer=setTimeout(()=>{window.removeEventListener('message',response);if(inFlight){inFlight=false;button.disabled=false;show(say('Відповідь не отримано. Спробуй ще раз: поля форми збережено.','Ответ не получен. Попробуй ещё раз: поля формы сохранены.'));}},60000);
   function response(e){
    if(!inFlight||!resultFrame||!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/i.test(e.origin))return;
    function contains(win,target,depth){
@@ -1418,13 +1465,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  const validEndpoint=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint);
  function apiGet(action,params={}){
   if(!validEndpoint)return Promise.reject(Error('unavailable'));
-  return new Promise((resolve,reject)=>{
-   const callback='__klikReviews_'+random(12),script=document.createElement('script'),url=new URL(endpoint);url.searchParams.set('action',action);url.searchParams.set('callback',callback);Object.entries(params).forEach(([k,v])=>{if(v!==null&&v!==undefined)url.searchParams.set(k,String(v));});
-   let timer=setTimeout(()=>finish(Error('timeout')),15000);
-   function finish(error,data){clearTimeout(timer);script.remove();delete window[callback];error?reject(error):resolve(data);}
-   window[callback]=data=>data&&data.ok===true?finish(null,data):finish(Error(data&&data.error||'unavailable'));
-   script.onerror=()=>finish(Error('network'));script.src=url.href;document.head.append(script);
-  });
+  return window.klikReadJSON(endpoint,action,params,{callbackPrefix:'__klikReviews_',callbackBytes:12});
  }
  function googleOrigin(origin){try{const u=new URL(origin);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/.test(u.hostname));}catch(_){return false;}}
  function apiPost(payload){
@@ -1454,7 +1495,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  async function submit(event,state){event.preventDefault();if(submitting)return;const name=state.form.elements.name.value.trim(),text=state.form.elements.text.value.trim();if(name.length<2||name.length>60||text.length<3||text.length>3000){message(state,'invalid');return;}if(!validEndpoint||!visitor){message(state,'unavailable');return;}const fingerprint=JSON.stringify([name,text,state.parentId]);if(!state.request||state.request.fingerprint!==fingerprint)state.request={fingerprint,id:random()};const payload={name,text,parentId:state.parentId,lang:lang(),visitorId:visitor,requestId:state.request.id,website:state.form.elements.website.value};submitting=true;state.busy=true;message(state,'');for(const s of forms.values())s.form.querySelector('[type=submit]').disabled=true;translate();
  try{const token=await getChallenge(),wait=token.waitMs-(Date.now()-token.received);if(wait>0)await new Promise(r=>setTimeout(r,wait));payload.challenge=token.token;await apiPost(payload);if(state.form.elements.text.value.trim()===text)state.form.elements.text.value='';state.request=null;challenge=null;message(state,'success',true);}catch(error){const key=error.message==='reserved_name'?'reserved':error.message==='invalid'?'invalid':error.message==='duplicate'?'duplicate':error.message==='rate_limited'?'rate':['parent_unavailable','thread_full'].includes(error.message)?'parent':'error';if(error.message==='spam')challenge=null;message(state,key);}finally{submitting=false;state.busy=false;for(const s of forms.values())s.form.querySelector('[type=submit]').disabled=false;translate();}}
  bind(home.querySelector('form'));more.addEventListener('click',()=>{if(next)load(true);});new MutationObserver(()=>{translate();render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});translate();
- function begin(){if(initialized)return;initialized=true;load();}if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)begin();},{rootMargin:'200px'});observer.observe(root);}else{visible=true;begin();}setInterval(()=>{if(initialized&&visible&&!document.hidden)load(false,true);},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&initialized&&visible)load(false,true);});
+ function begin(){if(initialized)return;initialized=true;load();}if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)begin();},{rootMargin:'200px'});observer.observe(root);}else{visible=true;begin();}setInterval(()=>{if(initialized&&visible&&!document.hidden)load(false,true);},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&initialized&&visible)load(false,true);});window.addEventListener('online',()=>{if(initialized)load(false,true);});
 })();
 
 //]]></script>

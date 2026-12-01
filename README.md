@@ -6,6 +6,8 @@ Standalone Blogger XML theme and buildless local preview. Ukrainian is the defau
 
 ## Preview and source
 
+Mobile reliability fix 2026-12-01: anonymous fetch with JSONP fallback, correct unknown/false color settings, default Kharkiv selected by the real carrier Ref, cached search previews and stale-search cancellation. Existing bilingual Nova Poshta search, orders and Reviews services are retained. Real order/comment tests were completed and cleaned up. Physical Android was unavailable; see VERIFY-MOBILE-FIX.md. Install template.xml manually; no backend redeployment is needed. No new archives or screenshots.
+
 Official-domain fix 2026-11-30: orders support HTTPS www.klik.kh.ua and klik.kh.ua. The existing KLIK Orders API was updated to version 12; a real order, sheet persistence, Gmail notification and success UI were verified. The test order was archived outside sales. HTML canonical/og:url use the official www URL. See VERIFY-DOMAIN.md. Install the new template.xml manually to apply the client fix on Blogger.
 
 KLIK Reviews v2 deployed and verified on 2026-12-01: compact bilingual feed, inline replies with preserved drafts, five-root pagination, and a separate Google-authenticated owner panel. Existing Sheets and public endpoint are retained. A full backup preceded removal of 41 old prepared/demo/test rows; one existing visitor comment was preserved. Final technical test messages were removed. See VERIFY-REVIEWS-V2.md and REVIEWS-MODERATION.md for tests and the panel link. XML and standalone HTML include the new UI; live Blogger publication remains manual. Orders version 12, domain fixes and all other sections are retained.

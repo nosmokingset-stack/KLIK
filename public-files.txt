@@ -8,6 +8,7 @@ REVIEWS-MODERATION.md
 VERIFY-COMPARISON-UPDATE.md
 VERIFY-DESIGN.md
 VERIFY-DOMAIN.md
+VERIFY-MOBILE-FIX.md
 VERIFY-REVIEWS-V2.md
 VERIFY-REVIEWS.md
 VERIFY-USAGE-DESIGN.md
@@ -249,6 +250,7 @@ preview/usage-media-1440-uk.png
 preview/usage-media-390-ru.png
 preview/usage-media-390-uk.png
 preview/usage-public-links.json
+public-api.js
 public-files.txt
 references/README.md
 reviews.config.json
@@ -266,6 +268,7 @@ styles-v1.5.css
 template.xml
 verify-comparison-update.cjs
 verify-domain.cjs
+verify-mobile-fix.cjs
 verify-reviews-ui.cjs
 verify-reviews-v2.cjs
 verify-usage-design.cjs

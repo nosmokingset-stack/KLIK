@@ -1,5 +1,7 @@
 # Install KLIK v1.5 in Blogger
 
+Current mobile fix (2026-12-01): install the latest template.xml to activate anonymous API reads, corrected color-state handling and automatic Kharkiv selection. Existing Apps Script URLs and deployments remain valid. After manual installation, test on your Android Chrome at www.klik.kh.ua/?m=1; physical Android was not available during development. See VERIFY-MOBILE-FIX.md.
+
 Reviews v2 release, 2026-12-01: the current template.xml includes the compact comment feed and all previous official-domain/Orders v12 fixes. The existing Reviews public API and separate private owner panel are already deployed. No Google backend reinstall is needed. Install only the theme when ready after visual review. See REVIEWS-MODERATION.md and VERIFY-REVIEWS-V2.md. Keep both Google deployments' access settings unchanged.
 
 The provided template.xml already contains direct public HTTPS image URLs from the KLIK GitHub repository. No manual image upload to Blogger, URL copying or XML image edits are required.
