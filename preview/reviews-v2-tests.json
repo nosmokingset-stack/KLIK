@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "layouts": [
+    {
+      "width": 320,
+      "lang": "uk",
+      "roots": 5
+    },
+    {
+      "width": 320,
+      "lang": "ru",
+      "roots": 5
+    },
+    {
+      "width": 390,
+      "lang": "uk",
+      "roots": 5
+    },
+    {
+      "width": 390,
+      "lang": "ru",
+      "roots": 5
+    },
+    {
+      "width": 768,
+      "lang": "uk",
+      "roots": 5
+    },
+    {
+      "width": 768,
+      "lang": "ru",
+      "roots": 5
+    },
+    {
+      "width": 1440,
+      "lang": "uk",
+      "roots": 5
+    },
+    {
+      "width": 1440,
+      "lang": "ru",
+      "roots": 5
+    }
+  ],
+  "checks": [
+    "5-root pagination",
+    "compact feed",
+    "inline reply and cancel",
+    "draft and focus survive auto refresh",
+    "language draft preservation",
+    "confirmed save only and idempotent retry",
+    "admin adaptive layout and reply/edit",
+    "order/domain/SEO unchanged"
+  ],
+  "errors": [],
+  "fixtures": "Offline UI models only"
+}

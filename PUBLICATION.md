@@ -1,5 +1,7 @@
 # Publication scope: KLIK v1.4
 
+Reviews v2, 2026-12-01: adds only Reviews UI/backend sources, moderation instructions and verification screenshots. Filled-feed/panel layout screenshots use explicitly technical offline fixtures; the native cloud screenshot contains only the disposable technical thread. No real visitor text, Sheets exports, private backups, credentials or working logs are included. All final cloud technical comments were removed. The website theme is delivered for manual owner publication.
+
 Public repository: https://github.com/nosmokingset-stack/KLIK
 
 Version 1.4 reuses the published images. It adds the supplied legal texts in Ukrainian and Russian, the specified shop contact details, twelve preview screenshots and an image availability report. No buyer records, seller registration details or return address were added.

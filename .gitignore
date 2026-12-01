@@ -142,3 +142,9 @@
 !/VERIFY-DOMAIN.md
 !/preview/domain-*.png
 !/preview/domain-ui-tests.json
+!/backend/reviews/*.html
+!/prepare-reviews-v2.cjs
+!/verify-reviews-v2.cjs
+!/VERIFY-REVIEWS-V2.md
+!/preview/reviews-v2-*.png
+!/preview/reviews-v2-tests.json

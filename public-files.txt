@@ -8,6 +8,7 @@ REVIEWS-MODERATION.md
 VERIFY-COMPARISON-UPDATE.md
 VERIFY-DESIGN.md
 VERIFY-DOMAIN.md
+VERIFY-REVIEWS-V2.md
 VERIFY-REVIEWS.md
 VERIFY-USAGE-DESIGN.md
 VERIFY-V1.1.md
@@ -92,9 +93,13 @@ backend/apps-script/Statistics.gs
 backend/apps-script/Transport.gs
 backend/apps-script/appsscript.json
 backend/reviews-tests/reviews.cjs
+backend/reviews/Admin.gs
+backend/reviews/Admin.html
 backend/reviews/Code.gs
+backend/reviews/Maintenance.gs
 backend/reviews/README.md
 backend/reviews/Seed.gs
+backend/reviews/admin-manifest.json
 backend/reviews/appsscript.json
 backend/reviews/examples.json
 backend/tests/color-activation.cjs
@@ -111,6 +116,7 @@ directory.js
 index.html
 klik-preview.html
 legal.html
+prepare-reviews-v2.cjs
 preview/care-v1.3.png
 preview/comparison-update-checks.json
 preview/comparison-update-comparison-1440-ru.png
@@ -205,6 +211,18 @@ preview/reviews-features-1440-uk.png
 preview/reviews-features-390-ru.png
 preview/reviews-features-390-uk.png
 preview/reviews-ui-tests.json
+preview/reviews-v2-admin-1440.png
+preview/reviews-v2-admin-390.png
+preview/reviews-v2-admin-live-thread.png
+preview/reviews-v2-feed-1440-ru.png
+preview/reviews-v2-feed-1440-uk.png
+preview/reviews-v2-feed-390-ru.png
+preview/reviews-v2-feed-390-uk.png
+preview/reviews-v2-live-empty-1440-ru.png
+preview/reviews-v2-live-empty-1440-uk.png
+preview/reviews-v2-live-empty-390-ru.png
+preview/reviews-v2-live-empty-390-uk.png
+preview/reviews-v2-tests.json
 preview/ribbon-care-1440.png
 preview/ribbon-care-390.png
 preview/ribbon-contacts-1440.png
@@ -249,5 +267,6 @@ template.xml
 verify-comparison-update.cjs
 verify-domain.cjs
 verify-reviews-ui.cjs
+verify-reviews-v2.cjs
 verify-usage-design.cjs
 verify-usage-public.cjs

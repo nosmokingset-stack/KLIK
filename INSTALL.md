@@ -1,5 +1,7 @@
 # Install KLIK v1.5 in Blogger
 
+Reviews v2 release, 2026-12-01: the current template.xml includes the compact comment feed and all previous official-domain/Orders v12 fixes. The existing Reviews public API and separate private owner panel are already deployed. No Google backend reinstall is needed. Install only the theme when ready after visual review. See REVIEWS-MODERATION.md and VERIFY-REVIEWS-V2.md. Keep both Google deployments' access settings unchanged.
+
 The provided template.xml already contains direct public HTTPS image URLs from the KLIK GitHub repository. No manual image upload to Blogger, URL copying or XML image edits are required.
 
 The official domain is https://www.klik.kh.ua/. On 2026-11-30, the existing KLIK Orders deployment was updated to version 12, preserving its URL and access settings. It supports both HTTPS www and apex origins; the new client must also be installed through template.xml. A real test order, Google Sheets persistence and Gmail notification were verified; the test was archived outside sales. See VERIFY-DOMAIN.md. DNS and Blogger domain settings need no change.

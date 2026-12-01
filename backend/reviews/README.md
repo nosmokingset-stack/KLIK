@@ -1,17 +1,32 @@
-# KLIK Reviews
+# KLIK Reviews v2
 
-Separate bound Google Apps Script project and private moderation spreadsheet. No dependencies on KLIK Orders, its spreadsheet, Nova Poshta, or NOSMOKINGSET.
+Existing isolated Reviews spreadsheet and Apps Script project, updated 2026-12-01. No Orders or NOSMOKINGSET access. See root VERIFY-REVIEWS-V2.md and REVIEWS-MODERATION.md.
 
-`Code.gs` implements public JSONP list/challenge, confirmed iframe POST acknowledgements, premoderated threads, server validation, locks, idempotency, spam limits, safe cell writes, notification retry, private owner maintenance and cache invalidation. `Seed.gs` adds eight labelled prepared Q&A messages and 28 separate fictional demo messages. `examples.json` is their editable source.
+## Sources and deployments
 
-Public web-app routes never call arbitrary functions. Public output is a whitelist and contains APPROVED messages only when all ancestors are approved. Official roles are assigned server-side, never from request parameters. Underscore-suffixed owner functions cannot be called through google.script.run; they also check owner identity where applicable.
+- Code.gs: anonymous JSONP/POST API, validation, signed challenge, rate limits, confirmed writes, Gmail, storage and audit helpers.
+- Admin.gs / Admin.html: owner-only responsive panel. Each administrative RPC checks active Google identity against both the configured and hardcoded owner, plus an expiring CSRF token. Caller-supplied roles are ignored. Text is rendered with textContent.
+- Maintenance.gs: private owner migration; copies all sheets before narrowly matching known fixtures, archives removed rows and disables old demo/prepared visibility. Never expose through a public route.
+- Seed.gs: infrastructure-only installer, inserts no fixtures. examples.json is historical offline test material only.
+- appsscript.json: public deployment template USER_DEPLOYING / ANYONE_ANONYMOUS.
+- admin-manifest.json: private template USER_ACCESSING / MYSELF, with the same existing scopes.
 
-Create a new spreadsheet titled `KLIK – Відгуки та коментарі`, open its Extensions → Apps Script, name the new bound project `KLIK Reviews`, and install only these sources. Initialize and seed as owner before deploying. The initializer refuses an unnamed or different sheet when no store ID is configured. Keep the spreadsheet private.
+Two frozen deployments share the existing store. Public version 2 retains the previous endpoint. Private version 3 requires the owner's Google account and ?admin=1. Cloud HEAD currently uses the private manifest. For future updates deliberately select the correct manifest/execution/access settings for each deployment; do not expand permissions.
 
-For the one-time editor installation, a temporary public wrapper may call `installKLIKReviews_()`. Remove that wrapper before creating a public deployment. Do not expose installers via doGet/doPost. Configure the manifest from appsscript.json. Deploy as USER_DEPLOYING / ANYONE_ANONYMOUS; the source spreadsheet and script properties remain private.
+Run `node prepare-reviews-v2.cjs` to combine GS sources into ignored output/reviews-v2/Deploy.gs; install Admin.html separately. This command does not deploy, authorize, seed or modify Sheets. Temporary editor maintenance/configuration wrappers were removed before deployment. Private Script Properties hold storage configuration, ADMIN_PANEL_URL and LEGACY_BACKUP_URL. Never commit credentials or spreadsheet exports.
 
-See the Russian moderation guide in the repository root. Local security/integration checks: `node backend/reviews-tests/reviews.cjs`; UI checks: `node verify-reviews-ui.cjs` after generating the local fixtures. Mock tests do not establish Google deployment or email delivery: see VERIFY-REVIEWS.md for the actual cloud test status.
+## Behaviour and safety
 
-Reference read-only review: NOSMOKINGSET revision 0095416fccb4fc09a178ec2c09ba3298f202d8ab, blogger/blogger.xml, FAQ/Reviews client. Retained the anonymous name/text workflow, confirmed success, plain-text rendering and JSONP fallback idea; added true thread pagination, separate roles/data sources and isolated private administration. No reference project files were changed.
+Public output is a whitelist of approved messages whose ancestors are approved. Reserved KLIK variants are rejected server-side. Public requests cannot dispatch administrative actions. The owner check uses Session.getActiveUser, never an effective-user fallback that might identify an anonymous caller as the deployment owner. Private deployment additionally enforces only-owner Google access.
 
-Cloud deployment verified 2026-11-30; live endpoint is in reviews.config.json. The setup wrapper was removed. Installer avoids getUi because editor executions have no spreadsheet UI; onOpen creates the moderation menu when the bound sheet opens. Gmail delivery and the real three-level moderation/hide cycle were verified.
+The panel supports moderation, immediate KLIK replies, approve-and-reply, editing own replies with conflict detection, whole-thread view, hide/restore, branch hide/restore preserving pending states, and confirmed deletion with an Audit copy. Visitor replies remain pending. Existing thread/field/frequency limits remain; layered spam protection cannot guarantee zero spam.
+
+Public UI loads five roots plus descendants and refreshes visible feeds every 45 seconds, preserving forms, drafts, focus and scroll. Drafts are not persisted across page close.
+
+## Tests
+
+`node backend/reviews-tests/reviews.cjs` tests backend with an isolated service/Sheets model.
+
+`node verify-reviews-v2.cjs` tests actual local HTML/CSS/JS with routed files and offline API/RPC models. It needs Playwright and Chrome; adjust the installed desktop-runtime path on another computer. No HTTP server or production writes are required. Historical verify-reviews-ui.cjs targets the superseded v1 UI.
+
+Real Google lifecycle, Gmail and cleanup were verified separately. All final technical comments were removed. Anonymous access was tested; another real Google account was unavailable, so non-owner RPC tests use the service model.

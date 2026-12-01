@@ -8,7 +8,7 @@ function krProperties_(){ return PropertiesService.getScriptProperties(); }
 function krBook_(){ const id=krProperties_().getProperty('REVIEWS_SPREADSHEET_ID'); if(!id)throw Error('unavailable'); return SpreadsheetApp.openById(id); }
 function krOwner_(){
   const active=Session.getActiveUser().getEmail(),owner=krProperties_().getProperty('OWNER_EMAIL');
-  if(!active||!owner||active.toLowerCase()!==owner.toLowerCase())throw Error('owner_only');
+  if(!active||!owner||active.toLowerCase()!=='nosmokingset@gmail.com'||owner.toLowerCase()!=='nosmokingset@gmail.com')throw Error('owner_only');
 }
 function krHash_(s){return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(s))).replace(/=+$/,'');}
 function krText_(s,max,min){
@@ -50,7 +50,7 @@ function krApproved_(rows,settings){
   });
 }
 function krList_(p){
-  const limit=Math.min(8,Math.max(1,Number(p.limit)||4)),cursor=String(p.cursor||''),order=p.order==='oldest'?'oldest':'newest';
+  const limit=Math.min(8,Math.max(1,Number(p.limit)||5)),cursor=String(p.cursor||''),order=p.order==='oldest'?'oldest':'newest';
   if(cursor&&!/^\d{4}-[^|]{10,40}\|[a-zA-Z0-9_-]{8,80}$/.test(cursor))throw Error('invalid');
   const cache=CacheService.getScriptCache(),key='kr:list:'+krRevision_()+':'+order+':'+limit+':'+cursor;
   const cached=cache.get(key);if(cached)return JSON.parse(cached);
@@ -83,6 +83,7 @@ function krRate_(visitor){
 function krSubmit_(p){
   if(!p||typeof p!=='object'||p.website||!/^([a-f0-9]{32})$/.test(String(p.visitorId||''))||!krId_(p.requestId))throw Error('invalid');
   const name=krText_(p.name,60,2).replace(/\s+/g,' '),text=krText_(p.text,3000,3),parentId=String(p.parentId||''),lang=p.lang==='ru'?'ru':'uk';
+  if(krReservedName_(name))throw Error('reserved_name');
   if(parentId&&!krId_(parentId)||/https?:\/\//gi.test(text)&&((text.match(/https?:\/\//gi)||[]).length>2))throw Error('invalid');
   const visitor=krHash_(p.visitorId),hash=krHash_(name+'\n'+text+'\n'+parentId),lock=LockService.getScriptLock();lock.waitLock(10000);
   let saved,book;
@@ -109,13 +110,15 @@ function krSubmit_(p){
 }
 function krNotify_(book,item){
   const to=krSettings_(book).NOTIFY_EMAIL;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to||''))throw Error('notification_config');
-  MailApp.sendEmail({to,subject:'KLIK: новий коментар на модерацію',body:'Ім’я: '+item.name+'\nДата: '+Utilities.formatDate(item.date,'Europe/Kyiv','yyyy-MM-dd HH:mm:ss')+'\n\n'+item.text+'\n\nМодерація: '+book.getUrl()});
+  const panel=krProperties_().getProperty('ADMIN_PANEL_URL');
+  MailApp.sendEmail({to,subject:'KLIK: новий коментар на модерацію',body:'Ім’я: '+item.name+'\nДата: '+Utilities.formatDate(item.date,'Europe/Kyiv','yyyy-MM-dd HH:mm:ss')+'\n\n'+item.text+'\n\nМодерація: '+(panel?panel+'?admin=1&comment='+encodeURIComponent(item.id):book.getUrl())});
   krNotificationStatus_(book,item.id,'SENT');
 }
 function krNotificationStatus_(book,id,status){const sheet=book.getSheetByName('Comments');if(sheet.getLastRow()<2)return;const ids=sheet.getRange(2,1,sheet.getLastRow()-1,1).getValues(),index=ids.findIndex(r=>r[0]===id);if(index>=0)sheet.getRange(index+2,17).setValue(status);}
-function krError_(err){const safe=['invalid','spam','rate_limited','duplicate','request_conflict','closed','parent_unavailable','thread_full'];return {ok:false,error:safe.indexOf(err&&err.message)>=0?err.message:'unavailable'};}
+function krError_(err){const safe=['invalid','reserved_name','spam','rate_limited','duplicate','request_conflict','closed','parent_unavailable','thread_full'];return {ok:false,error:safe.indexOf(err&&err.message)>=0?err.message:'unavailable'};}
 function doGet(e){
   const p=e&&e.parameter||{};let result;
+  if(p.admin==='1')return krAdminPage_(p);
   try{result=p.action==='list'?krList_(p):p.action==='challenge'?krChallenge_(p):{ok:false,error:'invalid'};}catch(err){result=krError_(err);}
   const json=JSON.stringify(result).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
   if(p.callback){if(!/^__klikReviews_[a-f0-9]{24}$/.test(p.callback))return ContentService.createTextOutput('{"ok":false,"error":"invalid"}').setMimeType(ContentService.MimeType.JSON);return ContentService.createTextOutput(p.callback+'('+json+');').setMimeType(ContentService.MimeType.JAVASCRIPT);}
