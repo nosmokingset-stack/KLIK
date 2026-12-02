@@ -6,6 +6,7 @@ const ids=[...reviews.matchAll(/id="([\w-]+)"/g)].map(m=>m[1]);
 let reviewBody=reviews.match(/<main[\s\S]*?<\/main>/)[0].replace(/<header>[\s\S]*?<\/header>/,'<div hidden id="account"></div><button id="refresh" type="button">Обновить комментарии</button>').replace(/<p class="footer">[\s\S]*?<\/p>/,'');
 reviewBody=reviewBody.replace(/<\?[^]*?\?>/g,'');
 let reviewScript=reviews.match(/<script>([\s\S]*?)<\/script>/)[1];
+reviewScript=reviewScript.replace("const actions=el('div','actions');if(item.status==='PENDING')","if(item.technical){n.append(el('p','meta','Технический архив – не отзыв покупателя. Только просмотр.'));return n;}const actions=el('div','actions');if(item.status==='PENDING')");
 reviewScript=reviewScript.replace('document.querySelector(s)',"document.querySelector('#reviews').querySelector(s)");
 reviewScript=reviewScript.replace(/function rpc\(method,p\)\{[^\n]+\}/,"function rpc(method,p){return method==='bootstrap'?Promise.resolve({csrf:'unified',email:window.KA.profile.email}):window.KA.rpc('comments',{values:p});}");
 for(const id of ids){reviewBody=reviewBody.replaceAll('id="'+id+'"','id="review-'+id+'"');reviewScript=reviewScript.replaceAll("'#"+id+"'","'#review-"+id+"'");}
@@ -21,6 +22,7 @@ s=s.replace('<button id="refresh">Обновить</button>','<div class="action
 s=s.replace('<section id="orders">','<section id="home" hidden></section><section id="staff" hidden></section><section id="notifications" hidden></section><section id="activity" hidden></section><section id="reviews" hidden>'+reviewBody+'</section><section id="orders">');
 s=s.replace('Доступ только владельцу KLIK.','Доступ только активным сотрудникам KLIK.');
 s=s.replace("function rpc(action,params={}){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(Error(e.message||'server_error'))).koAdminAction({action,...params,csrf}));}","function rpc(action,params={}){return window.KA.rpc('orders',{action,...params});}");
+s=s.replace("box.append(form);if(data.delivery)","box.append(form);if(data.technical){box.prepend(el('p','notice','Технический архив – не продажа. Только просмотр.'));box.querySelectorAll('input,select,textarea,button').forEach(n=>n.disabled=true);}if(data.delivery)");
 s=s.replace("focusOrder=$('#app').dataset.order;","focusOrder=$('#app').dataset.order,focusComment='<?= comment ?>';");
 s=s.replace("const map={owner_only:","const map={forbidden:'Недостаточно прав для этого действия.',access_denied:'Доступ отключён. Войдите другим аккаунтом.',self_change_forbidden:'Нельзя изменять собственные права.',owner_immutable:'Данные владельца защищены.',cannot_delegate_permission:'Нельзя передавать права, которых у вас нет.',owner_only:");
 s=s.replace("$('#navigation').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;", "/* replaced navigation */$('#navigation').querySelectorAll('button').forEach(b=>{});void(()=>{view='orders';");

@@ -21,7 +21,7 @@ function krAdminGuard_(p){
   if(typeof krUnifiedActor_!=='undefined'&&krUnifiedActor_)return;
   krOwner_();if(!p||typeof p!=='object'||typeof p.csrf!=='string'||CacheService.getScriptCache().get('kr:admin:'+krHash_(p.csrf))!=='nosmokingset@gmail.com')throw Error('session_expired');
 }
-function krAdminItem_(r){return {id:r.id,parentId:r.parentId,rootId:r.rootId,created:r.created,updated:r.updated,status:r.status,name:r.role==='ADMIN'?'KLIK':r.name,text:r.text,official:r.role==='ADMIN',lang:r.lang};}
+function krAdminItem_(r){return {id:r.id,parentId:r.parentId,rootId:r.rootId,created:r.created,updated:r.updated,status:r.status,name:r.role==='ADMIN'?'KLIK':r.name,text:r.text,official:r.role==='ADMIN',lang:r.lang,technical:r.sheet==='Technical tests'};}
 function krAdminState_(rows){
   const map={};rows.forEach(r=>map[r.id]=r);
   const state=r=>{if(['HIDDEN','REJECTED'].indexOf(r.status)>=0)return 'HIDDEN';let p=r,seen={},pending=r.status==='PENDING';
@@ -39,6 +39,7 @@ function adminAction(p){
       return {ok:true,counts,items:all.slice(offset,offset+30).map(krAdminItem_),more:all.length>offset+30,revision:krRevision_()};
     }
     if(!krId_(p.id))throw Error('invalid');const target=states.map[p.id];
+    if(!target&&p.action==='thread'){const archived=krRows_(book,['Technical tests']),test=archived.find(r=>r.id===p.id);if(test)return {ok:true,items:archived.filter(r=>r.rootId===test.rootId).map(krAdminItem_)};}
     if(!target){if(p.action==='delete')return {ok:true};throw Error('not_found');}
     if(p.action==='thread')return {ok:true,items:rows.filter(r=>r.rootId===target.rootId).sort((a,b)=>a.created.localeCompare(b.created)).map(krAdminItem_)};
     const sheet=book.getSheetByName(target.sheet),now=new Date();

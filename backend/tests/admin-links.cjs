@@ -18,5 +18,13 @@ assert.equal(context.kaPanelLink_('orders','KLIK000007'),'https://script.google.
 const base=props.KA_ADMIN_URL;for(const bad of ['https://evil.example/exec','https://script.google.com/macros/u/1/s/id/exec',base+'?authuser=0',base.replace('/exec','/dev')]){props.KA_ADMIN_URL=bad;assert.throws(()=>context.kaPanelLink_('comments',item.id),/admin_link_not_configured/);}props.KA_ADMIN_URL=base;
 context.HtmlService={createHtmlOutput:s=>s};props.REVIEWS_SPREADSHEET_ID='reviews';vm.runInContext(fs.readFileSync('backend/reviews/Code.gs','utf8'),context);vm.runInContext(fs.readFileSync('backend/reviews/Admin.gs','utf8'),context);
 const redirect=context.krAdminPage_({comment:item.id});assert(redirect.includes('/exec?admin=1&amp;comment='+item.id));assert(!context.krAdminPage_({comment:'"><script>bad'}).includes('bad'));
-console.log('PASS: signed comment snapshot delivers to both authorized recipients without reverse callbacks; HTML/plaintext deep links; per-event deduplication; disabled recipient and reply preferences; canonical URL validation; safe legacy redirect. No real email sent.');
+const archivedOrder=order(7,'Нове','Жовтий');sheets['Тести – не продажі']=new Sheet('Тести – не продажі',[Array(25).fill('Header'),archivedOrder]);
+const orderToken=context.koBootstrap().csrf,orderCall=(action,p={})=>context.koAdminAction({action,...p,csrf:orderToken});
+assert.equal(orderCall('get',{number:'KLIK000007'}).technical,true);assert(!context.koRows_(book).some(r=>r.number==='KLIK000007'));
+assert.throws(()=>orderCall('save',{number:'KLIK000007'}),/not_found/);assert.throws(()=>orderCall('restore',{number:'KLIK000007'}),/not_found/);
+const archivedComment=['technical-archived-001','','technical-archived-001',new Date(),new Date(),'PENDING','Тест','Технический комментарий','','','VISITOR','uk','REAL','','','','SENT','',''];
+sheets['Technical tests']=new Sheet('Technical tests',[Array(19).fill('Header'),archivedComment]);context.krUnifiedActor_='nosmokingset@gmail.com';
+const thread=context.adminAction({action:'thread',id:archivedComment[0]});assert.equal(thread.items[0].technical,true);assert(!context.krRows_(book).some(r=>r.id===archivedComment[0]));
+assert.throws(()=>context.adminAction({action:'approve',id:archivedComment[0]}),/not_found/);context.krUnifiedActor_=null;
+console.log('PASS: signed notifications, deduplication, canonical deep links, safe redirect; archived technical records remain privately readable but excluded from working lists, stock and statistics, with mutations blocked. No real email sent.');
 `)(require);

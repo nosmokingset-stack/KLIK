@@ -19,9 +19,9 @@ function krText_(s,max,min){
 function krCell_(s){const v=String(s==null?'':s);return /^[\s\uFEFF]*[=+\-@\t\r]/.test(v)?"'"+v:v;}
 function krPlainCell_(s){const v=String(s==null?'':s);return /^'[\s\uFEFF]*[=+\-@\t\r]/.test(v)?v.slice(1):v;}
 function krId_(s){return /^[a-zA-Z0-9_-]{8,80}$/.test(String(s||''));}
-function krRows_(book){
+function krRows_(book,names=KR_SHEETS){
   const rows=[];
-  KR_SHEETS.forEach(name=>{const sh=book.getSheetByName(name);if(!sh||sh.getLastRow()<2)return;
+  names.forEach(name=>{const sh=book.getSheetByName(name);if(!sh||sh.getLastRow()<2)return;
     sh.getRange(2,1,sh.getLastRow()-1,KR_HEADERS.length).getValues().forEach((r,i)=>{
       if(!r[0])return;
       rows.push({id:String(r[0]),parentId:String(r[1]||''),rootId:String(r[2]||r[0]),created:r[3] instanceof Date?r[3].toISOString():String(r[3]),updated:r[4] instanceof Date?r[4].toISOString():String(r[4]),status:String(r[5]),name:krPlainCell_(r[6]),text:krPlainCell_(r[7]),role:String(r[10]),lang:String(r[11]),source:name==='Demo'?'DEMO':name==='Prepared QA'?'PREPARED_QA':'REAL',requestId:String(r[13]),hash:String(r[14]),visitor:String(r[15]),sheet:name,row:i+2,raw:r});
