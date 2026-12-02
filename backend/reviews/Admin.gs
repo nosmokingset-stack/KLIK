@@ -5,6 +5,11 @@ function krReservedName_(name){
   return /k[li]{2}k/.test(value)||/^(admin|administrator|администратор|адміністратор)$/.test(value);
 }
 function krAdminPage_(p){
+  const center=krProperties_().getProperty('KA_ADMIN_URL');
+  if(/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(center||'')){
+    const url=center+'?admin=1'+(krId_(p.comment)?'&comment='+encodeURIComponent(p.comment):''),safe=url.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+    return HtmlService.createHtmlOutput('<!doctype html><meta charset="utf-8"><base target="_top"><title>KLIK Admin</title><p>Административный центр KLIK переехал.</p><p><a href="'+safe+'">Открыть KLIK Admin</a></p><script>try{window.top.location.replace('+JSON.stringify(url).replace(/</g,'\\u003c')+');}catch(_){}<\/script>');
+  }
   try{krOwner_();const t=HtmlService.createTemplateFromFile('Admin');t.focusId=krId_(p.comment)?String(p.comment):'';const orders=krProperties_().getProperty('ORDERS_ADMIN_URL')||'';t.ordersUrl=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?admin=1)?$/.test(orders)?orders+(orders.includes('?')?'':'?admin=1'):'';return t.evaluate().setTitle('KLIK – управление комментариями').addMetaTag('viewport','width=device-width, initial-scale=1');}
   catch(_){return HtmlService.createHtmlOutput('<!doctype html><meta charset="utf-8"><title>KLIK</title><p>Доступ запрещён. Используйте аккаунт владельца проекта.</p>');}
 }

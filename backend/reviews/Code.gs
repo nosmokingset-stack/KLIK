@@ -111,6 +111,7 @@ function krSubmit_(p){
 function krNotify_(book,item){
   if(typeof krNotifyUnified_==='function'&&krNotifyUnified_(book,item))return;
   const to=krSettings_(book).NOTIFY_EMAIL;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to||''))throw Error('notification_config');
+  if(krProperties_().getProperty('KA_ADMIN_URL'))throw Error('notification_config');
   const panel=krProperties_().getProperty('ADMIN_PANEL_URL');
   MailApp.sendEmail({to,subject:'KLIK: новий коментар на модерацію',body:'Ім’я: '+item.name+'\nДата: '+Utilities.formatDate(item.date,'Europe/Kyiv','yyyy-MM-dd HH:mm:ss')+'\n\n'+item.text+'\n\nМодерація: '+(panel?panel+'?admin=1&comment='+encodeURIComponent(item.id):book.getUrl())});
   krNotificationStatus_(book,item.id,'SENT');
