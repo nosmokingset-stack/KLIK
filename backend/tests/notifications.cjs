@@ -23,11 +23,12 @@ assert(!sent[0].htmlBody.includes('<img'));
 assert(sent[0].body.includes('Открыть заказ: https://script.google.com/'));
 ctx.PropertiesService=savedProperties;
 for(const [one,two] of [['Жовтий','Жовтий'],['Жовтий','Синій'],['Синій','Жовтий'],['Синій','Синій']]){
-  const row=Array(25).fill('');row[12]=one;row[13]=two;
+  const row=Array(25).fill('');row[11]=2;row[12]=one;row[13]=two;
   ctx.sendOrderNoticePrivate_(book,'KLIK000001',row);
   assert(sent[0].body.includes('Колір кнопки №1: '+one));
   assert(sent[0].body.includes('Колір кнопки №2: '+two));
 }
+const single=Array(25).fill('');single[11]=1;single[12]='Синій';single[13]='Жовтий';ctx.sendOrderNoticePrivate_(book,'KLIK000001',single);assert(!sent[0].body.includes('Колір кнопки №2'));
 const noticeProps={};
 ctx.PropertiesService={getScriptProperties:()=>({getProperty:k=>noticeProps[k]||null,setProperty:(k,v)=>{noticeProps[k]=v}})};
 let sends=0;

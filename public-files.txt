@@ -108,6 +108,7 @@ backend/tests/directory-filter.cjs
 backend/tests/directory-retries.cjs
 backend/tests/directory-search.cjs
 backend/tests/notifications.cjs
+backend/tests/order-colors.cjs
 backend/tests/orders-admin-ui.cjs
 backend/tests/orders-admin.cjs
 backend/tests/orders.cjs

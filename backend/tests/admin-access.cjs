@@ -45,6 +45,7 @@ assert.throws(()=>call(admin,'history',{action:'delete'}),/invalid_action/);
 const history=call(owner,'history',{q:'manager@gmail.com'});assert(history.some(x=>x.action==='STAFF_UPDATE'));assert(history.some(x=>x.action==='LOGIN'));
 // A user's identity cannot be injected into the existing legacy RPC surface.
 actor='outsider@gmail.com';assert.throws(()=>context.koAdminAction({action:'list',email:'nosmokingset@gmail.com',csrf:owner.csrf}),/owner_only/);
-console.log('PASS: roles, owner immutability, self-escalation, inactive-session rejection, CSRF, login challenge/verifier/HMAC/replay, per-recipient notification deduplication and revocation, audit access, unchanged Orders services');
+actor='nosmokingset@gmail.com';assert.throws(()=>context.kaOwnerBootstrap(),/owner_login_disabled/);props.KA_OWNER_ONLY='1';assert.equal(context.kaOwnerBootstrap().email,'nosmokingset@gmail.com');assert.throws(()=>call(admin,'session'),/access_denied/);assert.throws(()=>context.kaNewSession_('igoryarmack@gmail.com'),/access_denied/);mail.length=0;context.kaNotifyOrder_('KLIK900003',order(900003,'Нове','Жовтий'));assert.deepEqual(mail.map(m=>m.to),['nosmokingset@gmail.com']);actor='igoryarmack@gmail.com';assert.throws(()=>context.kaOwnerBootstrap(),/owner_only/);props.KA_OWNER_ONLY='0';assert.equal(call(admin,'session').email,'igoryarmack@gmail.com');
+console.log('PASS: temporary owner-only Google bootstrap, existing employee session revocation and mail suppression, reversible role preservation; roles, owner immutability, self-escalation, inactive-session rejection, CSRF, login challenge/verifier/HMAC/replay, per-recipient notification deduplication and revocation, audit access, unchanged Orders services');
 `;
 new Function('require',fixture+checks)(require);

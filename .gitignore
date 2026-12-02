@@ -93,6 +93,7 @@
 !/backend/tests/admin-access.cjs
 !/backend/tests/admin-center-ui.cjs
 !/backend/tests/admin-links.cjs
+!/backend/tests/order-colors.cjs
 !/backend/identity/
 /backend/identity/*
 !/backend/identity/*.gs

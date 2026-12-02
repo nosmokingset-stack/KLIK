@@ -7,7 +7,7 @@ function sendOrderNoticePrivate_(book,number,row){
     'Покупець: '+row[4],'Телефон: '+row[5],'Населений пункт: '+row[6],
     'Точка Нової пошти: '+row[7],'Адреса: '+row[8],'Комплект: '+row[10],
     'Колір кнопки №1: '+row[12],
-    ...(row[13]?['Колір кнопки №2: '+row[13]]:[]),
+    ...(Number(row[11])===2&&row[13]?['Колір кнопки №2: '+row[13]]:[]),
     'Вартість товару: '+row[14]+' грн','Оплата: при отриманні','Статус: Нове',
     'Таблиця: '+book.getUrl()].join('\n');
   const panel=PropertiesService.getScriptProperties().getProperty('ORDERS_ADMIN_URL'),link=panel&&/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(panel)?panel+'?admin=1&order='+encodeURIComponent(number):'';
