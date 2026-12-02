@@ -1,5 +1,6 @@
 // POST never returns customer details. Origin and nonce are transport checks, not authentication.
 function doPost(e){
+  if(['identity','review-notice'].includes(e?.parameter?.ka))return kaPublicPost_(e);
   const p=e&&e.parameter||{},origin=String(p.origin||''),nonce=String(p.nonce||'');
   const allowed=['https://klickkhua.blogspot.com','https://klik.kh.ua','https://www.klik.kh.ua'];
   let result={ok:false,error:'unavailable'};

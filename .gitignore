@@ -88,6 +88,17 @@
 !/backend/apps-script/*.html
 !/backend/apps-script/appsscript.json
 !/backend/apps-script/admin-manifest.json
+!/backend/apps-script/AdminCenterClient.js
+!/backend/tests/build-admin-center.cjs
+!/backend/tests/admin-access.cjs
+!/backend/tests/admin-center-ui.cjs
+!/backend/tests/admin-links.cjs
+!/backend/identity/
+/backend/identity/*
+!/backend/identity/*.gs
+!/backend/identity/*.html
+!/backend/identity/appsscript.json
+!/KLIK-ADMIN.md
 !/backend/tests/orders-admin.cjs
 !/backend/tests/orders-admin-ui.cjs
 !/ORDERS-ADMIN.md

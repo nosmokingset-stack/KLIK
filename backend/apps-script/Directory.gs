@@ -98,7 +98,7 @@ function verifiedPoint_(settlementRef,pointRef){
 }
 function doGet(e){
   const p=e&&e.parameter||{};let body;
-  if(p.admin==='1')return koPage_(p);
+  if(p.admin==='1')return typeof kaPage_==='function'&&PropertiesService.getScriptProperties().getProperty('KA_ENABLED')==='1'?kaPage_(p):koPage_(p);
   try{
     if(p.action==='health')body={ok:true,scope:'UA',features:{pointSearch:true}};
     else if(p.action==='cities')body={ok:true,items:cityLookup_(p.q),features:{pointSearch:true}};

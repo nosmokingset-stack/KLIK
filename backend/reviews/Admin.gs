@@ -13,6 +13,7 @@ function adminBootstrap(){
   return {csrf,email:'nosmokingset@gmail.com'};
 }
 function krAdminGuard_(p){
+  if(typeof krUnifiedActor_!=='undefined'&&krUnifiedActor_)return;
   krOwner_();if(!p||typeof p!=='object'||typeof p.csrf!=='string'||CacheService.getScriptCache().get('kr:admin:'+krHash_(p.csrf))!=='nosmokingset@gmail.com')throw Error('session_expired');
 }
 function krAdminItem_(r){return {id:r.id,parentId:r.parentId,rootId:r.rootId,created:r.created,updated:r.updated,status:r.status,name:r.role==='ADMIN'?'KLIK':r.name,text:r.text,official:r.role==='ADMIN',lang:r.lang};}
@@ -46,7 +47,7 @@ function adminAction(p){
       history.forEach(r=>{if(r[2]==='HIDE'){try{previous[String(r[1])]=JSON.parse(String(r[4])).status;}catch(_){}}});
       const selected=p.action==='restoreThread'?rows.filter(r=>r.rootId===target.rootId):[target];selected.forEach(r=>{if(r.status==='HIDDEN')status(r,['PENDING','APPROVED','REJECTED'].indexOf(previous[r.id])>=0?previous[r.id]:'PENDING','RESTORE');});
     }else if(p.action==='delete'){
-      if(p.confirm!==true)throw Error('confirmation_required');krAudit_(book,target.id,'DELETE',JSON.stringify(target.raw),'');sheet.deleteRow(target.row);
+      if(p.confirm!==true)throw Error('confirmation_required');if(typeof krUnifiedActor_!=='undefined'&&krUnifiedActor_){status(target,'HIDDEN','ARCHIVE');SpreadsheetApp.flush();krInvalidate_();return {ok:true};}krAudit_(book,target.id,'DELETE',JSON.stringify(target.raw),'');sheet.deleteRow(target.row);
     }else if(p.action==='edit'){
       if(!target.role||target.role!=='ADMIN')throw Error('own_replies_only');const text=krText_(p.text,3000,3);
       if(target.text!==text){if(p.updated!==target.updated)throw Error('edit_conflict');krAudit_(book,target.id,'EDIT_REPLY',target.text,text);sheet.getRange(target.row,8).setValue(krCell_(text));sheet.getRange(target.row,5).setValue(now);}

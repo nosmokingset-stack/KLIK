@@ -35,7 +35,7 @@ function krSettings_(book){
 function krRevision_(){return krProperties_().getProperty('PUBLIC_REVISION')||'0';}
 function krInvalidate_(){krProperties_().setProperty('PUBLIC_REVISION',Utilities.getUuid());}
 function krAudit_(book,id,action,before,after){
-  book.getSheetByName('Audit').appendRow([new Date(),krCell_(id),action,krCell_(Session.getActiveUser().getEmail()||'public submit'),krCell_(String(before||'').slice(0,12000)),krCell_(String(after||'').slice(0,12000))]);
+  book.getSheetByName('Audit').appendRow([new Date(),krCell_(id),action,krCell_(typeof krUnifiedActor_!=='undefined'&&krUnifiedActor_?krUnifiedActor_:Session.getActiveUser().getEmail()||'public submit'),krCell_(String(before||'').slice(0,12000)),krCell_(String(after||'').slice(0,12000))]);
 }
 function krPublic_(r){return {id:r.id,parentId:r.parentId,rootId:r.rootId,created:r.created,name:r.role==='ADMIN'?'KLIK':r.name,text:r.text,official:r.role==='ADMIN',lang:r.lang,source:r.source};}
 function krApproved_(rows,settings){
@@ -109,6 +109,7 @@ function krSubmit_(p){
   return {ok:true,saved:true,id:saved.id,status:'PENDING'};
 }
 function krNotify_(book,item){
+  if(typeof krNotifyUnified_==='function'&&krNotifyUnified_(book,item))return;
   const to=krSettings_(book).NOTIFY_EMAIL;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to||''))throw Error('notification_config');
   const panel=krProperties_().getProperty('ADMIN_PANEL_URL');
   MailApp.sendEmail({to,subject:'KLIK: новий коментар на модерацію',body:'Ім’я: '+item.name+'\nДата: '+Utilities.formatDate(item.date,'Europe/Kyiv','yyyy-MM-dd HH:mm:ss')+'\n\n'+item.text+'\n\nМодерація: '+(panel?panel+'?admin=1&comment='+encodeURIComponent(item.id):book.getUrl())});
@@ -125,6 +126,7 @@ function doGet(e){
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
 function doPost(e){
+  if(e?.parameter?.ka==='reviews')return krBridgePost_(e);
   const p=e&&e.parameter||{},origin=String(p.origin||''),nonce=String(p.nonce||'');let result={ok:false,error:'invalid'};
   if(KR_ORIGINS.indexOf(origin)>=0&&/^[a-f0-9]{32}$/.test(nonce)){
     try{const raw=String(p.comment||'');if(raw.length>7000)throw Error('invalid');result=krSubmit_(JSON.parse(raw));}catch(err){result=krError_(err);}
