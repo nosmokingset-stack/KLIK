@@ -5,7 +5,8 @@ const KR_STATUSES = ['PENDING','APPROVED','REJECTED','HIDDEN'];
 const KR_ORIGINS = ['https://klickkhua.blogspot.com','https://klik.kh.ua','https://www.klik.kh.ua','http://127.0.0.1:4177','null'];
 
 function krProperties_(){ return PropertiesService.getScriptProperties(); }
-function krBook_(){ const id=krProperties_().getProperty('REVIEWS_SPREADSHEET_ID'); if(!id)throw Error('unavailable'); return SpreadsheetApp.openById(id); }
+let krQABookId_='';
+function krBook_(){ const id=krQABookId_||krProperties_().getProperty('REVIEWS_SPREADSHEET_ID'); if(!id)throw Error('unavailable'); return SpreadsheetApp.openById(id); }
 function krOwner_(){
   const active=Session.getActiveUser().getEmail(),owner=krProperties_().getProperty('OWNER_EMAIL');
   if(!active||!owner||active.toLowerCase()!=='nosmokingset@gmail.com'||owner.toLowerCase()!=='nosmokingset@gmail.com')throw Error('owner_only');

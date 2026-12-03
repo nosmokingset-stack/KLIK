@@ -54,7 +54,7 @@ function createOrderPrivate_(book,payload){
     const v=validateOrder_(payload,cfg,point);
     if(v.priceChanged)return {ok:false,error:'price_changed',price:v.price};
     koReserveNew_(book,payload.colors);
-    const counterKey=book.getId()===props.getProperty('KLIK_TEST_BOOK_ID')?'ORDER_TEST_COUNTER':'ORDER_COUNTER';
+    const counterKey=[props.getProperty('KLIK_TEST_BOOK_ID'),props.getProperty('KA_QA_ORDERS_BOOK')].includes(book.getId())?'ORDER_TEST_COUNTER':'ORDER_COUNTER';
     notify=counterKey!=='ORDER_TEST_COUNTER';
     const raw=props.getProperty(counterKey);
     if(raw===null&&counterKey==='ORDER_COUNTER')throw Error('counter_missing');

@@ -11,6 +11,12 @@ context.kaInstall_();assert.equal(context.kaEmployees_().length,2);assert.equal(
 const owner=context.kaNewSession_('nosmokingset@gmail.com'),admin=context.kaNewSession_('igoryarmack@gmail.com');
 const call=(who,area,p={})=>context.kaAction({session:who.session,csrf:who.csrf,area,...p});
 assert.equal(call(owner,'session').role,'owner');assert.equal(call(admin,'session').links.sheets,'');
+props.KA_QA_ORDERS_BOOK='isolated-qa';
+assert.throws(()=>call(admin,'session',{qa:true}),/owner_only/);
+assert.equal(call(owner,'session',{qa:true}).qa,true);
+assert.equal(call(owner,'session').qa,false);
+assert.throws(()=>call(owner,'orders',{qa:true,action:'unknown'}),/invalid_action/);
+assert.equal(call(owner,'session').qa,false);
 assert.throws(()=>context.kaAction({area:'orders',action:'list',email:'nosmokingset@gmail.com'}),/session_expired/);
 assert.throws(()=>context.kaNewSession_('unknown@gmail.com'),/access_denied/);
 assert.throws(()=>call({...admin,csrf:'0'.repeat(64)},'orders',{action:'list'}),/session_expired/);

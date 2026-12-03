@@ -167,3 +167,8 @@
 !/VERIFY-MOBILE-FIX.md
 !/preview/reviews-v2-*.png
 !/preview/reviews-v2-tests.json
+
+!/backend/apps-script/OrderCardClient.js
+!/backend/tests/order-workflow.cjs
+
+!/VERIFY-CRM-2026-12-03.md
