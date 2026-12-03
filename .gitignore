@@ -172,3 +172,9 @@
 !/backend/tests/order-workflow.cjs
 
 !/VERIFY-CRM-2026-12-03.md
+
+!/backend/apps-script/CRMClient.js
+!/backend/apps-script/AdminNext.css
+!/backend/tests/finance-orders.cjs
+!/backend/tests/crm-next-ui.cjs
+!/backend/tests/dynamic-prices.cjs

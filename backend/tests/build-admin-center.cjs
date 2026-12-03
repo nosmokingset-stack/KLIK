@@ -3,7 +3,9 @@ const fs=require('fs');
 let s=fs.readFileSync('backend/apps-script/OrdersPanel.html','utf8');
 const cardStart=s.includes('async function copyPhone(')?s.indexOf('async function copyPhone('):s.indexOf('function confirmAction('),cardEnd=s.indexOf('async function mutate(',cardStart);
 if(cardStart<0||cardEnd<0)throw Error('Order card source markers missing');
-s=s.slice(0,cardStart)+fs.readFileSync('backend/apps-script/OrderCardClient.js','utf8')+'\n'+s.slice(cardEnd);
+s=s.slice(0,cardStart)+fs.readFileSync('backend/apps-script/OrderCardClient.js','utf8')+'\n'+fs.readFileSync('backend/apps-script/CRMClient.js','utf8')+'\n'+s.slice(cardEnd);
+s=s.replace(/\/\* CRM_NEXT_STYLE \*\/[\s\S]*?\/\* CRM_NEXT_END \*\//,'');
+s=s.replace('</style>','/* CRM_NEXT_STYLE */'+fs.readFileSync('backend/apps-script/AdminNext.css','utf8')+'/* CRM_NEXT_END */</style>');
 fs.writeFileSync('backend/apps-script/OrdersPanel.html',s);
 
 const reviews=fs.readFileSync('backend/reviews/Admin.html','utf8');

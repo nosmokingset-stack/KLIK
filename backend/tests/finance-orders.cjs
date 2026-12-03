@@ -1,0 +1,34 @@
+const fs=require('fs');
+const fixture=fs.readFileSync('backend/tests/orders-admin.cjs','utf8').split('const token=context.koBootstrap()')[0];
+new Function('require',fixture+String.raw`
+const token=context.koBootstrap().csrf,call=(action,p={})=>context.koAdminAction({action,...p,csrf:token});
+const get=n=>call('get',{number:'KLIK'+String(n).padStart(6,'0')});
+let config0=call('products');call('baseline',{revision:config0.revision,yellow:10,blue:10});let one=get(1);const update=(action,p={})=>one=call(action,{number:one.number,revision:one.revision,...p});
+assert.equal(get(3).finance.status,'Не оплачено');assert.equal(call('stats').actual,0);
+update('status',{status:'Підтверджено'});update('status',{status:'Готове до відправки'});
+assert.throws(()=>update('status',{status:'Відправлено'}),/ttn_required/);
+update('status',{status:'Відправлено',ttn:'20450000000000'});update('status',{status:'Отримано'});
+assert.equal(call('stats').actual,0);assert.equal(call('stats').deliveredValue,398);
+update('payment',{amount:199});assert.equal(call('stats').actual,199);assert.equal(one.finance.paidBy,'nosmokingset@gmail.com');
+const paid=one.revision;update('payment',{amount:199});assert.equal(one.revision,paid);assert.equal(call('stats').actual,199);
+assert.throws(()=>update('payment',{amount:180}),/correction_reason_required/);
+update('payment',{amount:180,reason:'Комиссия исправлена'});assert.equal(call('stats').actual,180);
+let result=call('batch',{operation:'cancelArchive',confirm:true,items:[{number:one.number,revision:one.revision},{number:get(4).number,revision:get(4).revision}]});
+assert.equal(result.results[0].error,'protected_order');assert.equal(get(1).status,'Отримано');
+const balance=call('products').inventory.yellow.available;update('status',{status:'Повернення'});
+assert.equal(call('products').inventory.yellow.available,balance);assert.equal(call('stats').actual,180);
+update('returnReceive',{confirm:true,yellow:1,blue:0});assert.equal(call('products').inventory.yellow.available,balance===null?null:balance+1);
+assert.throws(()=>update('returnReceive',{confirm:true,yellow:1,blue:0}),/return_already_received/);
+update('refund',{amount:100,reason:'Частичный возврат'});assert.equal(call('stats').actual,80);assert.equal(call('stats').refunded,100);
+assert.throws(()=>update('refund',{amount:181,reason:'Полный возврат'}),/refund_exceeds_payment/);
+update('refund',{amount:180,reason:'Полный возврат'});assert.equal(call('stats').actual,0);
+call('archive',{number:one.number,revision:one.revision,confirm:true});one=get(1);assert.equal(one.finance.paid,180);assert.equal(one.finance.refunded,180);assert.equal(call('stats').receivedMoney,180);
+call('restore',{number:one.number,revision:one.revision,confirm:true});assert.equal(get(1).status,'Повернення');
+// Retail price changes never rewrite the historical amount, even in the archive.
+const config=call('products');call('pricesSave',{one:220,two:330,revision:config.revision});assert.equal(get(1).amount,199);assert.equal(call('products').config.one,220);
+assert.equal(call('select',{payment:'paid'}).items.length,1);
+const r=order(5,'Нове','Синій');sheets['Замовлення'].rows.push(r);let five=get(5);
+result=call('batch',{operation:'cancelArchive',confirm:true,items:[{number:five.number,revision:five.revision},{number:get(2).number,revision:'stale'}]});
+assert.equal(result.results[0].ok,true);assert.equal(result.results[1].error,'edit_conflict');assert.equal(get(5).archived,true);assert.equal(get(5).status,'Скасовано');
+console.log('PASS: delivery/payment separation, corrections, refund bounds, protected/partial bulk operations, confirmed return stock, immutable historic prices, archive cash totals and payment filters');
+`)(require);

@@ -1048,7 +1048,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    document.querySelector('.color-fieldsets').classList.toggle('two-colors',count===2);
    document.getElementById('first-color-legend').textContent=translations[language][count===1?'chooseColor':'colorOne'];
    const cfg=window.klikPublicConfig;
-   document.getElementById('order-total').textContent=(cfg?(count===1?cfg.one:cfg.two):(count===1?199:299))+' '+translations[language].currency;
+   if(cfg)document.getElementById('order-total').textContent=(count===1?cfg.one:cfg.two)+' '+translations[language].currency;
    const selectedBlue=form.querySelector('[name="color1"]:checked').value==='blue'||count===2&&form.querySelector('[name="color2"]:checked').value==='blue';
    document.getElementById('blue-status').hidden=!selectedBlue||window.klikPublicConfig?.blue!==false;
    if(validationActive)validateFields();
@@ -1317,13 +1317,15 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  let selectedCity=null,selectedBranch=null;
  const ru=()=>document.documentElement.lang==='ru';
  const say=(uk,rus)=>ru()?rus:uk;
- let config=null,configTask=null,configAt=0,requestId=null,inFlight=false,requestNonce='',resultFrame=null;
+ let config=null,configTask=null,configAt=0,orderComplete=false,requestId=null,inFlight=false,requestNonce='',resultFrame=null;
  function send(action,payload={},options={}){
   if(!['cities','points','pointsSearch','config'].includes(action))return Promise.reject(Error('invalid'));
   return window.klikReadJSON(endpoint,action,payload,options);
  }
  const picker=window.createKlikDirectorySearch({root,request:send,endpoint,onSelection:state=>{selectedCity=state.city;selectedBranch=state.branch;}});
  function applyConfig(c){
+   document.querySelectorAll('meta[name=description],meta[property="og:description"]').forEach(el=>{el.content=el.content.replace(/Одна кнопка – \d+ грн, дві – \d+ грн/,`Одна кнопка – ${c.one} грн, дві – ${c.two} грн`);});
+   root.querySelector('.order-submit').disabled=inFlight||orderComplete||!config||!c.enabled;
    root.querySelector('#order-service-note').hidden=c.enabled;
    const count=Number(root.querySelector('[name=quantity]:checked').value);
    root.querySelectorAll('[name=color1],[name=color2]').forEach(input=>{
@@ -1335,23 +1337,27 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    document.querySelectorAll('[data-i18n=saving]').forEach(el=>{el.hidden=saving<=0;if(saving>0)el.textContent=(ru()?'Экономия ':'Економія ')+saving+' грн';});
    root.querySelector('#order-total').textContent=(count===1?c.one:c.two)+' грн';
  }
- function loadConfig(){
+ function loadConfig(force=false){
+  if(!force&&config&&Date.now()-configAt<12000)return Promise.resolve();
   if(configTask)return configTask;
   configTask=(async()=>{try{
    const c=await send('config');
    if(!Number.isSafeInteger(c.one)||!Number.isSafeInteger(c.two)||c.one<=0||c.two<=0||typeof c.legal!=='string'||['yellow','blue','enabled'].some(k=>typeof c[k]!=='boolean'))throw Error('config');
-   config=window.klikPublicConfig=c;configAt=Date.now();
+   config=window.klikPublicConfig=c;configAt=Date.now();window.klikPricesConfirmed=true;try{sessionStorage.setItem('klikPriceDisplay',JSON.stringify({at:configAt,config:c}));}catch(_){}
    applyConfig(c);
-  }catch(_){config=null;window.klikPublicConfig=null;root.querySelectorAll('[name=color1],[name=color2]').forEach(input=>{input.disabled=input.name==='color2'&&Number(root.querySelector('[name=quantity]:checked').value)===1;});}
+  }catch(_){config=null;window.klikPricesConfirmed=false;root.querySelector('.order-submit').disabled=true;root.querySelector('#order-service-note').hidden=false;root.querySelectorAll('[name=color1],[name=color2]').forEach(input=>{input.disabled=input.name==='color2'&&Number(root.querySelector('[name=quantity]:checked').value)===1;});}
   finally{window.dispatchEvent(new Event('klik:config'));}})().finally(()=>{configTask=null;});return configTask;
  }
  loadConfig();
+ try{const cached=JSON.parse(sessionStorage.getItem('klikPriceDisplay')||'null');if(cached&&Date.now()-cached.at<300000&&Number.isSafeInteger(cached.config.one)&&Number.isSafeInteger(cached.config.two)&&cached.config.one>0&&cached.config.two>0){window.klikPublicConfig=cached.config;applyConfig(cached.config);}}catch(_){}
+ window.klikPricesConfirmed=false;root.querySelector('.order-submit').disabled=true;
+ setInterval(()=>{if(!document.hidden&&Date.now()-configAt>30000)loadConfig(true);},30000);
  const dialog=root.closest('dialog');
  const opened=()=>{if(dialog.open){picker.initializeDefault();if(!config||Date.now()-configAt>60000)loadConfig();}};
  dialog?.addEventListener('toggle',opened);
  if(dialog)new MutationObserver(opened).observe(dialog,{attributes:true,attributeFilter:['open']});
  window.addEventListener('online',()=>{loadConfig();picker.retry();});
- document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{if(config)applyConfig(config);}));
+ document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{if(window.klikPublicConfig)applyConfig(window.klikPublicConfig);}));
  root.addEventListener('input',()=>{if(!inFlight)requestId=null;});
  root.addEventListener('change',()=>{if(!inFlight)requestId=null;});
  root.addEventListener('submit',async event=>{
@@ -1368,8 +1374,8 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
   const selectedQuantity=Number(root.querySelector('[name=quantity]:checked').value);
   const displayedPrice=Number((root.querySelector('#order-total').textContent.match(/\d+/)||[])[0]);
   inFlight=true;button.disabled=true;
-  await loadConfig();
-  inFlight=false;button.disabled=false;
+  await loadConfig(true);
+  inFlight=false;button.disabled=!config||!config.enabled||orderComplete;
   if(!config){show(say('Сервіс замовлень недоступний. Спробуй пізніше.','Сервис заказов недоступен. Попробуй позже.'));return;}
   if(!config.enabled){show(say('Прийом замовлень тимчасово вимкнено.','Приём заказов временно отключён.'));return;}
   const oldPrice=previousConfig?(selectedQuantity===1?previousConfig.one:previousConfig.two):displayedPrice;
@@ -1394,7 +1400,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    const input=document.createElement('input');input.name=key;input.value=value;post.append(input);
   }
   document.body.append(post);post.submit();post.remove();
-  const timer=setTimeout(()=>{window.removeEventListener('message',response);if(inFlight){inFlight=false;button.disabled=false;show(say('Відповідь не отримано. Спробуй ще раз: поля форми збережено.','Ответ не получен. Попробуй ещё раз: поля формы сохранены.'));}},60000);
+  const timer=setTimeout(()=>{window.removeEventListener('message',response);if(inFlight){inFlight=false;button.disabled=!config||!config.enabled||orderComplete;show(say('Відповідь не отримано. Спробуй ще раз: поля форми збережено.','Ответ не получен. Попробуй ещё раз: поля формы сохранены.'));}},60000);
   function response(e){
    if(!inFlight||!resultFrame||!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/i.test(e.origin))return;
    function contains(win,target,depth){
@@ -1404,7 +1410,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
    }
    if(!contains(resultFrame.contentWindow,e.source,0))return;
    if(!e.data||e.data.channel!=='klik-order-v1'||e.data.nonce!==requestNonce)return;
-   clearTimeout(timer);window.removeEventListener('message',response);inFlight=false;button.disabled=false;
+   clearTimeout(timer);window.removeEventListener('message',response);inFlight=false;button.disabled=!config||!config.enabled||orderComplete;
    const r=e.data.result||{};
    if(r.ok&&/^KLIK\d{6,}$/.test(r.number)){
     status.hidden=false;status.classList.add('order-success');status.replaceChildren();
@@ -1415,7 +1421,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
     details.textContent=r.number+' · '+pack+' · '+names+' · '+order.confirmedPrice+' грн · '+selectedBranch.name;
     const contact=document.createElement('p');contact.textContent=say('Найближчим часом ми надішлемо тобі повідомлення для підтвердження замовлення через Telegram, Viber або SMS.','В ближайшее время мы отправим тебе сообщение для подтверждения заказа через Telegram, Viber или SMS.');
     const close=document.createElement('button');close.type='button';close.className='button';close.textContent=say('Закрити','Закрыть');close.addEventListener('click',()=>root.closest('dialog').close());
-    status.append(title,details,contact,close);status.scrollIntoView({block:'nearest'});button.disabled=true;
+    status.append(title,details,contact,close);status.scrollIntoView({block:'nearest'});orderComplete=true;button.disabled=true;
    }else if(r.error==='price_changed'){
     loadConfig();requestId=null;show(say('Ціна змінилася. Перевір нову суму та підтвердь замовлення ще раз.','Цена изменилась. Проверь новую сумму и подтверди заказ ещё раз.'));
    }else if(r.error==='city_expired'){

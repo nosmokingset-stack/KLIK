@@ -294,7 +294,7 @@
    document.querySelector('.color-fieldsets').classList.toggle('two-colors',count===2);
    document.getElementById('first-color-legend').textContent=translations[language][count===1?'chooseColor':'colorOne'];
    const cfg=window.klikPublicConfig;
-   document.getElementById('order-total').textContent=(cfg?(count===1?cfg.one:cfg.two):(count===1?199:299))+' '+translations[language].currency;
+   if(cfg)document.getElementById('order-total').textContent=(count===1?cfg.one:cfg.two)+' '+translations[language].currency;
    const selectedBlue=form.querySelector('[name="color1"]:checked').value==='blue'||count===2&&form.querySelector('[name="color2"]:checked').value==='blue';
    document.getElementById('blue-status').hidden=!selectedBlue||window.klikPublicConfig?.blue!==false;
    if(validationActive)validateFields();

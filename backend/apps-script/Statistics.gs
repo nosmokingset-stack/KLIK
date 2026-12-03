@@ -23,11 +23,12 @@ function summarizeKlik_(rows,today,dayOf) {
     ['Середня вартість чинного замовлення',eligible?value/eligible:0],['Замовлення за сьогодні',daily],['Замовлення за поточний місяць',month]
   ]};
 }
-function refreshStats_(book) {
+function refreshStats_(book,snapshotRows=null) {
   const source=book.getSheetByName('Замовлення'), sheet=book.getSheetByName('Статистика');
   const dateOf=d=>d instanceof Date?Utilities.formatDate(d,KLIK.zone,'yyyy-MM-dd'):'';
   const last=source.getLastRow();
-  const records=typeof koRows_==='function'?koRows_(book).map(r=>r.raw.slice(0,15)):(last<2?[]:source.getRange(2,1,last-1,15).getValues());
+  const allRows=snapshotRows||(typeof koRows_==='function'?koRows_(book):null);
+  const records=allRows?allRows.map(r=>r.raw.slice(0,15)):(last<2?[]:source.getRange(2,1,last-1,15).getValues());
   const data=summarizeKlik_(records,dateOf(new Date()),dateOf);
   const blocks=[
     [1,'Показник','Значення',data.metrics],
@@ -36,6 +37,7 @@ function refreshStats_(book) {
     [10,'Колір','Продано',Object.entries(data.colors)],
     [13,'Комплект','Отримано',Object.entries(data.packs)]
   ];
+  if(allRows&&typeof koFinance_==='function'){const f=koStatistics_(allRows,{});blocks.push([16,'Фінанси','грн',[['Вартість усіх замовлень',f.total],['Вартість активних',f.activeValue],['Вартість відправлених',f.sentValue],['Вартість отриманих',f.deliveredValue],['Очікувані надходження',f.expected],['Фактично отримано коштів',f.receivedMoney],['Фактично повернуто коштів',f.refunded],['Отримано за вирахуванням повернень',f.actual],['Скасовані замовлення',f.cancelledValue],['Замовлення з поверненням',f.returnedValue]]]);}
   for(const [col,a,b,entries] of blocks){
     if(entries.length+1>sheet.getMaxRows())sheet.insertRowsAfter(sheet.getMaxRows(),entries.length+1-sheet.getMaxRows());
     sheet.getRange(1,col,sheet.getMaxRows(),2).clearContent();

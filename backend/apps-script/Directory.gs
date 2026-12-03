@@ -105,8 +105,8 @@ function doGet(e){
     else if(p.action==='points')body=Object.assign({ok:true},cityPage_(p.city,Number(p.page||1)));
     else if(p.action==='pointsSearch')body=Object.assign({ok:true},pointSearch_(p.city,p.q));
     else if(p.action==='config'){
-      const book=SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID'));
-      const cfg=koPublicSettings_(book,orderSettings_(book));
+      const props=PropertiesService.getScriptProperties(),qa=p.qaPrices==='1',id=props.getProperty(qa?'KA_QA_ORDERS_BOOK':'SPREADSHEET_ID');if(!id)throw Error('not_configured');
+      const book=SpreadsheetApp.openById(id),cfg=koPublicSettings_(book,orderSettings_(book));if(qa)cfg.enabled=false;
       body={ok:true,one:cfg.one,two:cfg.two,yellow:cfg.yellow,blue:cfg.blue,enabled:cfg.enabled,legal:cfg.legal};
     }
     else body={ok:false,error:'unknown_action'};
