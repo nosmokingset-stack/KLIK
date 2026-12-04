@@ -15,7 +15,7 @@
  }
  const picker=window.createKlikDirectorySearch({root,request:send,endpoint,onSelection:state=>{selectedCity=state.city;selectedBranch=state.branch;}});
  function applyConfig(c){
-   document.querySelectorAll('meta[name=description],meta[property="og:description"]').forEach(el=>{el.content=el.content.replace(/Одна кнопка – \d+ грн, дві – \d+ грн/,`Одна кнопка – ${c.one} грн, дві – ${c.two} грн`);});
+   document.querySelectorAll('meta[name=description],meta[property="og:description"]').forEach(el=>{el.content=el.content.replace(/Одна насадка – \d+ грн, комплект (?:із двох|из двух) – \d+ грн/,say(`Одна насадка – ${c.one} грн, комплект із двох – ${c.two} грн`,`Одна насадка – ${c.one} грн, комплект из двух – ${c.two} грн`));});
    root.querySelector('.order-submit').disabled=inFlight||orderComplete||!config||!c.enabled;
    root.querySelector('#order-service-note').hidden=c.enabled;
    const count=Number(root.querySelector('[name=quantity]:checked').value);
@@ -107,8 +107,8 @@
     status.hidden=false;status.classList.add('order-success');status.replaceChildren();
     const title=document.createElement('strong');title.textContent=say('Дякуємо за замовлення!','Спасибо за заказ!');
     const details=document.createElement('p');
-    const names=order.colors.map(c=>c==='yellow'?say('жовтий','жёлтый'):say('синій','синий')).join(', ');
-    const pack=order.quantity===1?say('Одна кнопка','Одна кнопка'):say('Дві кнопки','Две кнопки');
+    const names=order.colors.map(c=>c==='yellow'?say('жовта','жёлтая'):say('синя','синяя')).join(', ');
+    const pack=order.quantity===1?say('Одна насадка','Одна насадка'):say('Комплект із двох насадок','Комплект из двух насадок');
     details.textContent=r.number+' · '+pack+' · '+names+' · '+order.confirmedPrice+' грн · '+selectedBranch.name;
     const contact=document.createElement('p');contact.textContent=say('Найближчим часом ми надішлемо тобі повідомлення для підтвердження замовлення через Telegram, Viber або SMS.','В ближайшее время мы отправим тебе сообщение для подтверждения заказа через Telegram, Viber или SMS.');
     const close=document.createElement('button');close.type='button';close.className='button';close.textContent=say('Закрити','Закрыть');close.addEventListener('click',()=>root.closest('dialog').close());
