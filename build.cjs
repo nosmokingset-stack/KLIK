@@ -9,7 +9,11 @@ const base=arg>=0?process.argv[arg+1]:config.baseUrl;
 if(!base||!/^https:\/\//.test(base))throw Error('Asset base must be an HTTPS URL');
 const root=base.replace(/\/$/,'')+'/';
 const xmlEscape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
-const absoluteBody=body.replaceAll('assets/',xmlEscape(root)+'assets/');
+let absoluteBody=body.replaceAll('assets/',xmlEscape(root)+'assets/');
+for(const [asset,url] of Object.entries(config.assetOverrides||{})){
+ if(!/^assets\/[\w./-]+$/.test(asset)||asset.includes('..')||!/^https:\/\//.test(url))throw Error('Invalid asset override');
+ absoluteBody=absoluteBody.replaceAll(xmlEscape(root)+asset,xmlEscape(url));
+}
 const title='KLIK – Магнітна кнопка для води';
 const description='Магнітна кнопка KLIK для автоматів питної води. Один клік і вільні руки! Одна кнопка – 199 грн, дві – 299 грн.';
 const fonts='<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;display=swap" rel="stylesheet"/>';

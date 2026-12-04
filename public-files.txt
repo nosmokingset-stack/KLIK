@@ -54,6 +54,7 @@ assets/products/07-hero-water-1200-white.webp
 assets/products/07-hero-water-640-transparent.webp
 assets/products/07-hero-water-640-white.webp
 assets/products/klik-bottom-master.png
+assets/products/klik-bottom-retouched.webp
 assets/products/klik-bottom.webp
 assets/usage/klik-in-use.mp4
 assets/usage/klik-video-poster.webp
