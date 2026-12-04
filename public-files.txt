@@ -57,6 +57,7 @@ assets/products/klik-bottom-master.png
 assets/products/klik-bottom-retouched.webp
 assets/products/klik-bottom.webp
 assets/usage/klik-in-use.mp4
+assets/usage/klik-two-buttons.webp
 assets/usage/klik-video-poster.webp
 assets/usage/klik-woman-1666.webp
 assets/usage/klik-woman-800.webp
@@ -278,6 +279,8 @@ reviews.js
 serve.cjs
 site.css
 site.js
+gallery.js
+gallery.config.json
 styles-design.css
 styles-directory.css
 styles-reviews.css
@@ -292,6 +295,7 @@ VERIFY-CRM-2026-12-03.md
 VERIFY-DESIGN.md
 verify-domain.cjs
 VERIFY-DOMAIN.md
+verify-gallery.cjs
 verify-mobile-fix.cjs
 VERIFY-MOBILE-FIX.md
 verify-reviews-ui.cjs

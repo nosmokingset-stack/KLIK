@@ -1,0 +1,31 @@
+[
+  {
+    "id": "woman",
+    "type": "photo",
+    "src": "assets/usage/klik-woman-1666.webp",
+    "preview": "assets/usage/klik-woman-800.webp",
+    "width": 1666,
+    "height": 944,
+    "description": {"uk": "Жовта KLIK у дії", "ru": "Жёлтая KLIK в действии"},
+    "alt": {"uk": "Жінка використовує жовту магнітну кнопку KLIK на автоматі води", "ru": "Женщина использует жёлтую магнитную кнопку KLIK на автомате воды"}
+  },
+  {
+    "id": "two-buttons",
+    "type": "photo",
+    "src": "assets/usage/klik-two-buttons.webp",
+    "width": 466,
+    "height": 792,
+    "description": {"uk": "Жовта та синя KLIK на автоматі", "ru": "Жёлтая и синяя KLIK на автомате"},
+    "alt": {"uk": "Жовта та синя кнопки KLIK на автоматі з ємностями для води", "ru": "Жёлтая и синяя кнопки KLIK на автомате с ёмкостями для воды"}
+  },
+  {
+    "id": "video",
+    "type": "video",
+    "src": "assets/usage/klik-in-use.mp4",
+    "preview": "assets/usage/klik-video-poster.webp",
+    "width": 720,
+    "height": 1280,
+    "description": {"uk": "Подивись, як працює KLIK", "ru": "Посмотри, как работает KLIK"},
+    "alt": {"uk": "Відео використання магнітної кнопки KLIK", "ru": "Видео использования магнитной кнопки KLIK"}
+  }
+]

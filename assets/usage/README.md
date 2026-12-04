@@ -7,3 +7,7 @@ The user supplied and approved the photograph and video, and explicitly confirme
 - `klik-video-poster.webp`: ordinary compression of the actual frame at 6 seconds, without generative editing. The play button is HTML, not part of the documentary frame.
 
 The page uses a native HTML5 player with controls, inline playback and `preload="none"`. Playback starts only through a user gesture. The photo is responsive and lazy loaded.
+
+- `klik-two-buttons.webp`: user-supplied 466 × 792 photograph. Conservative median denoising, gamma/brightness and saturation adjustment, light sharpening, WebP quality 92 (38,246 bytes). No generative editing, resizing, cropping, geometric changes or object replacement.
+
+The expandable gallery is defined in `gallery.config.json`: type, full source, optional preview, original dimensions and Ukrainian/Russian description and alternative text. `build.cjs` embeds it without an extra configuration request. Add an item to this array and rebuild; the same CSS supports more slides. Photos use native lazy loading; video files are assigned only after a play gesture.

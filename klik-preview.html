@@ -363,16 +363,71 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
 #care .care-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
 #care .care-feature{display:flex;flex-direction:column;align-items:flex-start;gap:15px;padding:22px;border:1px solid #dce9f5;border-radius:20px;background:#fff;box-shadow:0 6px 18px #14599a08}
 #care .care-feature:nth-child(even) .care-icon{background:#e6f3ff;color:var(--blue)}
-#care .care-magnet-note{max-width:850px;margin:28px auto 0;text-align:center;font-size:14px;line-height:1.65;color:#395674}
 #care .care-appear{transition:opacity .55s ease,transform .55s ease;transition-delay:var(--care-delay,0ms)}
 #care .care-appear.care-waiting{opacity:0;transform:translateY(16px)}
 @media(max-width:1000px){#care .care-content{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:24px}#care .care-photo-surface{padding:22px}#care .care-feature{padding:18px}#care .care-safety{padding:22px;gap:16px}}
-@media(max-width:800px){#care{padding-block:60px 44px}#care .care-content{grid-template-columns:minmax(0,1fr);gap:26px}#care .care-photo{width:min(100%,440px);justify-self:center}#care .care-photo img{width:min(100%,290px)}#care .care-photo-surface{padding:24px 38px}#care .care-heading{margin-bottom:26px}#care .care-heading strong{font-size:16px}#care .care-photo figcaption{font-size:14px}#care .care-features{gap:12px}#care .care-magnet-note{margin-top:24px}}
+@media(max-width:800px){#care{padding-block:60px 44px}#care .care-content{grid-template-columns:minmax(0,1fr);gap:26px}#care .care-photo{width:min(100%,440px);justify-self:center}#care .care-photo img{width:min(100%,290px)}#care .care-photo-surface{padding:24px 38px}#care .care-heading{margin-bottom:26px}#care .care-heading strong{font-size:16px}#care .care-photo figcaption{font-size:14px}#care .care-features{gap:12px}}
 @media(max-width:600px){#hero .hero-grid{grid-template-columns:minmax(0,1fr)}#hero .hero-copy{display:contents}#hero .hero-copy>.wordmark{order:0;text-align:center}#hero h1{order:1;text-align:center}#hero .slogan{order:2;justify-self:center;width:fit-content;max-width:100%}#hero .hero-visual{order:3;width:100%}#hero .hero-copy>.button{order:4;justify-self:center;margin-top:28px}#care .care-safety{padding:20px;gap:16px}#care .care-safety .care-icon{width:58px;height:58px;border-radius:18px}#care .care-safety .care-icon .icon{width:38px;height:38px}#care .care-safety h3{font-size:21px}#care .care-feature{padding:18px 16px}#care h3{font-size:17px}#care .care-icon{width:48px;height:48px;border-radius:15px}#care .care-icon .icon{width:29px;height:29px}}
 @media(max-width:359px){#care .care-features{grid-template-columns:minmax(0,1fr)}#care .care-feature{flex-direction:row;gap:14px}#care .care-safety{flex-direction:column}#care .care-photo-surface{padding:20px 28px}}
 @media(prefers-reduced-motion:reduce){#care .care-appear,#care .care-appear.care-waiting{opacity:1;transform:none;transition:none}}
 
 @media(prefers-reduced-motion:reduce){#care .care-photo img{animation:none;transform:none;will-change:auto}}
+/* Mobile comparison and extensible documentary gallery. */
+.comparison-carousel{position:relative}
+.comparison-dots{display:none}
+.carousel-dots{align-items:center;justify-content:center;gap:4px}
+.carousel-dot{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:transparent;cursor:pointer}
+.carousel-dot::after{content:"";width:8px;height:8px;border-radius:8px;background:#99b8d8;transition:width .2s,background .2s}
+.carousel-dot[aria-current=true]::after{width:20px;background:var(--blue)}
+.usage-gallery{min-width:0;max-width:100%}
+.usage-track{--usage-height:min(414px,calc((100vw - 94px)/2.916));display:flex;gap:14px;align-items:stretch;overflow-x:auto;padding:2px 1px 12px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#9cb9d7 transparent}
+.usage-slide{flex:0 0 calc(var(--usage-height)*var(--media-ratio));min-width:0;margin:0;scroll-snap-align:start}
+.usage-media{position:relative;display:grid;place-items:center;width:100%;height:var(--usage-height);overflow:hidden;border-radius:20px;background:#dfeefa}
+.usage-photo-open{display:block;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:zoom-in}
+.usage-media img,.usage-media video{display:block;width:100%;height:100%;object-fit:contain}
+.usage-media video{background:#092f50}
+.usage-slide figcaption{margin-top:10px;min-height:3em;text-align:center;color:var(--deep);font-size:15px;line-height:1.5;font-weight:600}
+.usage-gallery-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:6px}
+.usage-dots{display:flex}
+.usage-step{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #bfd8ee;border-radius:50%;background:#fff;color:var(--blue);font-size:28px;line-height:1;cursor:pointer}
+.usage-step:disabled{opacity:.35;cursor:default}
+.usage-precautions{margin-top:26px;padding:16px 20px;border:1px solid #d2e6f7;border-radius:16px;background:#ffffffad;color:var(--deep);font-size:16px;line-height:1.6}
+.usage-precautions summary{font-weight:600;cursor:pointer}
+.usage-precautions p{margin-top:12px;color:#375677}
+.usage-lightbox{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:66px 64px 30px;border:0;background:#071c38f7;color:white;overflow:hidden;overscroll-behavior:contain}
+.usage-lightbox[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px}
+.usage-lightbox::backdrop{background:#071c38ed}
+.usage-viewer-stage{display:grid;place-items:center;min-width:0;min-height:0;touch-action:pan-y pinch-zoom}
+.usage-viewer-stage>.usage-media{height:100%;background:transparent;border-radius:12px}
+.usage-viewer-stage img,.usage-viewer-stage video{max-width:100%;max-height:100%;object-fit:contain}
+.usage-viewer-caption{max-width:900px;margin:0 auto;text-align:center;font-size:16px;line-height:1.5}
+.usage-viewer-close,.usage-viewer-step{position:absolute;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff50;border-radius:50%;background:#ffffff18;color:white;font-size:32px;line-height:1;cursor:pointer}
+.usage-viewer-close{top:12px;right:16px}
+.usage-viewer-step{top:50%;transform:translateY(-50%)}
+.usage-viewer-back{left:10px}.usage-viewer-forward{right:10px}
+.usage-viewer-step:disabled{opacity:.25;cursor:default}
+html.usage-viewer-open,html.usage-viewer-open body{overflow:hidden;overscroll-behavior:none}
+@media(max-width:650px){
+ .comparison-grid{display:flex;width:100%;max-width:none;gap:16px;overflow-x:auto;padding:0 0 12px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+ .comparison-grid::-webkit-scrollbar{display:none}
+ .comparison-grid>.comparison-card{flex:0 0 85%;min-width:0;scroll-snap-align:start}
+ .comparison-carousel .comparison-arrow{position:absolute;left:calc(85% - 42px);top:52%;width:60px;margin:0;transform:none;pointer-events:none;transition:opacity .2s}
+ .comparison-arrow svg{animation:klik-swipe-hint 2.8s ease-in-out infinite}
+ .comparison-carousel[data-current="1"] .comparison-arrow{opacity:0}
+ .comparison-dots{display:flex;margin-top:2px}
+ .usage-track{--usage-height:auto;gap:14px;padding:2px 0 10px;scrollbar-width:none}
+ .usage-track::-webkit-scrollbar{display:none}
+ .usage-slide{flex:0 0 85%;min-width:0}
+ .usage-slide .usage-media{height:auto;aspect-ratio:3/4;border-radius:18px}
+ .usage-gallery-controls{margin-top:0}
+ .usage-step{display:none}
+ .usage-lightbox{padding:66px 42px 24px}
+ .usage-viewer-close,.usage-viewer-step{width:36px;height:36px;font-size:28px}
+ .usage-viewer-back{left:3px}.usage-viewer-forward{right:3px}
+ .usage-viewer-caption{font-size:15px}
+}
+@keyframes klik-swipe-hint{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.comparison-arrow svg{animation:none}.usage-track,.comparison-grid{scroll-behavior:auto}.carousel-dot::after{transition:none}}
 
 #reviews{position:relative;isolation:isolate;overflow-x:clip;background:none;--section-background:linear-gradient(#edf7ff,#fff 65%,#f1f8ff)}
 #reviews::before{content:"";position:absolute;inset:0 0 calc(-1 * var(--ribbon-height));z-index:-1;pointer-events:none;background:var(--section-background);mask-image:var(--boundary-top),linear-gradient(#000,#000),var(--boundary-bottom);mask-size:100% var(--ribbon-height),100% calc(100% - 2 * var(--ribbon-height) + 2px),100% var(--ribbon-height);mask-position:top,center,bottom;mask-repeat:no-repeat}
@@ -425,11 +480,12 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
 </symbol>
 <symbol id="feature-casing" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10v3a4 4 0 0 0 8 0v-3M8 10h3m2 0h3"/></symbol>
 <symbol id="feature-touch" viewBox="0 0 24 24"><path d="M9 13V5a2 2 0 0 1 4 0v7l1-1a2 2 0 0 1 3 1l2 4c1 3-1 6-4 6h-3c-2 0-3-1-4-3l-3-4a2 2 0 0 1 3-2l1 1M3 5l2 1m13-3-1 2M5 1l1 2"/></symbol>
+<symbol id="feature-pocket" viewBox="0 0 24 24"><path d="M5 4h14v9c0 4-3 6-7 8-4-2-7-4-7-8V4ZM5 8h14"/><circle cx="12" cy="13" r="1"/></symbol>
 </defs></svg>
 <!-- HEADER START -->
 <header class="site-header"><div class="container header-inner">
  <a class="brand" href="#hero" aria-label="KLIK – на початок" data-i18n-label="home"><img src="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/logo/klik-approved.webp" width="106" height="67" alt="KLIK"/><span class="brand-caption" data-i18n="product">Магнітна кнопка для води</span></a>
- <nav class="nav" id="main-navigation" aria-label="Основна навігація" data-i18n-label="nav"><a href="#problem" data-i18n="benefits">Переваги</a><a href="#how-to-use" data-i18n="how">Як користуватися</a><a href="#care" data-i18n="safetyNav">Безпека</a><a href="#order" data-i18n="priceNav">Ціна</a><a href="#faq" data-i18n="faqNav">FAQ</a><a href="#contacts" data-i18n="contacts">Контакти</a></nav>
+ <nav class="nav" id="main-navigation" aria-label="Основна навігація" data-i18n-label="nav"><a href="#problem" data-i18n="benefits">Переваги</a><a href="#how-to-use" data-i18n="how">Як користуватися</a><a href="#care" data-i18n="safetyNav">Особливості</a><a href="#order" data-i18n="priceNav">Ціна</a><a href="#faq" data-i18n="faqNav">FAQ</a><a href="#contacts" data-i18n="contacts">Контакти</a></nav>
  <div class="languages" role="group" aria-label="Мова сайту" data-i18n-label="language"><button type="button" data-language="uk" aria-pressed="true" lang="uk">UA</button><button type="button" data-language="ru" aria-pressed="false" lang="ru">RU</button></div>
  <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню" data-i18n-label="menu"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg></button>
 </div></header>
@@ -455,7 +511,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  <p class="problem-introduction compare-piece" data-i18n="problemIntroduction">Приходиш до автомата по воду й уже знаєш, що доведеться весь час тримати палець на кнопці, поки наповнюється пляшка. А якщо потрібно набрати декілька пляшок? Рука втомлюється, у морозну погоду мерзнуть пальці, і звичайне набирання води перетворюється на незручний щоденний обов’язок. Але навіщо ускладнювати собі життя, якщо можна зробити цей процес комфортнішим?</p>
  <figure class="problem-collage compare-piece"><img src="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/problem/water-collage-1774.webp" srcset="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/problem/water-collage-800.webp 800w, https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/problem/water-collage-1774.webp 1774w" sizes="(max-width:650px) calc(100vw - 32px), (max-width:1304px) calc(100vw - 64px), 1240px" width="1774" height="887" loading="lazy" decoding="async" alt="Затверджений фотоколаж зі сценами набирання води біля харківських автоматів" data-i18n-alt="collageAlt"/></figure>
  <p class="problem-subtitle compare-piece" data-i18n="difference">Відчуй різницю з KLIK!</p>
- <div class="comparison-grid">
+ <div class="comparison-carousel"><div class="comparison-grid">
   <article class="comparison-card comparison-before compare-piece"><div class="comparison-copy"><h3><span data-i18n="before">До KLIK</span></h3><p data-i18n="beforeDescription">Доводиться постійно утримувати кнопку</p>
     <ul class="comparison-list"><li data-i18n="before1">Втомлюється та болить рука, коли потрібно набрати багато води додому.</li>
       <li data-i18n="before2">У морозну погоду палець мерзне від контакту з холодною металевою кнопкою.</li>
@@ -467,17 +523,12 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
       <li data-i18n="after2">У холодну погоду можна тримати руки в кишенях або рукавичках.</li>
       <li data-i18n="after3">Обидві руки вільні – зручно міняти пляшки та закручувати кришки.</li>
       <li data-i18n="after4">Набирай воду з комфортом, навіть коли її потрібно багато.</li></ul></div><img src="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/comparisons/after-clean-738.webp" srcset="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/comparisons/after-clean-480.webp 480w, https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/comparisons/after-clean-738.webp 738w" sizes="(max-width:650px) calc(100vw - 32px), (max-width:1300px) 44vw, 590px" width="738" height="684" loading="lazy" decoding="async" alt="Жовта магнітна кнопка KLIK на металевій поверхні автомата" data-i18n-alt="afterAlt"/></article>
- </div>
+ </div></div>
  <p class="comparison-end"><strong data-i18n="compareEnd">Маленька кнопка – великий комфорт!</strong></p>
  <section class="usage-block" aria-labelledby="usage-title">
   <header class="usage-intro"><h3 id="usage-title" data-i18n="usageTitle">KLIK у дії!</h3><p data-i18n="usageSubtitle">Подивись, як це працює в реальному житті.</p></header>
- <div class="usage-composition compare-piece">
-  <img class="usage-photo" src="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-woman-1666.webp" srcset="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-woman-800.webp 800w, https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-woman-1666.webp 1666w" sizes="(max-width:650px) calc(100vw - 32px), (max-width:1304px) 73vw, 930px" width="1666" height="944" loading="lazy" decoding="async" alt="Жінка використовує жовту магнітну кнопку KLIK на автоматі води" data-i18n-alt="usagePhotoAlt"/>
-  <div class="usage-video-wrap">
-   <video id="usage-video" controls="controls" playsinline="playsinline" preload="none" width="720" height="1280" poster="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-video-poster.webp" aria-label="Відео використання магнітної кнопки KLIK" data-i18n-label="usageVideoLabel"><source src="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-in-use.mp4" type="video/mp4"/><span data-i18n="videoFallback">Ваш браузер не підтримує відтворення відео.</span></video>
-   <button class="usage-play" type="button" aria-controls="usage-video" aria-label="Відтворити відео" data-i18n-label="playVideo" hidden="hidden"><span class="usage-play-icon"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M11 6L27 16 11 26Z" fill="currentColor"/></svg></span><span class="usage-play-label" data-i18n="watchVideo">Дивитися відео</span></button>
-  </div>
- </div>
+ <div id="usage-gallery" class="usage-gallery compare-piece"><div class="usage-track" tabindex="0" role="region"></div></div>
+ <script type="application/json" id="usage-media-config">[{"id":"woman","type":"photo","src":"https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-woman-1666.webp","preview":"https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-woman-800.webp","width":1666,"height":944,"description":{"uk":"Жовта KLIK у дії","ru":"Жёлтая KLIK в действии"},"alt":{"uk":"Жінка використовує жовту магнітну кнопку KLIK на автоматі води","ru":"Женщина использует жёлтую магнитную кнопку KLIK на автомате воды"}},{"id":"two-buttons","type":"photo","src":"https://raw.githubusercontent.com/nosmokingset-stack/KLIK/53799e7498a0506f647afc497157ab76b673acbe/assets/usage/klik-two-buttons.webp","width":466,"height":792,"description":{"uk":"Жовта та синя KLIK на автоматі","ru":"Жёлтая и синяя KLIK на автомате"},"alt":{"uk":"Жовта та синя кнопки KLIK на автоматі з ємностями для води","ru":"Жёлтая и синяя кнопки KLIK на автомате с ёмкостями для воды"}},{"id":"video","type":"video","src":"https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-in-use.mp4","preview":"https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/usage/klik-video-poster.webp","width":720,"height":1280,"description":{"uk":"Подивись, як працює KLIK","ru":"Посмотри, как работает KLIK"},"alt":{"uk":"Відео використання магнітної кнопки KLIK","ru":"Видео использования магнитной кнопки KLIK"}}]</script>
  </section>
 </div></section>
 <!-- PROBLEM END -->
@@ -498,24 +549,24 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
     <li><figure><img src="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/how-to/step-03.webp" width="710" height="724" loading="lazy" decoding="async" alt="Праву кнопку знято, вода надходить лише в лівий бутель" data-i18n-alt="alt3"/><span aria-hidden="true">03</span></figure>
       <h3 data-i18n="step3">Набери воду та зніми KLIK</h3><p data-i18n="desc3">Коли бутлі наповняться, зніми магнітні кнопки, щоб зупинити подачу води. Не забудь забрати KLIK із собою!</p></li>
   </ol>
+  <details class="usage-precautions"><summary data-i18n="precautionTitle">Застереження щодо використання</summary><p data-i18n="careMagnetNote">Містить магніт. Дотримуйся рекомендацій щодо використання магнітів поблизу імплантованих медичних пристроїв.</p></details>
 </div></section>
 <section class="care section-band" id="care" aria-labelledby="care-title"><svg class="section-ribbon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="flag-blue-3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0754af"/><stop offset="13%" stop-color="#1683e7"/><stop offset="27%" stop-color="#0758ba"/><stop offset="41%" stop-color="#288ce7"/><stop offset="56%" stop-color="#0751ac"/><stop offset="72%" stop-color="#1c83e2"/><stop offset="86%" stop-color="#0755b4"/><stop offset="100%" stop-color="#1880da"/></linearGradient><linearGradient id="flag-yellow-3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#dfad00"/><stop offset="13%" stop-color="#ffe762"/><stop offset="27%" stop-color="#e7b900"/><stop offset="41%" stop-color="#fff078"/><stop offset="56%" stop-color="#dcaa00"/><stop offset="72%" stop-color="#ffe458"/><stop offset="86%" stop-color="#e6b500"/><stop offset="100%" stop-color="#ffe44b"/></linearGradient></defs><path d="M0 4.800000000000001 C165 1.6 280 27.200000000000003 440 25.6 C610 24 750 3.2 920 6.4 C1100 9.600000000000001 1260 32 1440 19.200000000000003 L1440 39.2 C1260 52 1100 29.6 920 26.4 C750 23.2 610 44 440 45.6 C280 47.2 165 21.6 0 24.8 Z" fill="url(#flag-blue-3)"/><path d="M0 24.8 C165 21.6 280 47.2 440 45.6 C610 44 750 23.2 920 26.4 C1100 29.6 1260 52 1440 39.2 L1440 59.2 C1260 72 1100 49.6 920 46.4 C750 43.2 610 64 440 65.6 C280 67.2 165 41.6 0 44.8 Z" fill="url(#flag-yellow-3)"/></svg><div class="container care-layout">
   <header class="care-heading"><h2 id="care-title" data-i18n="careTitle">Особливості KLIK</h2><strong data-i18n="careSub">Продумано до дрібниць!</strong></header>
   <div class="care-content">
    <figure class="care-photo"><div class="care-photo-surface"><img src="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/018fe79f103d03ca44cc374f8f96396090920891/assets/products/klik-bottom-retouched.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Нижня сторона кнопки KLIK" data-i18n-alt="bottom"/></div><figcaption data-i18n="bottom">Нижня сторона кнопки KLIK</figcaption></figure>
    <div class="care-details">
-    <article class="care-safety care-appear"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-shield-check"/></svg></span><div><h3 data-i18n="careSafety">З турботою про твою безпеку</h3><p data-i18n="careSafetyD">KLIK не контактує з питною водою, не потребує електроживлення та не має неприємного хімічного запаху.</p></div></article>
+    <article class="care-safety care-appear"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-shield-check"/></svg></span><div><h3 data-i18n="careSafety">З турботою про твою безпеку</h3><p data-i18n="careSafetyD">KLIK не контактує з питною водою та не втручається в роботу внутрішніх механізмів автомата.</p></div></article>
     <ul class="care-features">
      <li class="care-feature care-appear" style="--care-delay:0ms"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-casing"/></svg></span><div><h3 data-i18n="shield">Дбайливо до автомата</h3><p data-i18n="shieldD">Магніт повністю прихований у пластиковому корпусі.</p></div></li>
      <li class="care-feature care-appear" style="--care-delay:60ms"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-magnet"/></svg></span><div><h3 data-i18n="fix">Надійне кріплення</h3><p data-i18n="fixD">Міцно утримується на поверхні автомата під час набирання води.</p></div></li>
      <li class="care-feature care-appear" style="--care-delay:0ms"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-layers"/></svg></span><div><h3 data-i18n="material">Якісний матеріал</h3><p data-i18n="materialD">Міцний та зносостійкий PETG-пластик.</p></div></li>
      <li class="care-feature care-appear" style="--care-delay:60ms"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-settings"/></svg></span><div><h3 data-i18n="gear">Проста конструкція</h3><p data-i18n="gearD">Без батарейок, дротів та електроніки. Не потребує перероблення автомата.</p></div></li>
-     <li class="care-feature care-appear" style="--care-delay:0ms"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-wind"/></svg></span><div><h3 data-i18n="odor">Без запаху</h3><p data-i18n="odorD">Без неприємного хімічного запаху.</p></div></li>
+     <li class="care-feature care-appear" style="--care-delay:0ms"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-pocket"/></svg></span><div><h3 data-i18n="compact">Компактний розмір</h3><p data-i18n="compactD">Легко поміщається в кишені, зручно брати із собою по воду.</p></div></li>
      <li class="care-feature care-appear" style="--care-delay:60ms"><span class="care-icon"><svg class="icon" aria-hidden="true"><use href="#feature-touch"/></svg></span><div><h3 data-i18n="ease">Зручність у використанні</h3><p data-i18n="easeD">Легко встановлюється та знімається.</p></div></li>
     </ul>
    </div>
   </div>
-  <p class="care-magnet-note" data-i18n="careMagnetNote">Містить магніт. Дотримуйся рекомендацій щодо використання магнітів поблизу імплантованих медичних пристроїв.</p>
 </div></section>
 <!-- ORDER START --><section class="order-section" id="order" aria-labelledby="order-title"><svg class="section-ribbon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="flag-blue-4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0754af"/><stop offset="13%" stop-color="#1683e7"/><stop offset="27%" stop-color="#0758ba"/><stop offset="41%" stop-color="#288ce7"/><stop offset="56%" stop-color="#0751ac"/><stop offset="72%" stop-color="#1c83e2"/><stop offset="86%" stop-color="#0755b4"/><stop offset="100%" stop-color="#1880da"/></linearGradient><linearGradient id="flag-yellow-4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#dfad00"/><stop offset="13%" stop-color="#ffe762"/><stop offset="27%" stop-color="#e7b900"/><stop offset="41%" stop-color="#fff078"/><stop offset="56%" stop-color="#dcaa00"/><stop offset="72%" stop-color="#ffe458"/><stop offset="86%" stop-color="#e6b500"/><stop offset="100%" stop-color="#ffe44b"/></linearGradient></defs><path d="M0 16 C170 28.8 330 25.6 500 9.600000000000001 C650 0 810 8 980 22.400000000000002 C1150 35.2 1300 12.8 1440 6.4 L1440 26.4 C1300 32.8 1150 55.2 980 42.400000000000006 C810 28 650 20 500 29.6 C330 45.6 170 48.8 0 36 Z" fill="url(#flag-blue-4)"/><path d="M0 36 C170 48.8 330 45.6 500 29.6 C650 20 810 28 980 42.400000000000006 C1150 55.2 1300 32.8 1440 26.4 L1440 46.4 C1300 52.8 1150 75.2 980 62.400000000000006 C810 48 650 40 500 49.6 C330 65.6 170 68.8 0 56 Z" fill="url(#flag-yellow-4)"/></svg><div class="container"><h2 id="order-title" data-i18n="orderTitle">Вартість та замовлення</h2><p data-i18n="storeSub">Обирай свій комплект KLIK!</p> <div class="prices" role="group" aria-label="Варіанти комплекту" data-i18n-label="prices">
   <button class="price-card" type="button" data-order-quantity="1" aria-haspopup="dialog" aria-controls="order-dialog"><img src="https://raw.githubusercontent.com/nosmokingset-stack/KLIK/18521ad9fd6842924e403379bbe642ca84877574/assets/products/01-yellow-single-640-transparent.webp" loading="lazy" width="640" height="583" decoding="async" alt="Одна жовта магнітна кнопка KLIK" data-i18n-alt="singleAlt"/><span class="price-card-copy"><span class="price-card-title" data-i18n="one">Одна кнопка</span><span class="price">199 <small data-i18n="currency">грн</small></span><span class="price-card-action"><svg class="icon" aria-hidden="true"><use href="#icon-cart"/></svg><span data-i18n="order">Замовити</span></span></span></button>
@@ -818,7 +869,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  Object.assign(translations.ru,{"usageTitle":"KLIK в действии!","usageSubtitle":"Посмотри, как это работает в реальной жизни.","watchVideo":"Смотреть видео","universalityTitle":"Разные кнопки – один KLIK!","universalityDescription":"Благодаря универсальной конструкции KLIK подходит для автоматов с различными формами кнопок подачи воды – от плоских до выпуклых.","flatButton":"Плоская кнопка","convexButton":"Выпуклая кнопка","flatButtonAlt":"Плоская металлическая кнопка подачи воды","convexButtonAlt":"Выпуклая металлическая кнопка подачи воды","beforeAlt":"Палец удерживает металлическую кнопку подачи воды","afterAlt":"Жёлтая магнитная кнопка KLIK на металлической поверхности автомата"});
  Object.assign(translations.uk, {
   "how": "Як користуватися",
-  "safetyNav": "Безпека",
+  "safetyNav": "Особливості",
   "before1": "Втомлюється та болить рука, коли потрібно набрати багато води додому.",
   "before2": "У морозну погоду палець мерзне від контакту з холодною металевою кнопкою.",
   "before3": "Одна або навіть обидві руки зайняті.",
@@ -904,7 +955,7 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
 });
  Object.assign(translations.ru, {
   "how": "Как пользоваться",
-  "safetyNav": "Безопасность",
+  "safetyNav": "Особенности",
   "before1": "Рука устаёт и болит, когда нужно набрать много воды домой.",
   "before2": "В мороз палец мёрзнет от контакта с холодной металлической кнопкой.",
   "before3": "Одна или даже обе руки заняты.",
@@ -1051,8 +1102,8 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  const toggle=document.querySelector('.menu-toggle');
  const nav=document.querySelector('.nav');
  function setMenu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',translations[language][open?'closeMenu':'menu']);}
- Object.assign(translations.uk,{"careTitle":"Особливості KLIK","careSub":"Продумано до дрібниць!","careSafety":"З турботою про твою безпеку","careSafetyD":"KLIK не контактує з питною водою, не потребує електроживлення та не має неприємного хімічного запаху.","careMagnetNote":"Містить магніт. Дотримуйся рекомендацій щодо використання магнітів поблизу імплантованих медичних пристроїв.","shield":"Дбайливо до автомата","shieldD":"Магніт повністю прихований у пластиковому корпусі.","fix":"Надійне кріплення","fixD":"Міцно утримується на поверхні автомата під час набирання води.","material":"Якісний матеріал","materialD":"Міцний та зносостійкий PETG-пластик.","gear":"Проста конструкція","gearD":"Без батарейок, дротів та електроніки. Не потребує перероблення автомата.","odor":"Без запаху","odorD":"Без неприємного хімічного запаху.","ease":"Зручність у використанні","easeD":"Легко встановлюється та знімається."});
- Object.assign(translations.ru,{"careTitle":"Особенности KLIK","careSub":"Продумано до мелочей!","careSafety":"С заботой о твоей безопасности","careSafetyD":"KLIK не контактирует с питьевой водой, не требует электропитания и не имеет неприятного химического запаха.","careMagnetNote":"Содержит магнит. Соблюдай рекомендации по использованию магнитов рядом с имплантированными медицинскими устройствами.","shield":"Бережно к автомату","shieldD":"Магнит полностью скрыт в пластиковом корпусе.","fix":"Надёжное крепление","fixD":"Прочно удерживается на поверхности автомата во время набора воды.","material":"Качественный материал","materialD":"Прочный и износостойкий PETG-пластик.","gear":"Простая конструкция","gearD":"Без батареек, проводов и электроники. Не требует переделки автомата.","odor":"Без запаха","odorD":"Без неприятного химического запаха.","ease":"Удобство в использовании","easeD":"Легко устанавливается и снимается."});
+ Object.assign(translations.uk,{"careTitle":"Особливості KLIK","careSub":"Продумано до дрібниць!","careSafety":"З турботою про твою безпеку","careSafetyD":"KLIK не контактує з питною водою та не втручається в роботу внутрішніх механізмів автомата.","careMagnetNote":"Містить магніт. Дотримуйся рекомендацій щодо використання магнітів поблизу імплантованих медичних пристроїв.","shield":"Дбайливо до автомата","shieldD":"Магніт повністю прихований у пластиковому корпусі.","fix":"Надійне кріплення","fixD":"Міцно утримується на поверхні автомата під час набирання води.","material":"Якісний матеріал","materialD":"Міцний та зносостійкий PETG-пластик.","gear":"Проста конструкція","gearD":"Без батарейок, дротів та електроніки. Не потребує перероблення автомата.","compact":"Компактний розмір","compactD":"Легко поміщається в кишені, зручно брати із собою по воду.","precautionTitle":"Застереження щодо використання","ease":"Зручність у використанні","easeD":"Легко встановлюється та знімається."});
+ Object.assign(translations.ru,{"careTitle":"Особенности KLIK","careSub":"Продумано до мелочей!","careSafety":"С заботой о твоей безопасности","careSafetyD":"KLIK не контактирует с питьевой водой и не вмешивается в работу внутренних механизмов автомата.","careMagnetNote":"Содержит магнит. Соблюдай рекомендации по использованию магнитов рядом с имплантированными медицинскими устройствами.","shield":"Бережно к автомату","shieldD":"Магнит полностью скрыт в пластиковом корпусе.","fix":"Надёжное крепление","fixD":"Прочно удерживается на поверхности автомата во время набора воды.","material":"Качественный материал","materialD":"Прочный и износостойкий PETG-пластик.","gear":"Простая конструкция","gearD":"Без батареек, проводов и электроники. Не требует переделки автомата.","compact":"Компактный размер","compactD":"Легко помещается в кармане, удобно брать с собой за водой.","precautionTitle":"Меры предосторожности","ease":"Удобство в использовании","easeD":"Легко устанавливается и снимается."});
  function applyLanguage(value){
   language=Object.hasOwn(translations,value)?value:'uk';
   const dict=translations[language]; document.documentElement.lang=language;
@@ -1140,16 +1191,6 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
   const problem=document.querySelector('.problem');
   if(problem){const sequence=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){problem.classList.add('is-visible');sequence.disconnect();}},{threshold:.08});problem.classList.add('comparison-motion');sequence.observe(problem);}
  }
-})();
-
-/* A real user gesture starts the native player; no video request on page load. */
-(()=>{
- const video=document.getElementById('usage-video'),play=document.querySelector('.usage-play');
- if(!video||!play)return;
- play.hidden=false;
- play.addEventListener('click',()=>{video.play().catch(()=>{play.hidden=false;});});
- video.addEventListener('play',()=>{play.hidden=true;});
- video.addEventListener('ended',()=>{play.hidden=false;});
 })();
 
 /* KLIK public delivery directory. No customer data is cached or transmitted here. */
@@ -1527,5 +1568,95 @@ html.dialog-open,html.dialog-open body{overflow:hidden;overscroll-behavior:none}
  try{const token=await getChallenge(),wait=token.waitMs-(Date.now()-token.received);if(wait>0)await new Promise(r=>setTimeout(r,wait));payload.challenge=token.token;await apiPost(payload);if(state.form.elements.text.value.trim()===text)state.form.elements.text.value='';state.request=null;challenge=null;message(state,'success',true);}catch(error){const key=error.message==='reserved_name'?'reserved':error.message==='invalid'?'invalid':error.message==='duplicate'?'duplicate':error.message==='rate_limited'?'rate':['parent_unavailable','thread_full'].includes(error.message)?'parent':'error';if(error.message==='spam')challenge=null;message(state,key);}finally{submitting=false;state.busy=false;for(const s of forms.values())s.form.querySelector('[type=submit]').disabled=false;translate();}}
  bind(home.querySelector('form'));more.addEventListener('click',()=>{if(next)load(true);});new MutationObserver(()=>{translate();render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});translate();
  function begin(){if(initialized)return;initialized=true;load();}if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)begin();},{rootMargin:'200px'});observer.observe(root);}else{visible=true;begin();}setInterval(()=>{if(initialized&&visible&&!document.hidden)load(false,true);},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&initialized&&visible)load(false,true);});window.addEventListener('online',()=>{if(initialized)load(false,true);});
+})();
+
+/* Documentary media only. Configuration is embedded by build.cjs, with no extra request. */
+(()=>{
+ 'use strict';
+ const root=document.getElementById('usage-gallery'),config=document.getElementById('usage-media-config');
+ if(!root||!config)return;
+ const items=JSON.parse(config.textContent),track=root.querySelector('.usage-track');
+ if(!items.length)return;
+ const ru=()=>document.documentElement.lang==='ru',text=(uk,rus)=>ru()?rus:uk;
+ const localized=value=>value[ru()?'ru':'uk'];
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const el=(tag,cls='')=>{const n=document.createElement(tag);n.className=cls;return n;};
+ const button=(cls,action)=>{const b=el('button',cls);b.type='button';b.addEventListener('click',action);return b;};
+ const videos=new Set(),labels=[];
+ const label=(node,uk,rus)=>{labels.push({node,update:()=>node.setAttribute('aria-label',text(uk,rus))});};
+ const pauseAll=()=>videos.forEach(v=>{if(!v.paused)v.pause();});
+ let active=0,opened=-1,opener=null;
+ const slides=[],photoLabels=[];
+ const posterObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.poster=e.target.dataset.poster;posterObserver.unobserve(e.target);}}),{rootMargin:'300px'}):null;
+ const playbackObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting||e.intersectionRatio<.35)e.target.pause();}),{threshold:[0,.35]}):null;
+ function playOverlay(video,item){
+  const play=button('usage-play',()=>{pauseAll();if(!video.getAttribute('src'))video.src=item.src;video.play().catch(()=>{play.hidden=false;});});
+  play.innerHTML='<span class="usage-play-icon"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M11 6L27 16 11 26Z" fill="currentColor"/></svg></span><span class="usage-play-label"></span>';
+  const caption=play.querySelector('.usage-play-label');
+  const update=()=>{caption.textContent=text('Дивитися відео','Смотреть видео');play.setAttribute('aria-label',text('Відтворити відео','Воспроизвести видео'));};
+  update();labels.push({node:play,update});
+  video.addEventListener('play',()=>{play.hidden=true;});video.addEventListener('ended',()=>{play.hidden=false;});
+  return play;
+ }
+ function media(item,fullscreen=false){
+  const frame=el('div','usage-media');
+  if(item.type==='photo'){
+   const image=el('img');image.src=fullscreen?item.src:item.preview||item.src;image.width=item.width;image.height=item.height;image.loading=fullscreen?'eager':'lazy';image.decoding='async';image.alt=localized(item.alt);photoLabels.push({image,item});
+   if(fullscreen)frame.append(image);
+   else{const open=button('usage-photo-open',()=>openViewer(items.indexOf(item),open));open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label',text('Відкрити фото: ','Открыть фото: ')+localized(item.alt));photoLabels.push({open,item});open.append(image);frame.append(open);}
+  }else{
+   const video=el('video');video.controls=true;video.playsInline=true;video.preload='none';video.width=item.width;video.height=item.height;video.setAttribute('aria-label',localized(item.alt));photoLabels.push({video,item});videos.add(video);
+   if(item.preview){if(fullscreen||!posterObserver)video.poster=item.preview;else{video.dataset.poster=item.preview;posterObserver.observe(video);}}
+   frame.append(video,playOverlay(video,item));if(!fullscreen&&playbackObserver)playbackObserver.observe(video);
+  }
+  return frame;
+ }
+ items.forEach(item=>{
+  const slide=el('figure','usage-slide');slide.style.setProperty('--media-ratio',String(item.width/item.height));slide.dataset.mediaId=item.id;
+  slide.append(media(item));const caption=el('figcaption');caption.textContent=localized(item.description);photoLabels.push({caption,item});slide.append(caption);track.append(slide);slides.push(slide);
+ });
+ const controls=el('div','usage-gallery-controls'),dots=el('div','carousel-dots usage-dots');
+ const previous=button('usage-step',()=>move(-1)),next=button('usage-step',()=>move(1));previous.textContent='‹';next.textContent='›';label(previous,'Попередній матеріал','Предыдущий материал');label(next,'Наступний матеріал','Следующий материал');
+ const dotButtons=items.map((item,i)=>{const b=button('carousel-dot',()=>go(i));label(b,'Показати матеріал '+(i+1),'Показать материал '+(i+1));dots.append(b);return b;});
+ controls.append(previous,dots,next);root.append(controls);
+ function update(){
+  const r=track.getBoundingClientRect();
+  active=slides.reduce((best,slide,i)=>Math.abs(slide.getBoundingClientRect().left-r.left)<Math.abs(slides[best].getBoundingClientRect().left-r.left)?i:best,0);
+  dotButtons.forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));previous.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-2;
+  controls.hidden=track.scrollWidth<=track.clientWidth+2;
+  slides.forEach((slide,i)=>{if(i!==active&&matchMedia('(max-width:650px)').matches)slide.querySelector('video')?.pause();});
+ }
+ function go(i){if(i<0||i>=slides.length)return;pauseAll();track.scrollTo({left:track.scrollLeft+slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left,behavior:reduced()?'instant':'smooth'});}
+ function move(step){if(matchMedia('(max-width:650px)').matches){go(active+step);return;}pauseAll();track.scrollBy({left:step*track.clientWidth*.85,behavior:reduced()?'instant':'smooth'});}
+ let scrollFrame=0;track.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;update();});},{passive:true});
+ track.addEventListener('keydown',event=>{if(event.target!==track)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(active+(event.key==='ArrowRight'?1:-1));}});
+ const viewer=el('dialog','usage-lightbox');viewer.setAttribute('aria-labelledby','usage-viewer-caption');
+ const close=button('usage-viewer-close',closeViewer),back=button('usage-viewer-step usage-viewer-back',()=>show(opened-1)),forward=button('usage-viewer-step usage-viewer-forward',()=>show(opened+1));
+ close.textContent='×';back.textContent='‹';forward.textContent='›';label(close,'Закрити галерею','Закрыть галерею');label(back,'Попередній матеріал','Предыдущий материал');label(forward,'Наступний матеріал','Следующий материал');
+ const stage=el('div','usage-viewer-stage'),viewerCaption=el('p','usage-viewer-caption');viewerCaption.id='usage-viewer-caption';viewer.append(close,back,stage,forward,viewerCaption);document.body.append(viewer);
+ function clearStage(){stage.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();videos.delete(v);});stage.replaceChildren();for(let i=labels.length-1;i>=0;i--)if(!labels[i].node.isConnected)labels.splice(i,1);for(let i=photoLabels.length-1;i>=0;i--){const entry=photoLabels[i];if(!(entry.image||entry.video||entry.open||entry.caption).isConnected)photoLabels.splice(i,1);}}
+ function show(i){if(i<0||i>=items.length)return;pauseAll();clearStage();opened=i;stage.append(media(items[i],true));viewerCaption.textContent=localized(items[i].description)+' · '+(i+1)+' / '+items.length;back.disabled=i===0;forward.disabled=i===items.length-1;}
+ function openViewer(i,from){opener=from;pauseAll();show(i);viewer.showModal();document.documentElement.classList.add('usage-viewer-open');close.focus();}
+ function closeViewer(){pauseAll();document.documentElement.classList.remove('usage-viewer-open');viewer.close();}
+ viewer.addEventListener('cancel',()=>{pauseAll();document.documentElement.classList.remove('usage-viewer-open');});
+ viewer.addEventListener('close',()=>{pauseAll();clearStage();opened=-1;document.documentElement.classList.remove('usage-viewer-open');opener?.focus({preventScroll:true});});
+ viewer.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){if(event.target.closest('video'))return;event.preventDefault();show(opened+(event.key==='ArrowRight'?1:-1));}});
+ let touch=null;stage.addEventListener('touchstart',e=>{touch=e.touches.length===1&&!e.target.closest('video,button')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+ stage.addEventListener('touchend',e=>{if(!touch||e.touches.length||e.changedTouches.length!==1){touch=null;return;}const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)show(opened+(dx<0?1:-1));},{passive:true});
+ stage.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll();});
+ function localize(){labels.forEach(entry=>entry.update());photoLabels.forEach(({image,video,open,caption,item})=>{if(image)image.alt=localized(item.alt);if(video)video.setAttribute('aria-label',localized(item.alt));if(open)open.setAttribute('aria-label',text('Відкрити фото: ','Открыть фото: ')+localized(item.alt));if(caption)caption.textContent=localized(item.description);});track.setAttribute('aria-label',text('Фото та відео KLIK у дії','Фото и видео KLIK в действии'));if(opened>=0)viewerCaption.textContent=localized(items[opened].description)+' · '+(opened+1)+' / '+items.length;}
+ new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ if('ResizeObserver' in window)new ResizeObserver(update).observe(track);else window.addEventListener('resize',update);
+ localize();update();
+
+ /* Mobile comparison keeps the desktop grid and both original cards intact. */
+ const comparison=document.querySelector('.comparison-carousel'),comparisonTrack=comparison?.querySelector('.comparison-grid');
+ if(comparisonTrack){
+  const cards=[...comparisonTrack.querySelectorAll('.comparison-card')],nav=el('div','carousel-dots comparison-dots');
+  const buttons=cards.map((card,i)=>{const b=button('carousel-dot',()=>comparisonTrack.scrollTo({left:comparisonTrack.scrollLeft+card.getBoundingClientRect().left-comparisonTrack.getBoundingClientRect().left,behavior:reduced()?'instant':'smooth'}));label(b,'Показати порівняння '+(i+1),'Показать сравнение '+(i+1));nav.append(b);return b;});comparison.append(nav);
+  const sync=()=>{const r=comparisonTrack.getBoundingClientRect(),middle=r.left+r.width/2,i=Math.abs(cards[1].getBoundingClientRect().left+cards[1].clientWidth/2-middle)<Math.abs(cards[0].getBoundingClientRect().left+cards[0].clientWidth/2-middle)?1:0;buttons.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));comparison.dataset.current=String(i);};
+  comparisonTrack.addEventListener('scroll',sync,{passive:true});buttons.forEach(b=>b.setAttribute('aria-current','false'));sync();labels.forEach(entry=>entry.update());
+ }
 })();
 </script></body></html>

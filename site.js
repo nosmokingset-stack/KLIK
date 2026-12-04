@@ -18,7 +18,7 @@
  Object.assign(translations.ru,{"usageTitle":"KLIK в действии!","usageSubtitle":"Посмотри, как это работает в реальной жизни.","watchVideo":"Смотреть видео","universalityTitle":"Разные кнопки – один KLIK!","universalityDescription":"Благодаря универсальной конструкции KLIK подходит для автоматов с различными формами кнопок подачи воды – от плоских до выпуклых.","flatButton":"Плоская кнопка","convexButton":"Выпуклая кнопка","flatButtonAlt":"Плоская металлическая кнопка подачи воды","convexButtonAlt":"Выпуклая металлическая кнопка подачи воды","beforeAlt":"Палец удерживает металлическую кнопку подачи воды","afterAlt":"Жёлтая магнитная кнопка KLIK на металлической поверхности автомата"});
  Object.assign(translations.uk, {
   "how": "Як користуватися",
-  "safetyNav": "Безпека",
+  "safetyNav": "Особливості",
   "before1": "Втомлюється та болить рука, коли потрібно набрати багато води додому.",
   "before2": "У морозну погоду палець мерзне від контакту з холодною металевою кнопкою.",
   "before3": "Одна або навіть обидві руки зайняті.",
@@ -104,7 +104,7 @@
 });
  Object.assign(translations.ru, {
   "how": "Как пользоваться",
-  "safetyNav": "Безопасность",
+  "safetyNav": "Особенности",
   "before1": "Рука устаёт и болит, когда нужно набрать много воды домой.",
   "before2": "В мороз палец мёрзнет от контакта с холодной металлической кнопкой.",
   "before3": "Одна или даже обе руки заняты.",
@@ -251,8 +251,8 @@
  const toggle=document.querySelector('.menu-toggle');
  const nav=document.querySelector('.nav');
  function setMenu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',translations[language][open?'closeMenu':'menu']);}
- Object.assign(translations.uk,{"careTitle":"Особливості KLIK","careSub":"Продумано до дрібниць!","careSafety":"З турботою про твою безпеку","careSafetyD":"KLIK не контактує з питною водою, не потребує електроживлення та не має неприємного хімічного запаху.","careMagnetNote":"Містить магніт. Дотримуйся рекомендацій щодо використання магнітів поблизу імплантованих медичних пристроїв.","shield":"Дбайливо до автомата","shieldD":"Магніт повністю прихований у пластиковому корпусі.","fix":"Надійне кріплення","fixD":"Міцно утримується на поверхні автомата під час набирання води.","material":"Якісний матеріал","materialD":"Міцний та зносостійкий PETG-пластик.","gear":"Проста конструкція","gearD":"Без батарейок, дротів та електроніки. Не потребує перероблення автомата.","odor":"Без запаху","odorD":"Без неприємного хімічного запаху.","ease":"Зручність у використанні","easeD":"Легко встановлюється та знімається."});
- Object.assign(translations.ru,{"careTitle":"Особенности KLIK","careSub":"Продумано до мелочей!","careSafety":"С заботой о твоей безопасности","careSafetyD":"KLIK не контактирует с питьевой водой, не требует электропитания и не имеет неприятного химического запаха.","careMagnetNote":"Содержит магнит. Соблюдай рекомендации по использованию магнитов рядом с имплантированными медицинскими устройствами.","shield":"Бережно к автомату","shieldD":"Магнит полностью скрыт в пластиковом корпусе.","fix":"Надёжное крепление","fixD":"Прочно удерживается на поверхности автомата во время набора воды.","material":"Качественный материал","materialD":"Прочный и износостойкий PETG-пластик.","gear":"Простая конструкция","gearD":"Без батареек, проводов и электроники. Не требует переделки автомата.","odor":"Без запаха","odorD":"Без неприятного химического запаха.","ease":"Удобство в использовании","easeD":"Легко устанавливается и снимается."});
+ Object.assign(translations.uk,{"careTitle":"Особливості KLIK","careSub":"Продумано до дрібниць!","careSafety":"З турботою про твою безпеку","careSafetyD":"KLIK не контактує з питною водою та не втручається в роботу внутрішніх механізмів автомата.","careMagnetNote":"Містить магніт. Дотримуйся рекомендацій щодо використання магнітів поблизу імплантованих медичних пристроїв.","shield":"Дбайливо до автомата","shieldD":"Магніт повністю прихований у пластиковому корпусі.","fix":"Надійне кріплення","fixD":"Міцно утримується на поверхні автомата під час набирання води.","material":"Якісний матеріал","materialD":"Міцний та зносостійкий PETG-пластик.","gear":"Проста конструкція","gearD":"Без батарейок, дротів та електроніки. Не потребує перероблення автомата.","compact":"Компактний розмір","compactD":"Легко поміщається в кишені, зручно брати із собою по воду.","precautionTitle":"Застереження щодо використання","ease":"Зручність у використанні","easeD":"Легко встановлюється та знімається."});
+ Object.assign(translations.ru,{"careTitle":"Особенности KLIK","careSub":"Продумано до мелочей!","careSafety":"С заботой о твоей безопасности","careSafetyD":"KLIK не контактирует с питьевой водой и не вмешивается в работу внутренних механизмов автомата.","careMagnetNote":"Содержит магнит. Соблюдай рекомендации по использованию магнитов рядом с имплантированными медицинскими устройствами.","shield":"Бережно к автомату","shieldD":"Магнит полностью скрыт в пластиковом корпусе.","fix":"Надёжное крепление","fixD":"Прочно удерживается на поверхности автомата во время набора воды.","material":"Качественный материал","materialD":"Прочный и износостойкий PETG-пластик.","gear":"Простая конструкция","gearD":"Без батареек, проводов и электроники. Не требует переделки автомата.","compact":"Компактный размер","compactD":"Легко помещается в кармане, удобно брать с собой за водой.","precautionTitle":"Меры предосторожности","ease":"Удобство в использовании","easeD":"Легко устанавливается и снимается."});
  function applyLanguage(value){
   language=Object.hasOwn(translations,value)?value:'uk';
   const dict=translations[language]; document.documentElement.lang=language;
@@ -340,14 +340,4 @@
   const problem=document.querySelector('.problem');
   if(problem){const sequence=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){problem.classList.add('is-visible');sequence.disconnect();}},{threshold:.08});problem.classList.add('comparison-motion');sequence.observe(problem);}
  }
-})();
-
-/* A real user gesture starts the native player; no video request on page load. */
-(()=>{
- const video=document.getElementById('usage-video'),play=document.querySelector('.usage-play');
- if(!video||!play)return;
- play.hidden=false;
- play.addEventListener('click',()=>{video.play().catch(()=>{play.hidden=false;});});
- video.addEventListener('play',()=>{play.hidden=true;});
- video.addEventListener('ended',()=>{play.hidden=false;});
 })();

@@ -3,6 +3,7 @@
   "assetCommit": "18521ad9fd6842924e403379bbe642ca84877574",
   "description": "Immutable approved KLIK assets including comparison crops, button photographs and usage media",
   "assetOverrides": {
-    "assets/products/klik-bottom-retouched.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/018fe79f103d03ca44cc374f8f96396090920891/assets/products/klik-bottom-retouched.webp"
+    "assets/products/klik-bottom-retouched.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/018fe79f103d03ca44cc374f8f96396090920891/assets/products/klik-bottom-retouched.webp",
+    "assets/usage/klik-two-buttons.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/53799e7498a0506f647afc497157ab76b673acbe/assets/usage/klik-two-buttons.webp"
   }
 }

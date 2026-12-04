@@ -15,6 +15,9 @@
 !/site.css
 !/styles-v1.2.css
 !/site.js
+!/gallery.js
+!/gallery.config.json
+!/verify-gallery.cjs
 !/directory.js
 !/directory-search.js
 !/styles-directory.css
