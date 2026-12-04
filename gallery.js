@@ -47,7 +47,7 @@
   let active=0,scrollFrame=0;
   const slides=rowItems.map(item=>{
    const slide=el('figure','usage-slide');slide.style.setProperty('--media-ratio',String(item.width/item.height));slide.dataset.mediaId=item.id;
-   slide.append(media(item));const caption=el('figcaption');caption.textContent=localized(item.description);photoLabels.push({caption,item});slide.append(caption);track.append(slide);return slide;
+   slide.append(media(item));track.append(slide);return slide;
   });
   const pauseRow=()=>slides.forEach(slide=>slide.querySelector('video')?.pause());
   let controls=null,previous=null,next=null,dotButtons=[];
@@ -68,13 +68,21 @@
   track.addEventListener('keydown',event=>{if(event.target!==track)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(active+(event.key==='ArrowRight'?1:-1));}});
   rows.push({kind,track,update});update();
  }
- ['landscape','portrait','video'].forEach(kind=>createRow(kind,items.filter(item=>groupOf(item)===kind)));
+ const mobileGallery=matchMedia('(max-width:650px)');
+ function layout(){
+  pauseAll();root.querySelectorAll('video').forEach(v=>{videos.delete(v);posterObserver?.unobserve(v);playbackObserver?.unobserve(v);v.removeAttribute('src');v.load();});root.replaceChildren();rows.length=0;
+  for(let i=labels.length-1;i>=0;i--)if(!labels[i].node.isConnected)labels.splice(i,1);
+  for(let i=photoLabels.length-1;i>=0;i--){const entry=photoLabels[i];if(!(entry.image||entry.video||entry.open).isConnected)photoLabels.splice(i,1);}
+  if(mobileGallery.matches){createRow('landscape',items.filter(i=>i.type==='photo'&&i.width>=i.height));createRow('vertical',items.filter(i=>!(i.type==='photo'&&i.width>=i.height)));}
+  else createRow('all',items);
+ }
+ layout();mobileGallery.addEventListener('change',()=>{layout();localize();});
  const viewer=el('dialog','usage-lightbox');viewer.setAttribute('aria-labelledby','usage-viewer-caption');
  const close=button('usage-viewer-close',closeViewer),back=button('usage-viewer-step usage-viewer-back',()=>show(opened-1)),forward=button('usage-viewer-step usage-viewer-forward',()=>show(opened+1));
  close.textContent='×';back.textContent='‹';forward.textContent='›';label(close,'Закрити галерею','Закрыть галерею');label(back,'Попередній матеріал','Предыдущий материал');label(forward,'Наступний матеріал','Следующий материал');
  const stage=el('div','usage-viewer-stage'),viewerCaption=el('p','usage-viewer-caption');viewerCaption.id='usage-viewer-caption';viewer.append(close,back,stage,forward,viewerCaption);document.body.append(viewer);
  function clearStage(){stage.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();videos.delete(v);});stage.replaceChildren();for(let i=labels.length-1;i>=0;i--)if(!labels[i].node.isConnected)labels.splice(i,1);for(let i=photoLabels.length-1;i>=0;i--){const entry=photoLabels[i];if(!(entry.image||entry.video||entry.open||entry.caption).isConnected)photoLabels.splice(i,1);}}
- function show(i){if(i<0||i>=items.length)return;pauseAll();clearStage();opened=i;stage.append(media(items[i],true));viewerCaption.textContent=localized(items[i].description)+' · '+(i+1)+' / '+items.length;back.disabled=i===0;forward.disabled=i===items.length-1;}
+ function show(i){if(i<0||i>=items.length)return;pauseAll();clearStage();opened=i;stage.append(media(items[i],true));viewerCaption.textContent=(i+1)+' / '+items.length;back.disabled=i===0;forward.disabled=i===items.length-1;}
  function openViewer(i,from){opener=from;pauseAll();show(i);viewer.showModal();document.documentElement.classList.add('usage-viewer-open');close.focus();}
  function closeViewer(){pauseAll();document.documentElement.classList.remove('usage-viewer-open');viewer.close();}
  viewer.addEventListener('cancel',()=>{pauseAll();document.documentElement.classList.remove('usage-viewer-open');});
@@ -84,9 +92,9 @@
  stage.addEventListener('touchend',e=>{if(!touch||e.touches.length||e.changedTouches.length!==1){touch=null;return;}const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)show(opened+(dx<0?1:-1));},{passive:true});
  stage.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll();});
- function localize(){labels.forEach(entry=>entry.update());photoLabels.forEach(({image,video,open,caption,item})=>{if(image)image.alt=localized(item.alt);if(video)video.setAttribute('aria-label',localized(item.alt));if(open)open.setAttribute('aria-label',text('Відкрити фото: ','Открыть фото: ')+localized(item.alt));if(caption)caption.textContent=localized(item.description);});rows.forEach(({kind,track})=>track.setAttribute('aria-label',kind==='landscape'?text('Горизонтальні фотографії','Горизонтальные фотографии'):kind==='portrait'?text('Вертикальні фотографії','Вертикальные фотографии'):text('Відеоролики KLIK','Видеоролики KLIK')));if(opened>=0)viewerCaption.textContent=localized(items[opened].description)+' · '+(opened+1)+' / '+items.length;}
+ function localize(){labels.forEach(entry=>entry.update());photoLabels.forEach(({image,video,open,caption,item})=>{if(image)image.alt=localized(item.alt);if(video)video.setAttribute('aria-label',localized(item.alt));if(open)open.setAttribute('aria-label',text('Відкрити фото: ','Открыть фото: ')+localized(item.alt));if(caption)caption.textContent=localized(item.description);});rows.forEach(({kind,track})=>track.setAttribute('aria-label',kind==='landscape'?text('Горизонтальні фотографії','Горизонтальные фотографии'):kind==='vertical'?text('Вертикальні фото та відео','Вертикальные фото и видео'):text('Фото та відео KLIK','Фото и видео KLIK')));if(opened>=0)viewerCaption.textContent=(opened+1)+' / '+items.length;}
  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- if('ResizeObserver' in window){const resize=new ResizeObserver(()=>rows.forEach(row=>row.update()));rows.forEach(row=>resize.observe(row.track));}else window.addEventListener('resize',()=>rows.forEach(row=>row.update()));
+ if('ResizeObserver' in window){const resize=new ResizeObserver(()=>rows.forEach(row=>row.update()));resize.observe(root);}else window.addEventListener('resize',()=>rows.forEach(row=>row.update()));
  localize();
 
  /* Mobile comparison keeps the desktop grid and both original cards intact. */
