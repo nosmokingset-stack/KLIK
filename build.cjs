@@ -1,6 +1,8 @@
 /* One source for local HTML and Blogger XML. No dependencies. */
 const fs=require('fs');
 const gallery=JSON.parse(fs.readFileSync('gallery.config.json','utf8'));
+const problemGallery=JSON.parse(fs.readFileSync('problem.gallery.json','utf8'));
+for(const gallery of [JSON.parse(fs.readFileSync('gallery.config.json','utf8')),problemGallery]){
 const galleryIds=new Set();
 if(!Array.isArray(gallery)||!gallery.length)throw Error('Empty gallery');
 for(const item of gallery){
@@ -9,10 +11,11 @@ for(const item of gallery){
  for(const url of [item.src,item.preview].filter(Boolean))if(!/^https:\/\//.test(url)&&!/^assets\/[\w./-]+$/.test(url)||url.includes('..'))throw Error('Invalid gallery URL');
  if(!item.src||!['description','alt'].every(key=>['uk','ru'].every(lang=>typeof item[key]?.[lang]==='string'&&item[key][lang].trim())))throw Error('Missing gallery text');
 }
+}
 const galleryJSON=JSON.stringify(gallery).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
 const reviewsConfig=JSON.parse(fs.readFileSync('reviews.config.json','utf8'));
 if(reviewsConfig.endpoint&&!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(reviewsConfig.endpoint))throw Error('Invalid reviews endpoint');
-const body=fs.readFileSync('body.html','utf8').replace('__KLIK_REVIEWS_ENDPOINT__',reviewsConfig.endpoint).replace('__KLIK_USAGE_CONFIG__',galleryJSON).replace('<!-- LEGAL_DOCUMENTS -->', fs.readFileSync('legal.html','utf8')),css=fs.readFileSync('site.css','utf8')+'\n'+fs.readFileSync('styles-v1.2.css','utf8')+'\n'+fs.readFileSync('styles-v1.3.css','utf8')+'\n'+fs.readFileSync('styles-v1.4.css','utf8')+'\n'+fs.readFileSync('styles-v1.5.css','utf8')+'\n'+fs.readFileSync('styles-directory.css','utf8')+'\n'+fs.readFileSync('styles-design.css','utf8')+'\n'+fs.readFileSync('styles-reviews.css','utf8'),js=fs.readFileSync('public-api.js','utf8')+'\n'+fs.readFileSync('site.js','utf8')+'\n'+fs.readFileSync('directory-search.js','utf8')+'\n'+fs.readFileSync('directory.js','utf8')+'\n'+fs.readFileSync('reviews.js','utf8')+'\n'+fs.readFileSync('gallery.js','utf8');
+const body=fs.readFileSync('body.html','utf8').replace('__KLIK_REVIEWS_ENDPOINT__',reviewsConfig.endpoint).replace('__KLIK_USAGE_CONFIG__',galleryJSON).replace('__KLIK_PROBLEM_CONFIG__',JSON.stringify(problemGallery).replaceAll('<','\\u003c').replaceAll('&','\\u0026')).replace('<!-- LEGAL_DOCUMENTS -->', fs.readFileSync('legal.html','utf8')),css=fs.readFileSync('site.css','utf8')+'\n'+fs.readFileSync('styles-v1.2.css','utf8')+'\n'+fs.readFileSync('styles-v1.3.css','utf8')+'\n'+fs.readFileSync('styles-v1.4.css','utf8')+'\n'+fs.readFileSync('styles-v1.5.css','utf8')+'\n'+fs.readFileSync('styles-directory.css','utf8')+'\n'+fs.readFileSync('styles-design.css','utf8')+'\n'+fs.readFileSync('styles-reviews.css','utf8'),js=fs.readFileSync('public-api.js','utf8')+'\n'+fs.readFileSync('site.js','utf8')+'\n'+fs.readFileSync('directory-search.js','utf8')+'\n'+fs.readFileSync('directory.js','utf8')+'\n'+fs.readFileSync('reviews.js','utf8')+'\n'+fs.readFileSync('gallery.js','utf8');
 const arg=process.argv.indexOf('--asset-base');
 const config=JSON.parse(fs.readFileSync('assets.config.json','utf8'));
 const base=arg>=0?process.argv[arg+1]:config.baseUrl;

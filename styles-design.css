@@ -193,3 +193,9 @@ html.usage-viewer-open,html.usage-viewer-open body{overflow:hidden;overscroll-be
  .usage-row[data-kind="vertical"] .usage-slide .usage-media{aspect-ratio:9/16}
 }
 @media(max-width:600px){#hero .slogan{order:1}#hero h1{order:2}#hero .hero-location{order:3;justify-content:center;text-align:center;font-size:14px;margin-top:6px}#hero .hero-visual{order:4}#hero .hero-copy>.button{order:5}}
+
+/* Original problem photos share the usage gallery, with their natural ratios. */
+.problem-gallery{margin:0 auto 34px;max-width:1240px}
+.problem-gallery .usage-track{--usage-height:min(362px,calc((100vw - 94px)/3.334));}
+
+@media(max-width:650px){.problem-gallery{margin-bottom:24px}.problem-gallery .usage-slide .usage-media{height:auto;aspect-ratio:var(--media-ratio);border-radius:24px}.problem-gallery .usage-row[data-kind="vertical"] .usage-slide .usage-media{aspect-ratio:var(--media-ratio)}}

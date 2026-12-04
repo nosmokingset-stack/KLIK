@@ -1,7 +1,6 @@
 /* Documentary media only. Configuration is embedded by build.cjs, with no extra request. */
-(()=>{
+function initKlikMediaGallery(root,config){
  'use strict';
- const root=document.getElementById('usage-gallery'),config=document.getElementById('usage-media-config');
  if(!root||!config)return;
  const sourceItems=JSON.parse(config.textContent);
  const groupOf=item=>item.type==='video'?'video':item.width>=item.height?'landscape':'portrait';
@@ -77,10 +76,10 @@
   else createRow('all',items);
  }
  layout();mobileGallery.addEventListener('change',()=>{layout();localize();});
- const viewer=el('dialog','usage-lightbox');viewer.setAttribute('aria-labelledby','usage-viewer-caption');
+ const viewer=el('dialog','usage-lightbox');viewer.id=root.id+'-viewer';viewer.setAttribute('aria-labelledby',root.id+'-viewer-caption');
  const close=button('usage-viewer-close',closeViewer),back=button('usage-viewer-step usage-viewer-back',()=>show(opened-1)),forward=button('usage-viewer-step usage-viewer-forward',()=>show(opened+1));
  close.textContent='×';back.textContent='‹';forward.textContent='›';label(close,'Закрити галерею','Закрыть галерею');label(back,'Попередній матеріал','Предыдущий материал');label(forward,'Наступний матеріал','Следующий материал');
- const stage=el('div','usage-viewer-stage'),viewerCaption=el('p','usage-viewer-caption');viewerCaption.id='usage-viewer-caption';viewer.append(close,back,stage,forward,viewerCaption);document.body.append(viewer);
+ const stage=el('div','usage-viewer-stage'),viewerCaption=el('p','usage-viewer-caption');viewerCaption.id=root.id+'-viewer-caption';viewer.append(close,back,stage,forward,viewerCaption);document.body.append(viewer);
  function clearStage(){stage.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();videos.delete(v);});stage.replaceChildren();for(let i=labels.length-1;i>=0;i--)if(!labels[i].node.isConnected)labels.splice(i,1);for(let i=photoLabels.length-1;i>=0;i--){const entry=photoLabels[i];if(!(entry.image||entry.video||entry.open||entry.caption).isConnected)photoLabels.splice(i,1);}}
  function show(i){if(i<0||i>=items.length)return;pauseAll();clearStage();opened=i;stage.append(media(items[i],true));viewerCaption.textContent=(i+1)+' / '+items.length;back.disabled=i===0;forward.disabled=i===items.length-1;}
  function openViewer(i,from){opener=from;pauseAll();show(i);viewer.showModal();document.documentElement.classList.add('usage-viewer-open');close.focus();}
@@ -98,11 +97,12 @@
  localize();
 
  /* Mobile comparison keeps the desktop grid and both original cards intact. */
- const comparison=document.querySelector('.comparison-carousel'),comparisonTrack=comparison?.querySelector('.comparison-grid');
+ const comparison=root.id==='usage-gallery'?document.querySelector('.comparison-carousel'):null,comparisonTrack=comparison?.querySelector('.comparison-grid');
  if(comparisonTrack){
   const cards=[...comparisonTrack.querySelectorAll('.comparison-card')],nav=el('div','carousel-dots comparison-dots');
   const buttons=cards.map((card,i)=>{const b=button('carousel-dot',()=>comparisonTrack.scrollTo({left:comparisonTrack.scrollLeft+card.getBoundingClientRect().left-comparisonTrack.getBoundingClientRect().left,behavior:reduced()?'instant':'smooth'}));label(b,'Показати порівняння '+(i+1),'Показать сравнение '+(i+1));nav.append(b);return b;});comparison.append(nav);
   const sync=()=>{const r=comparisonTrack.getBoundingClientRect(),middle=r.left+r.width/2,i=Math.abs(cards[1].getBoundingClientRect().left+cards[1].clientWidth/2-middle)<Math.abs(cards[0].getBoundingClientRect().left+cards[0].clientWidth/2-middle)?1:0;buttons.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));comparison.dataset.current=String(i);};
   comparisonTrack.addEventListener('scroll',sync,{passive:true});buttons.forEach(b=>b.setAttribute('aria-current','false'));sync();labels.forEach(entry=>entry.update());
  }
-})();
+}
+for(const [galleryId,configId] of [['usage-gallery','usage-media-config'],['problem-gallery','problem-media-config']])initKlikMediaGallery(document.getElementById(galleryId),document.getElementById(configId));

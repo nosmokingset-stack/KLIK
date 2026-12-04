@@ -181,3 +181,5 @@
 !/backend/tests/finance-orders.cjs
 !/backend/tests/crm-next-ui.cjs
 !/backend/tests/dynamic-prices.cjs
+
+!/problem.gallery.json

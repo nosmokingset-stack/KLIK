@@ -4,6 +4,9 @@
   "description": "Immutable approved KLIK assets including comparison crops, button photographs and usage media",
   "assetOverrides": {
     "assets/products/klik-bottom-retouched.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/018fe79f103d03ca44cc374f8f96396090920891/assets/products/klik-bottom-retouched.webp",
-    "assets/usage/klik-two-buttons.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/53799e7498a0506f647afc497157ab76b673acbe/assets/usage/klik-two-buttons.webp"
+    "assets/usage/klik-two-buttons.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/53799e7498a0506f647afc497157ab76b673acbe/assets/usage/klik-two-buttons.webp",
+    "assets/problem/woman.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/56c38db32bd81949da510d70ef589e5e1869ccc4/assets/problem/woman.webp",
+    "assets/problem/person-left.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/56c38db32bd81949da510d70ef589e5e1869ccc4/assets/problem/person-left.webp",
+    "assets/problem/person-right.webp": "https://raw.githubusercontent.com/nosmokingset-stack/KLIK/56c38db32bd81949da510d70ef589e5e1869ccc4/assets/problem/person-right.webp"
   }
 }
