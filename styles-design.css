@@ -172,3 +172,20 @@ html.usage-viewer-open,html.usage-viewer-open body{overflow:hidden;overscroll-be
 }
 @keyframes klik-swipe-hint{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.comparison-arrow svg{animation:none}.usage-track,.comparison-grid{scroll-behavior:auto}.carousel-dot::after{transition:none}}
+/* Independent natural-aspect media rows, no letterboxing. */
+.usage-gallery{display:grid;gap:32px}
+.usage-row{width:100%;min-width:0;margin-inline:auto}
+.usage-row[data-kind="landscape"]{max-width:1040px}
+.usage-row[data-kind="portrait"],.usage-row[data-kind="video"]{max-width:400px}
+.usage-row[data-kind="landscape"][data-count="1"]{max-width:880px}
+.usage-row[data-kind="portrait"][data-count="1"],.usage-row[data-kind="video"][data-count="1"]{max-width:320px}
+.usage-row .usage-track{align-items:flex-start;padding:0 0 8px;gap:16px}
+.usage-row .usage-slide{flex:0 0 85%;min-width:0}
+.usage-row[data-count="1"] .usage-track{justify-content:center;overflow-x:hidden}
+.usage-row[data-count="1"] .usage-slide{flex-basis:100%}
+.usage-row .usage-slide .usage-media{height:auto;aspect-ratio:var(--media-ratio);background:transparent}
+.usage-row .usage-slide figcaption{min-height:0}
+@media(max-width:650px){.usage-gallery{gap:26px}.usage-row .usage-slide .usage-media{aspect-ratio:var(--media-ratio)}}
+@media(min-width:961px) and (max-width:1280px){.site-header .nav{gap:18px}}
+.usage-row .usage-dots{min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.usage-row .carousel-dot,.usage-row .usage-step{flex-shrink:0}

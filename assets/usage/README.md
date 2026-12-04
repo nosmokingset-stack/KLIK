@@ -11,3 +11,5 @@ The page uses a native HTML5 player with controls, inline playback and `preload=
 - `klik-two-buttons.webp`: user-supplied 466 × 792 photograph. Conservative median denoising, gamma/brightness and saturation adjustment, light sharpening, WebP quality 92 (38,246 bytes). No generative editing, resizing, cropping, geometric changes or object replacement.
 
 The expandable gallery is defined in `gallery.config.json`: type, full source, optional preview, original dimensions and Ukrainian/Russian description and alternative text. `build.cjs` embeds it without an extra configuration request. Add an item to this array and rebuild; the same CSS supports more slides. Photos use native lazy loading; video files are assigned only after a play gesture.
+
+The gallery automatically groups photos by their configured width/height into landscape and portrait rows, followed by a separate video row. Each row has independent scroll/navigation; singleton rows omit navigation controls. Frames use the item’s native aspect ratio. No separate row headings are rendered.

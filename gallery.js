@@ -3,7 +3,9 @@
  'use strict';
  const root=document.getElementById('usage-gallery'),config=document.getElementById('usage-media-config');
  if(!root||!config)return;
- const items=JSON.parse(config.textContent),track=root.querySelector('.usage-track');
+ const sourceItems=JSON.parse(config.textContent);
+ const groupOf=item=>item.type==='video'?'video':item.width>=item.height?'landscape':'portrait';
+ const items=['landscape','portrait','video'].flatMap(kind=>sourceItems.filter(item=>groupOf(item)===kind));
  if(!items.length)return;
  const ru=()=>document.documentElement.lang==='ru',text=(uk,rus)=>ru()?rus:uk;
  const localized=value=>value[ru()?'ru':'uk'];
@@ -13,8 +15,8 @@
  const videos=new Set(),labels=[];
  const label=(node,uk,rus)=>{labels.push({node,update:()=>node.setAttribute('aria-label',text(uk,rus))});};
  const pauseAll=()=>videos.forEach(v=>{if(!v.paused)v.pause();});
- let active=0,opened=-1,opener=null;
- const slides=[],photoLabels=[];
+ let opened=-1,opener=null;
+ const rows=[],photoLabels=[];
  const posterObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.poster=e.target.dataset.poster;posterObserver.unobserve(e.target);}}),{rootMargin:'300px'}):null;
  const playbackObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting||e.intersectionRatio<.35)e.target.pause();}),{threshold:[0,.35]}):null;
  function playOverlay(video,item){
@@ -39,25 +41,34 @@
   }
   return frame;
  }
- items.forEach(item=>{
-  const slide=el('figure','usage-slide');slide.style.setProperty('--media-ratio',String(item.width/item.height));slide.dataset.mediaId=item.id;
-  slide.append(media(item));const caption=el('figcaption');caption.textContent=localized(item.description);photoLabels.push({caption,item});slide.append(caption);track.append(slide);slides.push(slide);
- });
- const controls=el('div','usage-gallery-controls'),dots=el('div','carousel-dots usage-dots');
- const previous=button('usage-step',()=>move(-1)),next=button('usage-step',()=>move(1));previous.textContent='‹';next.textContent='›';label(previous,'Попередній матеріал','Предыдущий материал');label(next,'Наступний матеріал','Следующий материал');
- const dotButtons=items.map((item,i)=>{const b=button('carousel-dot',()=>go(i));label(b,'Показати матеріал '+(i+1),'Показать материал '+(i+1));dots.append(b);return b;});
- controls.append(previous,dots,next);root.append(controls);
- function update(){
-  const r=track.getBoundingClientRect();
-  active=slides.reduce((best,slide,i)=>Math.abs(slide.getBoundingClientRect().left-r.left)<Math.abs(slides[best].getBoundingClientRect().left-r.left)?i:best,0);
-  dotButtons.forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));previous.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-2;
-  controls.hidden=track.scrollWidth<=track.clientWidth+2;
-  slides.forEach((slide,i)=>{if(i!==active&&matchMedia('(max-width:650px)').matches)slide.querySelector('video')?.pause();});
+ function createRow(kind,rowItems){
+  if(!rowItems.length)return;
+  const row=el('div','usage-row'),track=el('div','usage-track');row.dataset.kind=kind;row.dataset.count=String(rowItems.length);track.tabIndex=0;track.setAttribute('role','region');row.append(track);root.append(row);
+  let active=0,scrollFrame=0;
+  const slides=rowItems.map(item=>{
+   const slide=el('figure','usage-slide');slide.style.setProperty('--media-ratio',String(item.width/item.height));slide.dataset.mediaId=item.id;
+   slide.append(media(item));const caption=el('figcaption');caption.textContent=localized(item.description);photoLabels.push({caption,item});slide.append(caption);track.append(slide);return slide;
+  });
+  const pauseRow=()=>slides.forEach(slide=>slide.querySelector('video')?.pause());
+  let controls=null,previous=null,next=null,dotButtons=[];
+  if(rowItems.length>1){
+   controls=el('div','usage-gallery-controls');const dots=el('div','carousel-dots usage-dots');
+   previous=button('usage-step',()=>move(-1));next=button('usage-step',()=>move(1));previous.textContent='‹';next.textContent='›';label(previous,'Попередній матеріал','Предыдущий материал');label(next,'Наступний матеріал','Следующий материал');
+   dotButtons=rowItems.map((item,i)=>{const b=button('carousel-dot',()=>go(i));label(b,'Показати матеріал '+(i+1),'Показать материал '+(i+1));dots.append(b);return b;});controls.append(previous,dots,next);row.append(controls);
+  }
+  function update(){
+   const r=track.getBoundingClientRect();active=slides.reduce((best,slide,i)=>Math.abs(slide.getBoundingClientRect().left-r.left)<Math.abs(slides[best].getBoundingClientRect().left-r.left)?i:best,0);
+   dotButtons.forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));
+   if(controls){previous.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=track.scrollWidth-track.clientWidth-2;controls.hidden=track.scrollWidth<=track.clientWidth+2;}
+   slides.forEach((slide,i)=>{if(i!==active)slide.querySelector('video')?.pause();});
+  }
+  function go(i){if(i<0||i>=slides.length)return;pauseRow();track.scrollTo({left:track.scrollLeft+slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left,behavior:reduced()?'instant':'smooth'});}
+  function move(step){if(matchMedia('(max-width:650px)').matches){go(active+step);return;}pauseRow();track.scrollBy({left:step*track.clientWidth*.85,behavior:reduced()?'instant':'smooth'});}
+  track.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;update();});},{passive:true});
+  track.addEventListener('keydown',event=>{if(event.target!==track)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(active+(event.key==='ArrowRight'?1:-1));}});
+  rows.push({kind,track,update});update();
  }
- function go(i){if(i<0||i>=slides.length)return;pauseAll();track.scrollTo({left:track.scrollLeft+slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left,behavior:reduced()?'instant':'smooth'});}
- function move(step){if(matchMedia('(max-width:650px)').matches){go(active+step);return;}pauseAll();track.scrollBy({left:step*track.clientWidth*.85,behavior:reduced()?'instant':'smooth'});}
- let scrollFrame=0;track.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;update();});},{passive:true});
- track.addEventListener('keydown',event=>{if(event.target!==track)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();go(active+(event.key==='ArrowRight'?1:-1));}});
+ ['landscape','portrait','video'].forEach(kind=>createRow(kind,items.filter(item=>groupOf(item)===kind)));
  const viewer=el('dialog','usage-lightbox');viewer.setAttribute('aria-labelledby','usage-viewer-caption');
  const close=button('usage-viewer-close',closeViewer),back=button('usage-viewer-step usage-viewer-back',()=>show(opened-1)),forward=button('usage-viewer-step usage-viewer-forward',()=>show(opened+1));
  close.textContent='×';back.textContent='‹';forward.textContent='›';label(close,'Закрити галерею','Закрыть галерею');label(back,'Попередній матеріал','Предыдущий материал');label(forward,'Наступний матеріал','Следующий материал');
@@ -73,10 +84,10 @@
  stage.addEventListener('touchend',e=>{if(!touch||e.touches.length||e.changedTouches.length!==1){touch=null;return;}const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)show(opened+(dx<0?1:-1));},{passive:true});
  stage.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll();});
- function localize(){labels.forEach(entry=>entry.update());photoLabels.forEach(({image,video,open,caption,item})=>{if(image)image.alt=localized(item.alt);if(video)video.setAttribute('aria-label',localized(item.alt));if(open)open.setAttribute('aria-label',text('Відкрити фото: ','Открыть фото: ')+localized(item.alt));if(caption)caption.textContent=localized(item.description);});track.setAttribute('aria-label',text('Фото та відео KLIK у дії','Фото и видео KLIK в действии'));if(opened>=0)viewerCaption.textContent=localized(items[opened].description)+' · '+(opened+1)+' / '+items.length;}
+ function localize(){labels.forEach(entry=>entry.update());photoLabels.forEach(({image,video,open,caption,item})=>{if(image)image.alt=localized(item.alt);if(video)video.setAttribute('aria-label',localized(item.alt));if(open)open.setAttribute('aria-label',text('Відкрити фото: ','Открыть фото: ')+localized(item.alt));if(caption)caption.textContent=localized(item.description);});rows.forEach(({kind,track})=>track.setAttribute('aria-label',kind==='landscape'?text('Горизонтальні фотографії','Горизонтальные фотографии'):kind==='portrait'?text('Вертикальні фотографії','Вертикальные фотографии'):text('Відеоролики KLIK','Видеоролики KLIK')));if(opened>=0)viewerCaption.textContent=localized(items[opened].description)+' · '+(opened+1)+' / '+items.length;}
  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- if('ResizeObserver' in window)new ResizeObserver(update).observe(track);else window.addEventListener('resize',update);
- localize();update();
+ if('ResizeObserver' in window){const resize=new ResizeObserver(()=>rows.forEach(row=>row.update()));rows.forEach(row=>resize.observe(row.track));}else window.addEventListener('resize',()=>rows.forEach(row=>row.update()));
+ localize();
 
  /* Mobile comparison keeps the desktop grid and both original cards intact. */
  const comparison=document.querySelector('.comparison-carousel'),comparisonTrack=comparison?.querySelector('.comparison-grid');
